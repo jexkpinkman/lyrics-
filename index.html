@@ -41,7 +41,7 @@ lonely December</textarea>
   <label for="fn">Nama file (tampil di tab / terminal)</label>
   <input id="fn" type="text" value="lonely-december.ts">
   <label for="bgs">Tampilan</label>
-  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option><option value="gh">GitHub dark</option><option value="black">Hitam pekat (polos)</option></select>
+  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option><option value="gh">GitHub dark</option><option value="black">Hitam polos (cuma kode + kamera, tanpa UI)</option></select>
   <label for="th">Warna kode</label>
   <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select>
   <label for="sty">Gaya ngetik</label>
@@ -62,14 +62,15 @@ lonely December</textarea>
   <input id="bpm" type="number" value="90" min="40" max="220">
   <label for="wm">Watermark</label>
   <input id="wm" type="text" value="lonely.december">
-  <label for="res">Resolusi rekam (penting biar full)</label>
+  <label for="res">Resolusi (untuk full + bisa diputar di galeri)</label>
   <select id="res">
-    <option value="720" selected>720×1280 (disarankan – paling stabil full)</option>
-    <option value="540">540×960 (paling aman, HP lemah)</option>
-    <option value="1080">1080×1920 (bisa kepotong di banyak HP)</option>
+    <option value="720" selected>720×1280 — stabil, sering dapat MP4</option>
+    <option value="540">540×960 — paling aman di HP lemah</option>
+    <option value="1080">1080×1920 — berat, rawan kepotong</option>
   </select>
   <label for="fps">FPS</label>
-  <select id="fps"><option value="30" selected>30 fps (wajib untuk full)</option><option value="60">60 fps (hanya jika 30 sudah full)</option></select>
+  <select id="fps"><option value="30" selected>30 fps (stabil)</option><option value="60">60 fps (boleh di 540/720 kalau 30 sudah full)</option></select>
+  <p style="font-size:12px;opacity:.75;margin:6px 0 0">Pakai <b>Chrome</b>. Setelah unduh: kalau .mp4 biasanya langsung play di galeri. Kalau .webm buka dulu di Chrome/VLC.</p>
   <button id="tap" class="alt">Tap sinkron: tahan tiap baris (cocokin tempo + lirik)</button>
   <div id="terr"></div><div id="tst"></div>
   <button id="go">Mulai</button>
