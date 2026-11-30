@@ -8,8 +8,23 @@ var PAL={id:'#2bb8ff',fn:'#ff9f1c',p:'#f5c518',str:'#2ee6a6',arg:'#a98bff',kw:'#
 var PALS={neon:{},hijau:{id:'#39ff7a',fn:'#b6ff3b',p:'#9be7a8',str:'#2ee6a6',arg:'#7cf0b0',kw:'#00d46a'},merah:{id:'#ff6b4a',fn:'#ffb03a',p:'#ffd27a',str:'#ff8fa3',arg:'#ff9f7a',kw:'#ff4d4d'},ungu:{id:'#c792ea',fn:'#ff9cf0',p:'#f5c518',str:'#82e0c8',arg:'#a98bff',kw:'#7c6cff'}};
 var BASEP=Object.assign({},PAL);
 var RED=/^(die|died|dies|dead|death|cry|cries|sin|sins|mistakes|tortured|crawl|sadness|sad|pain|kill|killing|hurt|hate|blood|lonely|call|mati|sedih|luka|sakit|benci|tangis|permanent|passed|out|december|remember)$/;
-var EM={sedih:'😢',sad:'😢',sadness:'😢',mati:'💀',die:'💀',died:'💀',dies:'💀',dead:'💀',death:'💀',malam:'🌙',night:'🌙',cry:'😭',cries:'😭',tangis:'😭',love:'❤️',cinta:'❤️',hujan:'🌧️',rain:'🌧️',dark:'🌑',gelap:'🌑',lonely:'🥀',alone:'🥀',sepi:'🥀',christmas:'🎄',blood:'🩸',darah:'🩸',fire:'🔥',api:'🔥',hate:'💢',benci:'💢',star:'⭐',bintang:'⭐',whisper:'🤫',kopi:'☕',heart:'💔',luka:'🩹',pain:'💔',sakit:'💔',hurt:'💔',sin:'😈',call:'📞',
-permanent:'♾️',killing:'🗡️',hope:'🙏',ballroom:'💃',floor:'🪵',perfect:'✨',house:'🏠',rose:'🌹',doors:'🚪',remember:'🧠',long:'⏳',december:'❄️',wish:'🌠',known:'💡',less:'➖',more:'➕',passed:'😵',out:'💤',last:'🔚',thing:'🧩',killing:'⚔️',tonight:'🌃',never:'🚫',get:'🎯',your:'🫵',with:'🔗',red:'🔴',been:'📅',that:'👉',was:'📍',and:'➕',its:'🖤',me:'👤',you:'👤',i:'👤',im:'👤',id:'👤'};
+var EM={
+// emosi / sedih
+sedih:'😢',sad:'😢',sadness:'😢',cry:'😭',cries:'😭',tangis:'😭',lonely:'🥀',alone:'🥀',sepi:'🥀',
+pain:'💔',sakit:'💔',hurt:'💔',heart:'💔',luka:'🩹',hate:'💢',benci:'💢',
+// mati / gelap
+mati:'💀',die:'💀',died:'💀',dies:'💀',dead:'💀',death:'💀',dark:'🌑',gelap:'🌑',
+// musim / waktu — JANGAN pakai 📅 (kalender Unicode selalu July 17)
+malam:'🌙',night:'🌙',tonight:'🌃',december:'🗓️',christmas:'🎄',long:'⏳',
+// aksi / benda dari lirik
+permanent:'♾️',killing:'🗡️',kill:'🗡️',hope:'🙏',ballroom:'💃',floor:'🪵',
+perfect:'✨',house:'🏠',rose:'🌹',doors:'🚪',remember:'🧠',wish:'🌠',
+known:'💡',less:'➖',more:'➕',passed:'😵',out:'💤',last:'🔚',
+thing:'🧩',never:'🚫',red:'🔴',blood:'🩸',darah:'🩸',
+// lain
+love:'❤️',cinta:'❤️',hujan:'🌧️',rain:'🌧️',fire:'🔥',api:'🔥',
+star:'⭐',bintang:'⭐',whisper:'🤫',kopi:'☕',sin:'😈',call:'📞'
+};
 var LANGS={js:['JavaScript','js','// ','.','#f1e05a','node'],py:['Python','py','# ','.','#4b8bbe','python3'],java:['Java','java','// ','.','#b07219','java'],php:['PHP','php','// ','->','#8892bf','php'],rs:['Rust','rs','// ','::','#dea584','rustc'],lua:['Lua','lua','-- ','.','#51a0cf','lua'],sh:['Shell','sh','# ','.','#89e051','bash'],ts:['TypeScript','ts','// ','.','#3178c6','ts-node'],cpp:['C++','cpp','// ','::','#f34b7d','./a.out'],c:['C','c','// ','->','#a8b9cc','./a.out'],cs:['C#','cs','// ','.','#178600','dotnet run'],go:['Go','go','// ','.','#00add8','go run'],kt:['Kotlin','kt','// ','.','#a97bff','kotlin'],swift:['Swift','swift','// ','.','#f05138','swift'],rb:['Ruby','rb','# ','.','#cc342d','ruby'],dart:['Dart','dart','// ','.','#00b4ab','dart run']};
 function B(st,bg,bar,ac,sb,tt,pr){return {st:st,bg:bg,bar:bar,ac:ac,sb:sb,tt:tt,pr:pr,hl:'rgba(255,255,255,.05)',ln:'rgba(255,255,255,.13)'}}
 var BGS={black:B('c','#000','#0a0b0d'),vsc:B('v','#1e1e1e','#252526','#007acc','#007acc'),mono:B('v','#272822','#1e1f1c','#a6e22e','#3e3d32'),drac:B('v','#282a36','#21222c','#bd93f9','#6272a4'),nord:B('v','#2e3440','#3b4252','#88c0d0','#5e81ac'),tok:B('v','#1a1b26','#16161e','#7aa2f7','#3d59a1'),cat:B('v','#1e1e2e','#181825','#cba6f7','#6c7086'),one:B('v','#282c34','#21252b','#61afef','#2c313a'),gruv:B('v','#282828','#1d2021','#fabd2f','#504945'),ij:B('v','#2b2b2b','#3c3f41','#4a88c7','#3c3f41'),gh:B('c','#0d1117','#161b22'),term:B('t','#0c0c0c','#1f1f1f'),vps:B('p','#0b0f14','#161b22'),ps:B('t','#012456','#0b3a7a',0,0,'Windows PowerShell','PS C:\\Users\\jexk>'),termux:B('t','#000','#1a1a1a',0,0,'Termux','~ $'),retro:B('t','#001a00','#002a00',0,0,'tty1','user@retro:~$')};
@@ -112,7 +127,7 @@ function script(F,C,r){
     st.push({a:'+',c:ch,k:C[i],w:1})}
   return st}
 function replay(o,n){var S=[],k,z;for(k=0;k<n;k++){z=o.st[k];if(z.a=='+')S.push({ch:z.c,col:z.k});else if(z.a=='-')S.pop()}return S}
-function emoOf(ws){var i,w;for(i=0;i<ws.length;i++)if(EMC[ws[i]])return EMC[ws[i]];for(i=0;i<ws.length;i++)if(EM[ws[i]])return EM[ws[i]];return ''}
+function emoOf(ws){var i,w,best='',blen=0;for(i=0;i<ws.length;i++){w=ws[i];if(EMC[w])return EMC[w]}for(i=0;i<ws.length;i++){w=ws[i];if(EM[w]&&w.length>=blen){best=EM[w];blen=w.length}}return best}
 function build(txt,start,total){
   var X=LX[LGK],out=[],first=true,sec=0,li=0,V=[],open=false,r=rng(7);
   function push(T,ind,w,l,raw){var f=flat(T),o={ind:ind,w:w,li:l,red:'',emo:''},tt=0,c=0;
@@ -174,12 +189,35 @@ function scene(t,dt,th){
     if(done&&o2.red){var bx=camX+gx+info.end*info.cw+cw*.8+(o2.emo?FS*1.2:0),bw=(o2.red.length+3)*cw*.42+60;s.fillStyle='rgba(255,45,85,.22)';s.strokeStyle=PAL.err;s.lineWidth=3;s.beginPath();s.roundRect?s.roundRect(bx,cy-38,bw,76,10):s.rect(bx,cy-38,bw,76);s.fill();s.stroke();s.fillStyle='#ff6a86';s.font='600 40px '+FONT;s.fillText('\u2298 '+o2.red,bx+20,cy+2);s.font='600 '+FS+'px '+FONT}}}
 function chrome(th){
   var st=th.st;x.save();x.textBaseline='middle';x.textAlign='left';
-  if(st=='v'){x.fillStyle=th.bar;x.fillRect(0,0,W,100);x.fillStyle=th.bg;x.fillRect(0,12,Math.max(420,FN.length*22+120),88);x.fillStyle=th.ac;x.fillRect(0,12,Math.max(420,FN.length*22+120),5);
-    x.fillStyle=LG[4];x.beginPath();x.arc(44,58,12,0,7);x.fill();x.fillStyle='#d4d4d4';x.font='500 36px '+FONT;x.fillText(FN,72,58);
-    x.fillStyle=th.sb;x.fillRect(0,H-72,W,72);x.fillStyle='#fff';x.font='500 30px '+FONT;x.fillText('main   0 errors',24,H-36);x.textAlign='right';x.fillText('Ln '+CURLN+', Col '+CURCOL+'   '+LG[0],W-24,H-36)}
-  else if(st=='t'||st=='p'){x.fillStyle=th.bar;x.fillRect(0,0,W,96);['#ff5f56','#ffbd2e','#27c93f'].forEach(function(c,i){x.fillStyle=c;x.beginPath();x.arc(48+i*44,48,13,0,7);x.fill()});
-    x.fillStyle='#c8ccd2';x.font='500 32px '+FONT;x.textAlign='center';x.fillText(th.tt||(st=='p'?'root@vps: ~':'user@host: ~'),W/2,48);
-    x.textAlign='left';x.fillStyle='#8fe388';x.font='600 38px '+FONT;x.fillText((th.pr||(st=='p'?'root@vps:~#':'$'))+' '+LG[5]+' '+FN,28,150)}
+  if(st=='v'){
+    // VS Code style: tab bar + status bar with theme colors
+    x.fillStyle=th.bar;x.fillRect(0,0,W,104);
+    var tabW=Math.max(380,FN.length*22+140);
+    x.fillStyle=th.bg;x.fillRect(8,10,tabW,86);
+    x.fillStyle=th.ac;x.fillRect(8,10,tabW,4);
+    x.fillStyle=LG[4];x.beginPath();x.arc(48,58,11,0,7);x.fill();
+    x.fillStyle='#cccccc';x.font='500 34px '+FONT;x.fillText(FN,72,60);
+    // status bar
+    x.fillStyle=th.sb||th.ac;x.fillRect(0,H-68,W,68);
+    x.fillStyle='#ffffff';x.font='500 28px '+FONT;
+    x.fillText(LG[0]+'  ·  UTF-8',20,H-32);
+    x.textAlign='right';x.fillText('Ln '+CURLN+', Col '+CURCOL,W-24,H-32);x.textAlign='left';
+  } else if(st=='t'||st=='p'){
+    // Terminal / VPS window chrome
+    x.fillStyle=th.bar||'#1a1a1a';x.fillRect(0,0,W,92);
+    ['#ff5f56','#ffbd2e','#27c93f'].forEach(function(c,i){x.fillStyle=c;x.beginPath();x.arc(44+i*42,46,12,0,7);x.fill()});
+    x.fillStyle='#c8ccd2';x.font='500 30px '+FONT;x.textAlign='center';
+    x.fillText(th.tt||(st=='p'?'root@vps: ~':'user@host: ~'),W/2,48);x.textAlign='left';
+    // prompt line under title bar
+    x.fillStyle=th.bg;x.fillRect(0,92,W,70);
+    x.fillStyle=st=='p'?'#5af78e':'#8fe388';x.font='600 36px '+FONT;
+    x.fillText((th.pr||(st=='p'?'root@vps:~#':'$'))+' '+LG[5]+' '+FN,24,132);
+  } else if(st=='c'){
+    // plain / github / black: no chrome UI, only optional thin top line
+    if(th.bar && th.bar!=='#000' && th.bar!=='#0a0b0d'){
+      x.fillStyle=th.bar;x.fillRect(0,0,W,6);
+    }
+  }
   x.restore()}
 function compose(t,dt,th){
   var cm=+$('cam').value,zb=+$('zm').value;
@@ -204,8 +242,22 @@ function compose(t,dt,th){
   x.restore();
   if(!lightRec){m.clearRect(0,0,sm.width,sm.height);m.drawImage(cv,0,0,sm.width,sm.height);
   x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.7;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sm,0,0,W,H);x.restore();}
-  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.28,'rgba(0,0,0,0)');g.addColorStop(.8,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.8)');x.fillStyle=g;x.fillRect(0,0,W,H);
-  var v=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  // Vignette: skip / light for plain black so it stays truly black; stronger for editor themes
+  if(th.st==='c' && (th.bg==='#000' || th.bg==='#0a0b0d' || th.bg==='#0d1117')){
+    // hitam polos / github: hanya sedikit soft edge biar teks nggak nempel tepi
+    var g=x.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'rgba(0,0,0,.35)');g.addColorStop(.12,'rgba(0,0,0,0)');
+    g.addColorStop(.88,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.4)');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+  } else {
+    var g=x.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(.22,'rgba(0,0,0,0)');
+    g.addColorStop(.82,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    var v=x.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.8);
+    v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');
+    x.fillStyle=v;x.fillRect(0,0,W,H);
+  }
   chrome(th);
   var wm=$('wm').value;if(wm){x.font='600 34px '+FONT;x.fillStyle='rgba(255,255,255,.35)';x.textAlign='right';x.fillText(wm,W-40,H-(th.st=='v'?100:50));x.textAlign='left'}}
 function loop(now){
@@ -280,10 +332,12 @@ $('lp').onclick=function(){nudge(.1)};
 $('lm').onclick=function(){nudge(-.1)};
 var recCancel=false,recHid=false,recT0=0,recErr='',wl=null;
 function stopRec(){if(rec&&rec.state=='recording'){try{rec.requestData()}catch(e){}}recOn=false;if(rec&&rec.state!='inactive'){try{rec.stop()}catch(e){}}}
-function pickMime(fps){
-  // Prefer webm on mobile – mp4 high-profile often causes 3-5s cuts
-  var c=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm',
-         'video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4'];
+function pickMime(fps,preferMp4){
+  // MP4 first when possible → bisa diputar di galeri HP. WebM sering "ga bisa play".
+  var mp4=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.4D401E,mp4a.40.2',
+           'video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42001E,mp4a.40.2','video/mp4'];
+  var webm=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  var c = preferMp4!==false ? mp4.concat(webm) : webm.concat(mp4);
   return c.filter(function(q){return MediaRecorder.isTypeSupported(q)})[0]||''}
 function wlOn(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}
 function wlOff(){try{if(wl){wl.release();wl=null}}catch(e){}}
@@ -293,8 +347,9 @@ function startRec(){
   if(recOn)return;
   var fps=+$('fps').value||30;
   var res=($('res')&&$('res').value)||'720';
-  // Always prefer 30fps for reliability on long clips
-  if(dur>20)fps=30;
+  // 60fps hanya aman di resolusi rendah; 1080 panjang → 30fps
+  if(res==='1080' && dur>18) fps=30;
+  else if(res==='720' && dur>50 && fps>30) fps=30;
   var hasAu=!!(audio&&dest);
   var rdy=hasAu?actx.resume():Promise.resolve();
   rdy.catch(function(){}).then(function(){
@@ -313,7 +368,7 @@ function startRec(){
     var st = recCv.captureStream(fps);
     if(hasAu)dest.stream.getAudioTracks().forEach(function(a){st.addTrack(a)});
 
-    var mt=pickMime(fps);
+    var mt=pickMime(fps,true); // prefer mp4 for gallery
     // Bitrate scaled to resolution – keep it conservative
     var vbr = res==='1080' ? (dur>40?3.2e6:4.2e6) : res==='540' ? 1.8e6 : (dur>40?2.5e6:3.2e6);
     if(fps>=60) vbr = Math.min(vbr*1.3, 5e6);
@@ -332,9 +387,11 @@ function startRec(){
       if(!chunks.length){msg('Rekaman kosong. Coba resolusi 720p/540p + 30fps + tutup app lain.');return}
       var blob=new Blob(chunks,{type:mime});
       var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='code-lyric-'+res+'p.'+ext;a.click();
-      var info='Selesai: '+el.toFixed(1)+' dtk / target '+dur.toFixed(0)+' dtk, '+recW+'x'+recH+', .'+ext+(hasAu?'':', TANPA suara');
-      if(recErr||el<dur-2)info+='. MASIH KEPOTONG'+(recErr?' ('+recErr+')':'')+'. Coba: resolusi 540p, 30fps, tutup semua app, Chrome saja.';
-      else if(recHid)info+='. Layar sempat pindah app/tab, cek hasilnya';
+      var info='Selesai: '+el.toFixed(1)+'/'+dur.toFixed(0)+' dtk · '+recW+'x'+recH+' · .'+ext+(hasAu?'':', tanpa audio');
+      if(ext==='webm')info+='. Format WebM — di beberapa HP galeri nggak bisa play. Buka pakai Chrome/VLC, atau pilih lagi (beberapa device dapat MP4).';
+      if(recErr||el<dur-2)info+=' KEPOTONG'+(recErr?' ('+recErr+')':'')+'. Coba 540p + 30fps + Chrome + jangan pindah tab.';
+      else if(recHid)info+=' (sempat pindah app)';
+      else if(ext==='mp4')info+=' ✓ full, siap galeri';
       else info+=' ✓ full';
       msg(info);setTimeout(function(){msg('')},14000)};
     recOn=true;recT0=performance.now();restart();
@@ -346,3 +403,4 @@ $('bk').onclick=function(){run=false;if(recOn){recCancel=true;stopRec()}recOn=fa
 $('rs').onclick=restart;
 $('rec').onclick=startRec;
 })();
+
