@@ -122,56 +122,49 @@ function chrome(th){
     x.textAlign='left';x.fillStyle='#8fe388';x.font='600 38px '+FONT;x.fillText((th.pr||(st=='p'?'root@vps:~#':'$'))+' '+LG[5]+' '+FN,28,150)}
   x.restore()}
 function compose(t,dt,th){
-  var cm=+$('cam').value,zb=+$('zm').value,ax=H*.42;
-  var driftX=(Math.sin(t*.19)*34+Math.sin(t*.071)*22)*cm;
-  var driftY=(Math.cos(t*.16)*24+Math.sin(t*.09)*14)*cm;
-  var roll=cm*(.012*Math.sin(t*.13)+.005*Math.sin(t*.31));
-  var zoom=1.035+.018*Math.sin(t*.11)+.045*beat*zb;
-  x.fillStyle='#020306';x.fillRect(0,0,W,H);
+  var cm=+$('cam').value,zb=+$('zm').value;
+  var driftX=(Math.sin(t*.12)*10+Math.sin(t*.047)*6)*cm;
+  var driftY=(Math.cos(t*.10)*8+Math.sin(t*.061)*5)*cm;
+  var roll=cm*(.006*Math.sin(t*.09)+.002*Math.sin(t*.21));
+  var zoom=1.018+.008*Math.sin(t*.08)+.018*beat*zb;
 
-  var bg=x.createRadialGradient(W*.5,H*.48,80,W*.5,H*.48,H*.82);
-  bg.addColorStop(0,'#11151c');bg.addColorStop(.55,'#05070b');bg.addColorStop(1,'#000');
-  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  /* Clean cinematic background: one editor image only, never duplicate code layers. */
+  x.fillStyle='#020306';
+  x.fillRect(0,0,W,H);
+  var bg=x.createRadialGradient(W*.5,H*.46,80,W*.5,H*.5,H*.78);
+  bg.addColorStop(0,'#11151c');
+  bg.addColorStop(.58,'#07090d');
+  bg.addColorStop(1,'#010204');
+  x.fillStyle=bg;
+  x.fillRect(0,0,W,H);
 
-  function panel(sy,sh,dx,dy,dw,dh,angle,alpha,blur,shear){
-    x.save();x.translate(dx+dw/2+driftX*.75,dy+dh/2+driftY*.7);
-    x.rotate(angle+roll*.45);x.transform(1,shear*cm,-shear*.42*cm,1,0,0);
-    x.globalAlpha=alpha;x.globalCompositeOperation='screen';
-    if(blur)x.filter='blur('+blur+'px)';
-    x.drawImage(sc,0,sy,W,sh,-dw/2,-dh/2,dw,dh);
-    x.restore();x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';
-  }
+  /* One continuous camera move on the complete editor frame. */
+  x.save();
+  x.translate(W/2+driftX,H/2+driftY);
+  x.rotate(roll);
+  x.scale(zoom,zoom);
+  x.globalAlpha=1;
+  x.globalCompositeOperation='source-over';
+  x.drawImage(sc,-W/2,-H/2,W,H);
+  x.restore();
 
-  /* Background code panes: enlarged, tilted and deliberately out of focus. */
-  panel(Math.max(0,ax-LH*1.75),LH*3.25,-245,55,1570,720,-.145,.36,4,.075);
-  panel(Math.min(H-LH*3.2,ax-LH*.15),LH*3.2,-205,1190,1510,690,.115,.30,3,.065);
-  panel(Math.max(0,ax-LH*2.8),LH*2.5,570,690,920,470,.19,.15,7,.10);
+  /* Restrained edge falloff; keep the center and active lyric readable. */
+  var v=x.createRadialGradient(W/2,H*.48,H*.30,W/2,H*.48,H*.82);
+  v.addColorStop(0,'rgba(0,0,0,0)');
+  v.addColorStop(.78,'rgba(0,0,0,.10)');
+  v.addColorStop(1,'rgba(0,0,0,.42)');
+  x.fillStyle=v;
+  x.fillRect(0,0,W,H);
 
-  /* Main editor floats above the background with a slow camera move. */
-  x.save();x.translate(W/2+driftX*.28,H/2+driftY*.28);x.rotate(roll);
-  x.transform(1,.025*cm,-.035*cm,1,0,0);x.scale(zoom,zoom);
-  x.globalAlpha=.86;x.globalCompositeOperation='screen';
-  x.drawImage(sc,-W/2,-H/2,W,H);x.restore();
-
-  /* Close-up of the active lyric line, acting as the foreground camera pass. */
-  x.save();x.translate(W/2+driftX*.55,H*.43+driftY*.55);
-  x.rotate(-.018*Math.sin(t*.17)*cm);x.transform(1,.035*cm,-.025*cm,1,0,0);
-  x.globalCompositeOperation='screen';x.globalAlpha=.74;
-  x.drawImage(sc,0,Math.max(0,ax-LH*1.15),W,Math.min(H, LH*2.45),-W*.10,-285,W*1.20,570);
-  x.globalCompositeOperation='lighter';x.globalAlpha=.16;x.filter='blur(13px)';
-  x.drawImage(sc,0,Math.max(0,ax-LH*1.15),W,Math.min(H,LH*2.45),-W*.10,-285,W*1.20,570);
-  x.restore();x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';
-
-  var g=x.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,'rgba(0,0,0,.76)');g.addColorStop(.22,'rgba(0,0,0,.05)');
-  g.addColorStop(.78,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,.78)');
-  x.fillStyle=g;x.fillRect(0,0,W,H);
-  var v=x.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.78);
-  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.62)');
-  x.fillStyle=v;x.fillRect(0,0,W,H);
   chrome(th);
   var wm=$('wm').value;
-  if(wm){x.font='600 34px '+FONT;x.fillStyle='rgba(255,255,255,.35)';x.textAlign='right';x.fillText(wm,W-40,H-(th.st=='v'?100:50));x.textAlign='left'}
+  if(wm){
+    x.font='600 34px '+FONT;
+    x.fillStyle='rgba(255,255,255,.35)';
+    x.textAlign='right';
+    x.fillText(wm,W-40,H-(th.st=='v'?100:50));
+    x.textAlign='left';
+  }
 }
 function loop(now){
   if(!run)return;requestAnimationFrame(loop);
