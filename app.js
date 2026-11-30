@@ -28,12 +28,38 @@ function tok(l,i,r,V){
   if(l[0]=='('){a(LG[2],'kw');a(l.replace(/[()]/g,''),'cm');return T}
   var ws=words(l);if(!ws.length){a(LG[2]+l,'cm');return T}
   function str(t){a('"','str');a(t,'str');a('"','str')}
-  var q=l,red=ws.filter(function(w){return RED.test(w)})[0],tp=red?4:(/\?\s*$/.test(l)?2:[0,1,3,2][i%4]);
-  if(tp==0&&V.length){a(iv(V[V.length-1]),'id');a(LG[3],'p');a(sn(ws.slice(0,2)),'fn');a('(','p');str(q);a(')','p')}
-  else if(tp==0||tp==1){var n=sn(ws.slice(0,2));a(X.d,'kw');a(iv(n),'id');a(X.a,'p');str(q);V.push(n);if(V.length>4)V.shift()}
-  else if(tp==3){a(X.d,'kw');a(iv(sn([ws[0],'list'])),'id');a(X.a,'p');a(X.ar[0],'p');str(q);a(X.ar[1],'p')}
-  else if(tp==2){a(X.p[0],'fn');str(q);a(X.p[1],'p')}
-  else{a(X.i[0],'kw');a(iv(sn(['is',red])),'arg');a(X.i[1],'p');a(X.t[0],'kw');str(q);a(X.t[1],'p');a(X.i[2],'p')}
+  var q=l.replace(/"/g,"'"),red=ws.filter(function(w){return RED.test(w)})[0];
+  // Fluent style like the example video: please.dont("call") / just(oneTicket).outOf(yourHeavyGaze)
+  if(ws.length>=2 && CAMEL[LGK]){
+    // Use first word as start, rest as method chain. Last word often becomes short string arg.
+    a(sn([ws[0]]),'id');
+    var used=1;
+    while(used<ws.length){
+      a(LG[3],'p');
+      var left=ws.length-used;
+      if(left==1){
+        a(sn([ws[used]]),'fn');a('(','p');
+        if(red)str(red); else if(V.length)a(iv(V[V.length-1]),'arg');
+        a(')','p'); used++;
+      } else if(left==2){
+        a(sn([ws[used]]),'fn');a('(','p');a(sn([ws[used+1]]),'arg');a(')','p'); used+=2;
+      } else {
+        // take 1-2 words for method name
+        var take= (left>3 && r()<0.5)?2:1;
+        a(sn(ws.slice(used,used+take)),'fn');a('(','p');
+        if(take==1 && used+1<ws.length && r()<0.4){a(sn([ws[used+1]]),'arg');used+=2}
+        else used+=take;
+        a(')','p');
+      }
+      if(used>=ws.length)break;
+      if(r()<0.18)break; // occasional early stop so lines stay readable
+    }
+  } else if(red){
+    a(X.i[0],'kw');a(iv(sn(['is',red])),'arg');a(X.i[1],'p');a(X.t[0],'kw');str(q);a(X.t[1],'p');a(X.i[2],'p');
+  } else {
+    var n=sn(ws.slice(0,Math.min(3,ws.length)));
+    a(X.d,'kw');a(iv(n),'id');a(X.a,'p');str(q);V.push(n);if(V.length>4)V.shift();
+  }
   if(X.s)a(X.s,'p');return T}
 function flat(T){var F=[],C=[];T.forEach(function(t){var st=F.length,i,mm,re=/[\p{L}\p{N}]+/gu;for(i=0;i<t[0].length;i++){F.push(t[0][i]);C.push(t[1])}
   if(t[1]=='str')while(mm=re.exec(t[0]))if(RED.test(mm[0].toLowerCase()))for(i=0;i<mm[0].length;i++)C[st+mm.index+i]='err'});return {F:F,C:C}}
@@ -64,8 +90,8 @@ function build(txt,start,total){
     if(STR&&first){var p=X.fn[0].split('{n}');push([[p[0],'kw'],[sn(['part',String(sec+1)]),'fn'],[p[1],'p']],0,.5);open=true}
     first=false;push(tok(l,li,r,V),STR?1:0,1,li++,l)});
   close();
-  var sum=0;out.forEach(function(o){o.d=o.w*(o.n+6);sum+=o.d});
-  var k=Math.max(.2,(total-start-1.2)/sum),t=start;out.forEach(function(o){o.s=t;o.d*=k;o.e=t+o.d;t=o.e});
+  var sum=0;out.forEach(function(o){o.d=o.w*(o.n+10);sum+=o.d});
+  var k=Math.max(.28,(total-start-1.5)/sum),t=start;out.forEach(function(o){o.s=t;o.d*=k;o.e=t+o.d;t=o.e});
   if(TAPS&&TAPS.length==li){
     out.forEach(function(o){if(o.li!==undefined){var q=TAPS[o.li];o.s=q.s;o.e=q.e;o.d=Math.max(.2,q.e-q.s)}});
     out.forEach(function(o,i){if(o.li===undefined){var n=out[i+1],p=out[i-1];
@@ -76,8 +102,6 @@ function build(txt,start,total){
 function drawLine(o,y,al,t,active,full){
   var tt=o.d*.72,fr=(t-o.s)/tt,done=full||fr>=1,S,q=STY=='c'?.04:0,n=0;
   if(done)S=o.fin;else{while(n<o.st.length&&o.cum[n]<=fr+q)n++;S=n?replay(o,n):[]}
-  var oldFont=s.font,fit=Math.min(1,(W-190)/Math.max(1,(o.n+o.ind*2)*FS*.60));
-  s.font='600 '+Math.max(34,Math.floor(FS*fit))+'px '+FONT;
   var cw=s.measureText('M').width,X0=camX+(LN?GUT:0),c0=o.ind*2,i=0,j,cc,str,xx,a,fade=STY=='c'&&!done;
   while(i<S.length){
     j=i+1;if(!fade)while(j<S.length&&S[j].col==S[i].col)j++;
@@ -91,7 +115,7 @@ function drawLine(o,y,al,t,active,full){
   s.globalAlpha=1;
   var ex=X0+(c0+S.length)*cw;
   if(o.emo&&t>=o.s+tt){var pp=Math.min(1,(t-o.s-tt)/.25),f0=s.font;s.globalAlpha=al*pp;s.font=Math.round(FS*(.5+.5*pp))+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';s.fillText(o.emo,ex+cw,y);s.font=f0;s.globalAlpha=1}
-  s.font=oldFont;return {typed:S.length,col:c0+S.length,cw:cw,end:c0+S.length,done:done,fit:fit}}
+  return {typed:S.length,col:c0+S.length,cw:cw,end:c0+S.length,done:done}}
 function scene(t,dt,th){
   s.fillStyle=th.bg;s.fillRect(0,0,W,H);s.font='600 '+FS+'px '+FONT;s.textBaseline='middle';s.textAlign='left';
   var idx=-1,i;for(i=0;i<L.length;i++)if(t>=L[i].s)idx=i;
@@ -108,7 +132,7 @@ function scene(t,dt,th){
     if(LN){s.globalAlpha=al;s.fillStyle=th.bg;s.fillRect(0,yy-LH/2,GUT-8,LH);if(i==idx){s.fillStyle=th.hl;s.fillRect(0,yy-LH/2,GUT-8,LH)}
       s.fillStyle=i==idx?'#b8c2cf':'#5b6573';s.font='600 44px '+FONT;s.textAlign='right';s.fillText(String(L[i].ln),GUT-34,yy);s.textAlign='left';s.font='600 '+FS+'px '+FONT;s.globalAlpha=1}}
   if(info){var o2=L[idx],done=info.done,gx=LN?GUT:0;CURLN=o2.ln;CURCOL=info.col+1;
-    var camTarget=info.fit<.999?60:Math.min(70,W*.6-info.col*info.cw-gx);camX+=(camTarget-camX)*Math.min(1,dt*7);
+    camX+=(Math.min(70,W*.6-info.col*info.cw-gx)-camX)*Math.min(1,dt*7);
     var cx=camX+gx+info.col*info.cw,typing=!done&&t>=o2.s,on=typing||Math.floor(t*2.2)%2==0;
     if(on){var hc=['#ffd24a','#ff7aa8','#7cf0ff','#9dff8a'][Math.floor(t*1.5)%4];s.fillStyle=hc;s.shadowColor=hc;s.shadowBlur=36;s.fillRect(cx+4,cy-FS*.58,12,FS*1.16);s.shadowBlur=0}
     if(done&&o2.red){var bx=camX+gx+info.end*info.cw+cw*.8+(o2.emo?FS*1.2:0),bw=(o2.red.length+3)*cw*.42+60;s.fillStyle='rgba(255,45,85,.22)';s.strokeStyle=PAL.err;s.lineWidth=3;s.beginPath();s.roundRect?s.roundRect(bx,cy-38,bw,76,10):s.rect(bx,cy-38,bw,76);s.fill();s.stroke();s.fillStyle='#ff6a86';s.font='600 40px '+FONT;s.fillText('\u2298 '+o2.red,bx+20,cy+2);s.font='600 '+FS+'px '+FONT}}}
@@ -123,54 +147,21 @@ function chrome(th){
   x.restore()}
 function compose(t,dt,th){
   var cm=+$('cam').value,zb=+$('zm').value;
-  var driftX=(Math.sin(t*.12)*10+Math.sin(t*.047)*6)*cm;
-  var driftY=(Math.cos(t*.10)*8+Math.sin(t*.061)*5)*cm;
-  var roll=cm*(.006*Math.sin(t*.09)+.002*Math.sin(t*.21));
-  var zoom=1.018+.008*Math.sin(t*.08)+.018*beat*zb;
-
-  /* Clean cinematic background: one editor image only, never duplicate code layers. */
-  x.fillStyle='#020306';
-  x.fillRect(0,0,W,H);
-  var bg=x.createRadialGradient(W*.5,H*.46,80,W*.5,H*.5,H*.78);
-  bg.addColorStop(0,'#11151c');
-  bg.addColorStop(.58,'#07090d');
-  bg.addColorStop(1,'#010204');
-  x.fillStyle=bg;
-  x.fillRect(0,0,W,H);
-
-  /* One continuous camera move on the complete editor frame. */
-  x.save();
-  x.translate(W/2+driftX,H/2+driftY);
-  x.rotate(roll);
-  x.scale(zoom,zoom);
-  x.globalAlpha=1;
-  x.globalCompositeOperation='source-over';
-  x.drawImage(sc,-W/2,-H/2,W,H);
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  var zoom=1+.06*beat*zb,tilt=cm*(.3+.12*Math.sin(t*.7)),rot=cm*.045*Math.sin(t*.45),sk=cm*.1*Math.sin(t*.33+1),ax=H*.42;
+  x.save();x.translate(W/2,ax);x.rotate(rot);x.scale(zoom,zoom);x.translate(-W/2,-ax);
+  for(var y=0;y<H;y+=4){var p=(y-ax)/H,k=1+tilt*p,gx=gl>0&&((y>>5)*7+Math.floor(t*30))%6==0?((y>>5)%2?1:-1)*gl*50:0;x.drawImage(sc,0,y,W,4,W/2-W*k/2+sk*p*W+gx,y,W*k,5)}
   x.restore();
-
-  /* Restrained edge falloff; keep the center and active lyric readable. */
-  var v=x.createRadialGradient(W/2,H*.48,H*.30,W/2,H*.48,H*.82);
-  v.addColorStop(0,'rgba(0,0,0,0)');
-  v.addColorStop(.78,'rgba(0,0,0,.10)');
-  v.addColorStop(1,'rgba(0,0,0,.42)');
-  x.fillStyle=v;
-  x.fillRect(0,0,W,H);
-
+  m.clearRect(0,0,sm.width,sm.height);m.drawImage(cv,0,0,sm.width,sm.height);
+  x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.7;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sm,0,0,W,H);x.restore();
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.28,'rgba(0,0,0,0)');g.addColorStop(.8,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.8)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  var v=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=v;x.fillRect(0,0,W,H);
   chrome(th);
-  var wm=$('wm').value;
-  if(wm){
-    x.font='600 34px '+FONT;
-    x.fillStyle='rgba(255,255,255,.35)';
-    x.textAlign='right';
-    x.fillText(wm,W-40,H-(th.st=='v'?100:50));
-    x.textAlign='left';
-  }
-}
+  var wm=$('wm').value;if(wm){x.font='600 34px '+FONT;x.fillStyle='rgba(255,255,255,.35)';x.textAlign='right';x.fillText(wm,W-40,H-(th.st=='v'?100:50));x.textAlign='left'}}
 function loop(now){
   if(!run)return;requestAnimationFrame(loop);
   var dt=Math.min(.05,(now-last)/1000);last=now;
   var t=audio?audio.currentTime:(now-t0)/1000;
-  if(recOn&&now-recLastMsg>900){recLastMsg=now;msg('Render '+Math.min(99,Math.floor(t/Math.max(1,dur)*100))+'% — jangan pindah aplikasi');}
   if(an){an.getByteFrequencyData(adat);var b=0;for(var i=1;i<7;i++)b+=adat[i];b/=6;if(b>bavg*1.2&&b>90)beat=1;bavg+=(b-bavg)*.08}
   else{var bp=+$('bpm').value||90;beat=Math.pow(1-((t*bp/60)%1),3)}
   beat*=an?.9:1;
@@ -181,7 +172,7 @@ function msg(t){var e=$('msg');e.textContent=t;e.style.display=t?'block':'none'}
 function loadAudio(cb){
   var f=$('au').files[0];
   if(audio){audio.pause();audio=null}
-  if(!f){an=null;dest=null;dur=Math.max(12,$('ly').value.split('\n').filter(Boolean).length*2.4);cb();return}
+  if(!f){an=null;dest=null;var lines=$('ly').value.split('\n').filter(function(l){return l.trim()});var chars=lines.join('').length;dur=Math.max(14, lines.length*2.8 + chars*0.045);cb();return}
   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);audio=new Audio(url);
   audio.onloadedmetadata=function(){dur=audio.duration;
     actx=actx||new (window.AudioContext||window.webkitAudioContext)();
@@ -224,26 +215,32 @@ $('lg').onchange=function(){$('fn').value=$('fn').value.replace(/\.[^.]*$/,'')+'
 function nudge(d){OFS+=d;msg('Lirik '+(OFS>=0?'+':'')+OFS.toFixed(2)+' detik (+ = lebih awal)');clearTimeout(nudge.h);nudge.h=setTimeout(function(){if(!recOn)msg('')},1500)}
 $('lp').onclick=function(){nudge(.1)};
 $('lm').onclick=function(){nudge(-.1)};
-var recCancel=false,recHid=false,recT0=0,recErr='',recLastMsg=0,wl=null;
-function stopRec(){recOn=false;if(rec&&rec.state!='inactive'){try{rec.stop()}catch(e){}}}
+var recCancel=false,recHid=false,recT0=0,recErr='',wl=null;
+function stopRec(){if(rec&&rec.state=='recording'){try{rec.requestData()}catch(e){}}recOn=false;if(rec&&rec.state!='inactive'){try{rec.stop()}catch(e){}}}
 function pickMime(fps){
-  var c=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4',
-    'video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  // Prefer webm on mobile – mp4 high-profile often causes 3-5s cuts
+  var c=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm',
+         'video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4'];
   return c.filter(function(q){return MediaRecorder.isTypeSupported(q)})[0]||''}
-
 function wlOn(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}
 function wlOff(){try{if(wl){wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(recOn&&document.hidden)recHid=true});
 function startRec(){
   if(!window.MediaRecorder){msg('Browser ini nggak support MediaRecorder');return}
   if(recOn)return;
-  var fps=+$('fps').value,hasAu=!!(audio&&dest);
+  var fps=+$('fps').value||30;
+  // Durasi panjang + 60fps sering bikin HP cut di 3-5 detik
+  if(dur>28 && fps>30){fps=30}
+  var hasAu=!!(audio&&dest);
   var rdy=hasAu?actx.resume():Promise.resolve();
   rdy.catch(function(){}).then(function(){
     if(hasAu&&actx.state!='running'){msg('Suara diblokir browser. Tap layar sekali lalu klik rekam lagi.');return}
     var st=cv.captureStream(fps);
     if(hasAu)dest.stream.getAudioTracks().forEach(function(a){st.addTrack(a)});
-    var mt=pickMime(fps),opt={videoBitsPerSecond:fps>=60?10e6:6e6,audioBitsPerSecond:160000};
+    var mt=pickMime(fps);
+    // Bitrate lebih aman – 8-12Mbps sering bikin encoder drop di mobile
+    var vbr = fps>=60 ? 5.5e6 : (dur>35 ? 3.8e6 : 5e6);
+    var opt={videoBitsPerSecond:vbr, audioBitsPerSecond:128000};
     if(mt)opt.mimeType=mt;
     chunks=[];recCancel=false;recHid=false;recErr='';
     try{rec=new MediaRecorder(st,opt)}catch(e){msg('Gagal bikin recorder: '+e.message);return}
@@ -252,15 +249,20 @@ function startRec(){
     rec.onstop=function(){
       wlOff();recOn=false;
       if(recCancel){msg('');return}
+      try{if(rec&&rec.requestData)rec.requestData()}catch(e){}
       var el=(performance.now()-recT0)/1000,mime=rec.mimeType||mt||'video/webm',ext=mime.indexOf('mp4')>-1?'mp4':'webm';
-      if(!chunks.length){msg('Render gagal: browser tidak mengirim data video. Coba 30 fps dan jangan pindah aplikasi.');return}
-      var blob=new Blob(chunks,{type:mime}),a=document.createElement('a'),outUrl=URL.createObjectURL(blob);a.href=outUrl;a.download='code-lyric.'+ext;a.click();setTimeout(function(){URL.revokeObjectURL(outUrl)},60000);
+      if(!chunks.length){msg('Rekaman kosong. Coba 30fps + tutup app lain + jangan pindah tab.');return}
+      var blob=new Blob(chunks,{type:mime});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='code-lyric.'+ext;a.click();
       var info='Selesai: '+el.toFixed(1)+' dtk, .'+ext+(hasAu?'':', TANPA suara (pilih file audio dulu)');
-      if(recErr||el<dur-1)info+='. Rekaman kepotong'+(recErr?' ('+recErr+')':'')+', coba 30 fps dan tutup app lain';
+      if(recErr||el<dur-1.5)info+='. Rekaman kepotong'+(recErr?' ('+recErr+')':'')+'. Solusi: pilih 30 fps, tutup app lain, jangan pindah tab/app.';
       else if(recHid)info+='. Layar sempat pindah app/tab, cek hasilnya';
-      msg(info);setTimeout(function(){msg('')},9000)};
-    recOn=true;recT0=performance.now();recLastMsg=0;rec.start();restart();wlOn();
-    msg('Merekam'+(hasAu?'':' (tanpa audio)')+'... jangan pindah app sampai selesai')})}
+      msg(info);setTimeout(function(){msg('')},11000)};
+    recOn=true;recT0=performance.now();restart();
+    // timeslice 250ms = flush lebih sering, mengurangi risiko total loss
+    rec.start(250);
+    wlOn();
+    msg('Merekam'+(hasAu?'':' (tanpa audio)')+'... JANGAN pindah app/tab sampai selesai')})}
 $('go').onclick=start;
 $('bk').onclick=function(){run=false;if(recOn){recCancel=true;stopRec()}recOn=false;if(audio)audio.pause();wlOff();document.body.classList.remove('play')};
 $('rs').onclick=restart;
