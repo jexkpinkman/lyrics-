@@ -42,30 +42,16 @@ canvas{height:100%;max-width:100%;aspect-ratio:9/16;background:#000;display:bloc
 <body>
 <div id="setup">
   <h1>code_lyric_video()</h1>
-  <label for="ly">Lirik (satu baris = satu baris kode). Waktunya diisi otomatis lewat tombol Tap.</label>
-  <textarea id="ly" spellcheck="false">Sadness all I want to say
-And it seems to run away
-I'll run away
-With you tonight
-Launder all my sins away
-And just like that mistakes are made
-You know
-Tonight the world dies
-I don't mind
-(Read the writing on the wall)
-Mother cries
-(Tortured voices as we crawl)
-Find me on my better days
-To lose it once again
-But I seem to find out better ways
-To consciously pretend</textarea>
+  <label for="ly">Lirik (satu baris = satu baris kode, baris kosong = pisah bagian). Waktunya diisi lewat tombol Tap.</label>
+  <textarea id="ly" spellcheck="false" placeholder="Tempel lirik di sini, satu baris = satu baris kode.&#10;Baris kosong = pisah bagian (verse / chorus).&#10;(Teks dalam kurung) = jadi komentar."></textarea>
+  <div id="lyh" style="font-size:13px;color:#e5484d;margin-top:4px"></div>
   <label for="fn">Nama file (muncul di tab / terminal)</label>
   <input id="fn" type="text" value="jack.js">
   <label for="lg">Bahasa pemrograman</label>
   <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select>
   <label for="bgs">Latar / tampilan</label>
-  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="vsln">VS Code Dark+ + nomor baris</option><option value="vps">VPS / SSH (root@vps)</option><option value="nano">VPS nano editor (ada nomor baris)</option><option value="term">Terminal hitam (prompt $)</option><option value="ubun">Terminal Ubuntu ungu</option><option value="gh">Code GitHub dark</option><option value="plain">Code polos hitam</option></select>
-  <label for="wm">Watermark</label>
+  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="vsln">VS Code Dark+ + nomor baris</option><option value="vps">VPS / SSH (root@vps)</option><option value="nano">VPS nano editor (ada nomor baris)</option><option value="ij">JetBrains Darcula (tab + status bar)</option><option value="sol">VS Code Solarized Dark</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin Mocha</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ps">Windows PowerShell (biru)</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau gelap</option><option value="term">Terminal hitam (prompt $)</option><option value="ubun">Terminal Ubuntu ungu</option><option value="gh">Code GitHub dark</option><option value="plain">Code polos hitam</option></select>
+  <label for="wm">Watermark (kosongkan = tanpa watermark)</label>
   <input id="wm" type="text" value="JexkCode">
   <label for="sty">Gaya ngetik</label>
   <select id="sty"><option value="n">Normal (sesekali typo)</option><option value="s">Halus (tanpa typo)</option><option value="c">Clean (bersih, huruf muncul pelan, tanpa noise)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select>
@@ -75,7 +61,7 @@ To consciously pretend</textarea>
   <select id="zm"><option value="0">Mati</option><option value="0.6">Halus</option><option value="1" selected>Normal</option><option value="1.8">Kuat</option></select>
   <label style="display:flex;gap:8px;align-items:center"><input id="str" type="checkbox" checked style="width:auto"> Struktur kode otomatis (fungsi, blok, kurung tutup, array, if, loop)</label>
   <label for="th">Warna kode</label>
-  <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select>
+  <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option><option value="nord">Nord</option><option value="tokyo">Tokyo Night</option><option value="catp">Catppuccin</option><option value="sol">Solarized</option><option value="gruv">Gruvbox</option><option value="onedark">One Dark</option></select>
   <label style="display:flex;gap:8px;align-items:center"><input id="fxg" type="checkbox" checked style="width:auto"> Efek glitch merah-biru di kata sedih</label>
   <label style="display:flex;gap:8px;align-items:center"><input id="lnum" type="checkbox" style="width:auto"> Nomor baris di kiri (untuk semua tampilan)</label>
   <label style="display:flex;gap:8px;align-items:center"><input id="emo" type="checkbox" checked style="width:auto"> Emoji otomatis di kata emosi (sedih, mati, malam, dll)</label>
@@ -115,7 +101,7 @@ var RED=new Set(['die','dies','dead','death','cry','cries','sin','sins','mistake
 var OUT=4.5,LH=118,MR=0.6;
 var S0=.9,px=0,off=false,recOn=false,recorder=null,adest=null,lastBlob=null,lastExt='webm',an=null,adat=null,actx=null,bassS=0,bassAvg=0,kick=0,lastKick=0,L=[],total=0,lastEnd=0,beat=0,WM='JexkCode',audio=null,run=false,t0=0,prev=0,Tprev=0,sm=0,gUntil=0,flash=0;
 var LANGS={js:{name:'JavaScript',ext:'js',cm:'// ',semi:'r',dot:'.',pre:'',run:'node',ic:'#f1e05a'},py:{name:'Python',ext:'py',cm:'# ',semi:'',dot:'.',pre:'',run:'python3',ic:'#4b8bbe'},java:{name:'Java',ext:'java',cm:'// ',semi:'a',dot:'.',pre:'',run:'java',ic:'#b07219'},php:{name:'PHP',ext:'php',cm:'// ',semi:'a',dot:'->',pre:'$',run:'php',ic:'#8892bf'},rs:{name:'Rust',ext:'rs',cm:'// ',semi:'a',dot:'::',pre:'',run:'rustc',ic:'#dea584'},lua:{name:'Lua',ext:'lua',cm:'-- ',semi:'',dot:'.',pre:'',run:'lua',ic:'#51a0cf'},sh:{name:'Shell',ext:'sh',cm:'# ',semi:'',dot:'.',pre:'',run:'bash',ic:'#89e051'},ts:{name:'TypeScript',ext:'ts',cm:'// ',semi:'a',dot:'.',pre:'',run:'ts-node',ic:'#3178c6'},cpp:{name:'C++',ext:'cpp',cm:'// ',semi:'a',dot:'::',pre:'',run:'./a.out',ic:'#f34b7d'},c:{name:'C',ext:'c',cm:'// ',semi:'a',dot:'->',pre:'',run:'./a.out',ic:'#a8b9cc'},cs:{name:'C#',ext:'cs',cm:'// ',semi:'a',dot:'.',pre:'',run:'dotnet run',ic:'#178600'},go:{name:'Go',ext:'go',cm:'// ',semi:'',dot:'.',pre:'',run:'go run',ic:'#00add8'},kt:{name:'Kotlin',ext:'kt',cm:'// ',semi:'',dot:'.',pre:'',run:'kotlin',ic:'#a97bff'},swift:{name:'Swift',ext:'swift',cm:'// ',semi:'',dot:'.',pre:'',run:'swift',ic:'#f05138'},rb:{name:'Ruby',ext:'rb',cm:'# ',semi:'',dot:'.',pre:'',run:'ruby',ic:'#cc342d'},dart:{name:'Dart',ext:'dart',cm:'// ',semi:'a',dot:'.',pre:'',run:'dart run',ic:'#00b4ab'}};var LG=LANGS.js;
-var BGS={vsc:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc'},mono:{st:'v',bg:'#272822',bar:'#1e1f1c',ac:'#a6e22e',sb:'#3e3d32'},drac:{st:'v',bg:'#282a36',bar:'#21222c',ac:'#bd93f9',sb:'#6272a4'},term:{st:'t',bg:'#0c0c0c',bar:'#1f1f1f'},ubun:{st:'t',bg:'#300a24',bar:'#2c001e'},gh:{st:'c',bg:'#0d1117',bar:'#161b22'},plain:{st:'c',bg:'#000000',bar:'#0a0b0d'},vsln:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc',ln:1},vps:{st:'p',bg:'#0b0f14',bar:'#161b22'},nano:{st:'n',bg:'#0c0c0c',bar:'#d4d4d4',ln:1}};var BG=BGS.vsc,FN='jack.js',LN=false;
+var BGS={vsc:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc'},mono:{st:'v',bg:'#272822',bar:'#1e1f1c',ac:'#a6e22e',sb:'#3e3d32'},drac:{st:'v',bg:'#282a36',bar:'#21222c',ac:'#bd93f9',sb:'#6272a4'},term:{st:'t',bg:'#0c0c0c',bar:'#1f1f1f'},ubun:{st:'t',bg:'#300a24',bar:'#2c001e'},gh:{st:'c',bg:'#0d1117',bar:'#161b22'},plain:{st:'c',bg:'#000000',bar:'#0a0b0d'},vsln:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc',ln:1},vps:{st:'p',bg:'#0b0f14',bar:'#161b22'},nano:{st:'n',bg:'#0c0c0c',bar:'#d4d4d4',ln:1},ij:{st:'v',bg:'#2b2b2b',bar:'#3c3f41',ac:'#4a88c7',sb:'#3c3f41'},sol:{st:'v',bg:'#002b36',bar:'#073642',ac:'#268bd2',sb:'#268bd2'},nord:{st:'v',bg:'#2e3440',bar:'#3b4252',ac:'#88c0d0',sb:'#5e81ac'},tok:{st:'v',bg:'#1a1b26',bar:'#16161e',ac:'#7aa2f7',sb:'#3d59a1'},cat:{st:'v',bg:'#1e1e2e',bar:'#181825',ac:'#cba6f7',sb:'#6c7086'},one:{st:'v',bg:'#282c34',bar:'#21252b',ac:'#61afef',sb:'#2c313a'},gruv:{st:'v',bg:'#282828',bar:'#1d2021',ac:'#fabd2f',sb:'#504945'},ps:{st:'t',bg:'#012456',bar:'#0b3a7a',tt:'Windows PowerShell',pr:'PS C:\\Users\\jexk>'},termux:{st:'t',bg:'#000000',bar:'#1a1a1a',tt:'Termux',pr:'~ $'},retro:{st:'t',bg:'#001a00',bar:'#002a00',tt:'tty1',pr:'user@retro:~$'}};var BG=BGS.vsc,FN='jack.js',LN=false;
 var CLN=false,TTN=0,EMO=true;
 var CAMEL={js:1,ts:1,java:1,cs:1,kt:1,swift:1,dart:1,go:1,php:1},LGK='js',STR=true,ZMF=1,ENV=null,SEEN={},PK=-1,VARS=[],GTAIL=0,CS=-1;
 var LX={js:{d:'const ',a:' = ',s:';',aw:'await ',r:'return ',p:['console.log(',')'],ar:['[',']'],i:['if (',') ',''],f:['for (let i = 0; i < 3; i++) ',''],t:['throw new Error(',')'],fn:['function {n}() {','}']},ts:{d:'const ',a:' = ',s:';',aw:'await ',r:'return ',p:['console.log(',')'],ar:['[',']'],i:['if (',') ',''],f:['for (let i = 0; i < 3; i++) ',''],t:['throw new Error(',')'],fn:['function {n}(): void {','}']},py:{d:'',a:' = ',s:'',aw:'await ',r:'return ',p:['print(',')'],ar:['[',']'],i:['if ',': ',''],f:['for i in range(3): ',''],t:['raise Exception(',')'],fn:['def {n}():','']},java:{d:'var ',a:' = ',s:';',aw:'',r:'return ',p:['System.out.println(',')'],ar:['List.of(',')'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['throw new RuntimeException(',')'],fn:['void {n}() {','}']},cs:{d:'var ',a:' = ',s:';',aw:'await ',r:'return ',p:['Console.WriteLine(',')'],ar:['new[] { ',' }'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['throw new Exception(',')'],fn:['void {n}() {','}']},go:{d:'',a:' := ',s:'',aw:'',r:'return ',p:['fmt.Println(',')'],ar:['[]string{','}'],i:['if ',' { ',' }'],f:['for i := 0; i < 3; i++ { ',' }'],t:['panic(',')'],fn:['func {n}() {','}']},rs:{d:'let ',a:' = ',s:';',aw:'',r:'return ',p:['println!(',')'],ar:['vec![',']'],i:['if ',' { ',' }'],f:['for i in 0..3 { ',' }'],t:['panic!(',')'],fn:['fn {n}() {','}']},kt:{d:'val ',a:' = ',s:'',aw:'',r:'return ',p:['println(',')'],ar:['listOf(',')'],i:['if (',') ',''],f:['repeat(3) { ',' }'],t:['throw Exception(',')'],fn:['fun {n}() {','}']},swift:{d:'let ',a:' = ',s:'',aw:'await ',r:'return ',p:['print(',')'],ar:['[',']'],i:['if ',' { ',' }'],f:['for i in 0..<3 { ',' }'],t:['fatalError(',')'],fn:['func {n}() {','}']},rb:{d:'',a:' = ',s:'',aw:'',r:'return ',p:['puts ',''],ar:['[',']'],i:['if ',' then ',' end'],f:['3.times { ',' }'],t:['raise ',''],fn:['def {n}','end']},lua:{d:'local ',a:' = ',s:'',aw:'',r:'return ',p:['print(',')'],ar:['{','}'],i:['if ',' then ',' end'],f:['for i = 1, 3 do ',' end'],t:['error(',')'],fn:['function {n}()','end']},sh:{d:'',a:'=',s:'',aw:'',r:'echo ',p:['echo ',''],ar:['(',')'],i:['[ ',' ] && ',''],f:['for i in 1 2 3; do ','; done'],t:['exit 1 # ',''],fn:['{n}() {','}']},php:{d:'',a:' = ',s:';',aw:'',r:'return ',p:['echo ',''],ar:['[',']'],i:['if (',') ',''],f:['for ($i = 0; $i < 3; $i++) ',''],t:['throw new Exception(',')'],fn:['function {n}() {','}']},dart:{d:'final ',a:' = ',s:';',aw:'await ',r:'return ',p:['print(',')'],ar:['[',']'],i:['if (',') ',''],f:['for (var i = 0; i < 3; i++) ',''],t:['throw Exception(',')'],fn:['void {n}() {','}']},cpp:{d:'auto ',a:' = ',s:';',aw:'',r:'return ',p:['std::cout << ',' << std::endl'],ar:['{','}'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['throw std::runtime_error(',')'],fn:['void {n}() {','}']},c:{d:'int ',a:' = ',s:';',aw:'',r:'return ',p:['printf(',')'],ar:['{','}'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['abort(',')'],fn:['void {n}() {','}']}};
@@ -208,7 +194,7 @@ function emoOf(ws,raw){
   return o.join('')
 }
 var STY='n',FXG=true,FXC=1,TH={bar:'rgba(30,70,95,.55)',ln:'rgba(34,211,238,.35)',hd:'#22d3ee'};
-var THEMES={neon:{id:'#22d3ee',fn:'#ff9f1c',p:'#f5c518',str:'#2ee6a6',arg:'#8b7cf6',kw:'#3b9cff',err:'#ff2d55',bar:'rgba(30,70,95,.55)',ln:'rgba(34,211,238,.35)',hd:'#22d3ee'},hijau:{id:'#39ff88',fn:'#b6ff3b',p:'#e8ffe0',str:'#2ee6a6',arg:'#7dffb0',kw:'#00d9a0',err:'#ff2d55',bar:'rgba(10,70,40,.55)',ln:'rgba(57,255,136,.35)',hd:'#39ff88'},merah:{id:'#ff6b6b',fn:'#ffb347',p:'#ffd166',str:'#ff9a8b',arg:'#ff7ac6',kw:'#ff5d5d',err:'#ffffff',bar:'rgba(90,20,30,.55)',ln:'rgba(255,90,90,.35)',hd:'#ff5d5d'},ungu:{id:'#c084fc',fn:'#f0abfc',p:'#fde68a',str:'#67e8f9',arg:'#a5b4fc',kw:'#818cf8',err:'#ff2d55',bar:'rgba(60,30,95,.55)',ln:'rgba(192,132,252,.35)',hd:'#c084fc'}};
+var THEMES={neon:{id:'#22d3ee',fn:'#ff9f1c',p:'#f5c518',str:'#2ee6a6',arg:'#8b7cf6',kw:'#3b9cff',err:'#ff2d55',bar:'rgba(30,70,95,.55)',ln:'rgba(34,211,238,.35)',hd:'#22d3ee'},hijau:{id:'#39ff88',fn:'#b6ff3b',p:'#e8ffe0',str:'#2ee6a6',arg:'#7dffb0',kw:'#00d9a0',err:'#ff2d55',bar:'rgba(10,70,40,.55)',ln:'rgba(57,255,136,.35)',hd:'#39ff88'},merah:{id:'#ff6b6b',fn:'#ffb347',p:'#ffd166',str:'#ff9a8b',arg:'#ff7ac6',kw:'#ff5d5d',err:'#ffffff',bar:'rgba(90,20,30,.55)',ln:'rgba(255,90,90,.35)',hd:'#ff5d5d'},ungu:{id:'#c084fc',fn:'#f0abfc',p:'#fde68a',str:'#67e8f9',arg:'#a5b4fc',kw:'#818cf8',err:'#ff2d55',bar:'rgba(60,30,95,.55)',ln:'rgba(192,132,252,.35)',hd:'#c084fc'},nord:{id:'#88c0d0',fn:'#ebcb8b',p:'#d8dee9',str:'#a3be8c',arg:'#b48ead',kw:'#81a1c1',err:'#bf616a',bar:'rgba(67,76,94,.6)',ln:'rgba(136,192,208,.35)',hd:'#88c0d0'},tokyo:{id:'#7dcfff',fn:'#e0af68',p:'#c0caf5',str:'#9ece6a',arg:'#bb9af7',kw:'#7aa2f7',err:'#f7768e',bar:'rgba(36,40,59,.7)',ln:'rgba(122,162,247,.35)',hd:'#7aa2f7'},catp:{id:'#89dceb',fn:'#f9e2af',p:'#cdd6f4',str:'#a6e3a1',arg:'#cba6f7',kw:'#89b4fa',err:'#f38ba8',bar:'rgba(49,50,68,.65)',ln:'rgba(203,166,247,.35)',hd:'#cba6f7'},sol:{id:'#2aa198',fn:'#b58900',p:'#93a1a1',str:'#859900',arg:'#6c71c4',kw:'#268bd2',err:'#dc322f',bar:'rgba(7,54,66,.7)',ln:'rgba(38,139,210,.35)',hd:'#268bd2'},gruv:{id:'#83a598',fn:'#fabd2f',p:'#ebdbb2',str:'#b8bb26',arg:'#d3869b',kw:'#fb4934',err:'#ff2d55',bar:'rgba(60,56,54,.7)',ln:'rgba(250,189,47,.35)',hd:'#fabd2f'},onedark:{id:'#56b6c2',fn:'#e5c07b',p:'#abb2bf',str:'#98c379',arg:'#c678dd',kw:'#61afef',err:'#e06c75',bar:'rgba(44,49,60,.7)',ln:'rgba(97,175,239,.35)',hd:'#61afef'}};
 var LIVE=0,lt=null;function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 
@@ -325,8 +311,8 @@ function chrome(idx){
     [['^G','Help'],['^O','Write Out'],['^W','Where Is'],['^X','Exit']].forEach(function(k,i){var x0=24+i*262;x.fillStyle='#d4d4d4';x.fillRect(x0,H-44,48,34);x.fillStyle='#111111';x.font='600 22px '+FONT;x.fillText(k[0],x0+6,H-27);x.fillStyle='#d4d4d4';x.font='500 22px '+FONT;x.fillText(k[1],x0+58,H-27)});
   }else if(B.st=='t'){
     ['#ff5f56','#ffbd2e','#27c93f'].forEach(function(c,i){x.fillStyle=c;x.beginPath();x.arc(62+i*50,55,14,0,6.2832);x.fill()});
-    x.fillStyle='#9aa0a6';x.fillText('jexk@term: ~/'+FN,240,55);
-    x.fillStyle=TH.hd;x.fillText('$',48,176);x.fillStyle='#e8eaed';x.fillText(LG.run+' '+FN,84,176);
+    x.fillStyle='#9aa0a6';x.fillText(B.tt||'jexk@term: ~/'+FN,240,55);
+    var pr=B.pr||'$';x.fillStyle=TH.hd;x.fillText(pr,48,176);x.fillStyle='#e8eaed';x.fillText(LG.run+' '+FN,48+x.measureText(pr+' ').width,176);
   }else{
     x.fillStyle=B.bg;x.fillRect(40,28,tw,82);x.fillStyle=B.ac||TH.hd;x.fillRect(40,28,tw,3);
     x.fillStyle=LG.ic;x.beginPath();x.arc(68,70,8,0,6.2832);x.fill();
@@ -410,20 +396,23 @@ function frame(now,man){
   var cs=1-oe;
   x.textAlign='right';x.font='700 40px '+FONT;
   x.fillStyle='rgba(255,255,255,'+(.45*cs)+')';x.shadowBlur=0;
-  x.fillText(WM,W-48,H-70);
-  if(oe>0){var ws=.6+.4*oe;x.save();x.translate(W/2,H/2);x.scale(ws,ws);x.textAlign='center';x.font='700 130px '+FONT;
+  if(WM)x.fillText(WM,W-48,H-70);
+  if(oe>0&&WM){var ws=.6+.4*oe;x.save();x.translate(W/2,H/2);x.scale(ws,ws);x.textAlign='center';x.font='700 130px '+FONT;
     x.fillStyle='rgba(255,255,255,'+oe+')';x.shadowBlur=0;x.fillText(WM,0,0);x.restore()}
   x.shadowBlur=0;x.textAlign='left';
 }
 
+function needLy(){var a=$('ly');a.style.borderColor='#e5484d';$('lyh').textContent='Isi lirik dulu.';a.focus()}
+$('ly').addEventListener('input',function(){this.style.borderColor='';$('lyh').textContent=''});
 function start(){
+  if(!$('ly').value.trim()){needLy();return}
   S0=parseFloat($('s0').value);if(!(S0>=0))S0=.9;
   LGK=LANGS[$('lg').value]?$('lg').value:'js';LG=LANGS[LGK];STR=$('str').checked;ZMF=parseFloat($('zm').value);if(!(ZMF>=0))ZMF=1;BG=BGS[$('bgs').value]||BGS.vsc;LN=$('lnum').checked||!!BG.ln;FN=$('fn').value.trim()||'jack.'+LG.ext;
   STY=$('sty').value;CLN=STY=='c';EMO=$('emo').checked;parseCus($('emoc').value);FXG=$('fxg').checked&&!CLN;FXC=parseFloat($('cam').value);if(!(FXC>=0))FXC=1;if(CLN&&$('cam').value=='1')FXC=.55;
   var T0=THEMES[$('th').value]||THEMES.neon;for(var kk in T0){if(kk in PAL)PAL[kk]=T0[kk]}TH={bar:T0.bar,ln:T0.ln,hd:T0.hd};
   build($('ly').value,parseFloat($('bpm').value)||0);
-  if(!L.length)return;
-  WM=$('wm').value.trim()||'JexkCode';
+  if(!L.length){needLy();return}
+  WM=$('wm').value.trim();
   var f=$('au').files[0];
   if(audio){audio.pause();audio=null}
   if(f){audio=new Audio(URL.createObjectURL(f));audio.loop=true;
@@ -520,9 +509,11 @@ function showTap(){var i=tapT.length;$('tapn').textContent=(i+1)+' / '+tapL.leng
 function endTap(){if(tapA){tapA.pause();tapA=null}$('tapui').style.display='none'}
 var tapE=[],dn=false,cs=0;
 function doDown(){if(!tapA||dn)return;dn=true;cs=Math.max(0,tapA.currentTime-LAT);$('tapx').style.color='#35d6ff'}
-function doUp(){if(!dn||!tapA)return;dn=false;$('tapx').style.color='';var e=Math.max(cs+.4,tapA.currentTime-LAT);tapT.push(cs);tapE.push(e);if(tapT.length>=tapL.length){var ts=tapT.slice(),te=tapE.slice();endTap();$('ly').value=tapL.map(function(s,i){return '@'+ts[i].toFixed(2)+'-'+te[i].toFixed(2)+' '+s}).join('\n');$('fit').checked=true}else showTap()}
+function doUp(){if(!dn||!tapA)return;dn=false;$('tapx').style.color='';var e=Math.max(cs+.4,tapA.currentTime-LAT);tapT.push(cs);tapE.push(e);if(tapT.length>=tapL.length){var ts=tapT.slice(),te=tapE.slice();endTap();$('ly').value=tapL.map(function(s,i){return (tapBr[i]?'\n':'')+'@'+ts[i].toFixed(2)+'-'+te[i].toFixed(2)+' '+s}).join('\n');$('fit').checked=true}else showTap()}
+var tapBr={};
 $('tap').onclick=function(){var f=$('au').files[0];if(!f){alert('Pilih file audio dulu.');return}
-  tapL=$('ly').value.split('\n').map(function(s){return s.trim().replace(/^@\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?\s+/,'')}).filter(Boolean);if(!tapL.length)return;
+  tapBr={};var tc=0,tb=false;$('ly').value.split('\n').forEach(function(q){q=q.trim();if(!q){if(tc)tb=true;return}if(tb){tapBr[tc]=1;tb=false}tc++});
+  tapL=$('ly').value.split('\n').map(function(s){return s.trim().replace(/^@\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?\s+/,'')}).filter(Boolean);if(!tapL.length){needLy();return}
   tapT=[];tapE=[];dn=false;tapA=new Audio(URL.createObjectURL(f));tapA.playbackRate=.75;tapA.play().catch(function(){});$('tapui').style.display='flex';showTap()};
 $('tapui').addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;e.preventDefault();doDown()});window.addEventListener('pointerup',doUp);window.addEventListener('pointercancel',doUp);
 $('tapundo').onclick=function(){dn=false;if(tapT.length){tapT.pop();tapE.pop();showTap()}};
