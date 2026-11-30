@@ -32,3 +32,5 @@ button.alt{width:100%;margin-top:12px;background:var(--panel);color:var(--fg);bo
 #tapui .hint{font-size:13px;color:#7d8794;margin-top:10px;max-width:340px}
 #tapui .row{display:flex;gap:8px;margin-top:18px}
 #tapui button{background:#1b2028;color:#e8ecf1}
+label.chk{display:flex;gap:8px;align-items:center}
+label.chk input{width:auto}
