@@ -14,11 +14,28 @@
 merry christmas
 only you
 (whisper it)
-i died slowly</textarea>
+i died slowly
+
+why does the night feel so cold
+i cry alone</textarea>
+  <label for="lg">Bahasa pemrograman</label>
+  <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select>
+  <label for="fn">Nama file (tampil di tab / terminal)</label>
+  <input id="fn" type="text" value="jack.js">
+  <label for="bgs">Tampilan</label>
+  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option><option value="gh">GitHub dark</option><option value="black">Hitam pekat (polos)</option></select>
+  <label for="th">Warna kode</label>
+  <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select>
+  <label for="sty">Gaya ngetik</label>
+  <select id="sty"><option value="n">Normal (sesekali typo lalu dikoreksi)</option><option value="s">Halus (tanpa typo)</option><option value="c">Clean (huruf muncul pelan, tanpa noise)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select>
+  <label class="chk"><input id="str" type="checkbox" checked> Struktur kode otomatis (fungsi, kurung tutup)</label>
+  <label class="chk"><input id="fxg" type="checkbox" checked> Efek glitch merah-biru di kata sedih</label>
+  <label class="chk"><input id="emo" type="checkbox" checked> Emoji otomatis di kata emosi</label>
+  <label class="chk"><input id="lnum" type="checkbox"> Nomor baris di kiri</label>
+  <label for="emoc">Emoji kustom (kata=emoji, pisah koma)</label>
+  <input id="emoc" type="text" placeholder="contoh: jek=💀, kopi=☕">
   <label for="au">Audio (opsional, durasi + zoom ikut dentuman bass)</label>
   <input id="au" type="file" accept="audio/*">
-  <label for="th">Tema</label>
-  <select id="th"><option value="black">Hitam pekat (kayak video)</option><option value="vsc">VS Code Dark+</option><option value="drac">Dracula</option></select>
   <label for="cam">Kamera</label>
   <select id="cam"><option value="1">Goyang normal</option><option value="0">Diam</option><option value="1.8">Goyang kuat</option></select>
   <label for="zm">Zoom ikut beat</label>
@@ -29,14 +46,14 @@ i died slowly</textarea>
   <input id="wm" type="text" value="JexkCode">
   <label for="fps">Kualitas render</label>
   <select id="fps"><option value="60">1080x1920 60 fps</option><option value="30">1080x1920 30 fps</option></select>
-  <button id="tap" class="alt">Tap sinkron: tahan tiap baris</button>
+  <button id="tap" class="alt">Tap sinkron: tahan tiap baris (cocokin tempo + lirik)</button>
   <div id="terr"></div><div id="tst"></div>
   <button id="go">Mulai</button>
 </div>
 <div id="tapui"><div id="tapn"></div><div id="tapx"></div><div id="tapnext"></div><div class="hint">TAHAN layar pas baris di atas mulai dinyanyiin, LEPAS pas baris itu selesai. Lagu diputar 0.75x biar gampang.</div><div class="row"><button id="tapundo">Ulang baris</button><button id="tapcancel">Batal</button></div></div>
 <div id="app">
   <canvas id="c" width="1080" height="1920"></canvas>
-  <div id="ctl"><button id="bk">Kembali</button><button id="rs">Ulang</button><button id="rec">Rekam dan unduh</button></div>
+  <div id="ctl"><button id="bk">Kembali</button><button id="lp">Lirik lebih awal</button><button id="lm">Lirik lebih telat</button><button id="rs">Ulang</button><button id="rec">Rekam dan unduh</button></div>
   <div id="msg"></div>
 </div>
 <script src="app.js"></script>
