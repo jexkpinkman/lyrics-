@@ -62,19 +62,22 @@ To consciously pretend</textarea>
   <label for="fn">Nama file (muncul di tab / terminal)</label>
   <input id="fn" type="text" value="jack.js">
   <label for="lg">Bahasa pemrograman</label>
-  <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="sh">Shell</option></select>
+  <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select>
   <label for="bgs">Latar / tampilan</label>
   <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="vsln">VS Code Dark+ + nomor baris</option><option value="vps">VPS / SSH (root@vps)</option><option value="nano">VPS nano editor (ada nomor baris)</option><option value="term">Terminal hitam (prompt $)</option><option value="ubun">Terminal Ubuntu ungu</option><option value="gh">Code GitHub dark</option><option value="plain">Code polos hitam</option></select>
   <label for="wm">Watermark</label>
   <input id="wm" type="text" value="JexkCode">
   <label for="sty">Gaya ngetik</label>
-  <select id="sty"><option value="n">Normal (sesekali typo)</option><option value="s">Halus (tanpa typo)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select>
+  <select id="sty"><option value="n">Normal (sesekali typo)</option><option value="s">Halus (tanpa typo)</option><option value="c">Clean (bersih, huruf muncul pelan, tanpa noise)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select>
   <label for="cam">Kamera</label>
   <select id="cam"><option value="1">Goyang normal</option><option value="0">Diam</option><option value="1.8">Goyang kuat</option></select>
   <label for="th">Warna kode</label>
   <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select>
   <label style="display:flex;gap:8px;align-items:center"><input id="fxg" type="checkbox" checked style="width:auto"> Efek glitch merah-biru di kata sedih</label>
   <label style="display:flex;gap:8px;align-items:center"><input id="lnum" type="checkbox" style="width:auto"> Nomor baris di kiri (untuk semua tampilan)</label>
+  <label style="display:flex;gap:8px;align-items:center"><input id="emo" type="checkbox" checked style="width:auto"> Emoji otomatis di kata emosi (sedih, mati, malam, dll)</label>
+  <label for="qual">Kualitas video hasil render</label>
+  <select id="qual"><option value="hd60">1080p 60 fps (HD paling halus, render lebih lama)</option><option value="hd30">1080p 30 fps (HD)</option><option value="sd30">720p 30 fps (cepat)</option></select>
   <details style="margin-top:12px"><summary style="cursor:pointer;font-size:14px">Pengaturan lanjutan (nggak perlu kalau pakai Tap)</summary>
   <label for="bpm">BPM lagu (0 = bebas, tanpa sinkron beat)</label>
   <input id="bpm" type="number" value="67.5" min="0" max="300" step="0.5">
@@ -106,8 +109,11 @@ var PAL={id:'#22d3ee',fn:'#ff9f1c',p:'#f5c518',str:'#2ee6a6',arg:'#8b7cf6',kw:'#
 var RED=new Set(['die','dies','dead','death','cry','cries','sin','sins','mistakes','tortured','crawl','sadness','sad','pain','kill','hurt','hate','blood','lonely','mati','sedih','luka','sakit','benci','tangis']);
 var OUT=4.5,LH=118,MR=0.6;
 var S0=.9,px=0,off=false,recOn=false,recorder=null,adest=null,lastBlob=null,lastExt='webm',an=null,adat=null,actx=null,bassS=0,bassAvg=0,kick=0,lastKick=0,L=[],total=0,lastEnd=0,beat=0,WM='JexkCode',audio=null,run=false,t0=0,prev=0,Tprev=0,sm=0,gUntil=0,flash=0;
-var LANGS={js:{name:'JavaScript',ext:'js',cm:'// ',semi:'r',dot:'.',pre:'',run:'node',ic:'#f1e05a'},py:{name:'Python',ext:'py',cm:'# ',semi:'',dot:'.',pre:'',run:'python3',ic:'#4b8bbe'},java:{name:'Java',ext:'java',cm:'// ',semi:'a',dot:'.',pre:'',run:'java',ic:'#b07219'},php:{name:'PHP',ext:'php',cm:'// ',semi:'a',dot:'->',pre:'$',run:'php',ic:'#8892bf'},rs:{name:'Rust',ext:'rs',cm:'// ',semi:'a',dot:'::',pre:'',run:'rustc',ic:'#dea584'},lua:{name:'Lua',ext:'lua',cm:'-- ',semi:'',dot:'.',pre:'',run:'lua',ic:'#51a0cf'},sh:{name:'Shell',ext:'sh',cm:'# ',semi:'',dot:'.',pre:'',run:'bash',ic:'#89e051'}};var LG=LANGS.js;
+var LANGS={js:{name:'JavaScript',ext:'js',cm:'// ',semi:'r',dot:'.',pre:'',run:'node',ic:'#f1e05a'},py:{name:'Python',ext:'py',cm:'# ',semi:'',dot:'.',pre:'',run:'python3',ic:'#4b8bbe'},java:{name:'Java',ext:'java',cm:'// ',semi:'a',dot:'.',pre:'',run:'java',ic:'#b07219'},php:{name:'PHP',ext:'php',cm:'// ',semi:'a',dot:'->',pre:'$',run:'php',ic:'#8892bf'},rs:{name:'Rust',ext:'rs',cm:'// ',semi:'a',dot:'::',pre:'',run:'rustc',ic:'#dea584'},lua:{name:'Lua',ext:'lua',cm:'-- ',semi:'',dot:'.',pre:'',run:'lua',ic:'#51a0cf'},sh:{name:'Shell',ext:'sh',cm:'# ',semi:'',dot:'.',pre:'',run:'bash',ic:'#89e051'},ts:{name:'TypeScript',ext:'ts',cm:'// ',semi:'a',dot:'.',pre:'',run:'ts-node',ic:'#3178c6'},cpp:{name:'C++',ext:'cpp',cm:'// ',semi:'a',dot:'::',pre:'',run:'./a.out',ic:'#f34b7d'},c:{name:'C',ext:'c',cm:'// ',semi:'a',dot:'->',pre:'',run:'./a.out',ic:'#a8b9cc'},cs:{name:'C#',ext:'cs',cm:'// ',semi:'a',dot:'.',pre:'',run:'dotnet run',ic:'#178600'},go:{name:'Go',ext:'go',cm:'// ',semi:'',dot:'.',pre:'',run:'go run',ic:'#00add8'},kt:{name:'Kotlin',ext:'kt',cm:'// ',semi:'',dot:'.',pre:'',run:'kotlin',ic:'#a97bff'},swift:{name:'Swift',ext:'swift',cm:'// ',semi:'',dot:'.',pre:'',run:'swift',ic:'#f05138'},rb:{name:'Ruby',ext:'rb',cm:'# ',semi:'',dot:'.',pre:'',run:'ruby',ic:'#cc342d'},dart:{name:'Dart',ext:'dart',cm:'// ',semi:'a',dot:'.',pre:'',run:'dart run',ic:'#00b4ab'}};var LG=LANGS.js;
 var BGS={vsc:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc'},mono:{st:'v',bg:'#272822',bar:'#1e1f1c',ac:'#a6e22e',sb:'#3e3d32'},drac:{st:'v',bg:'#282a36',bar:'#21222c',ac:'#bd93f9',sb:'#6272a4'},term:{st:'t',bg:'#0c0c0c',bar:'#1f1f1f'},ubun:{st:'t',bg:'#300a24',bar:'#2c001e'},gh:{st:'c',bg:'#0d1117',bar:'#161b22'},plain:{st:'c',bg:'#000000',bar:'#0a0b0d'},vsln:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc',ln:1},vps:{st:'p',bg:'#0b0f14',bar:'#161b22'},nano:{st:'n',bg:'#0c0c0c',bar:'#d4d4d4',ln:1}};var BG=BGS.vsc,FN='jack.js',LN=false;
+var CLN=false,TTN=0,EMO=true;
+var EM={sadness:'🥀',sad:'😢',cries:'😢',cry:'😢',tears:'😢',dies:'💀',die:'💀',dead:'💀',death:'💀',tonight:'🌙',night:'🌙',world:'🌍',love:'💖',heart:'💔',broken:'💔',pain:'🩸',fire:'🔥',burn:'🔥',run:'🏃',away:'🌫',pretend:'🎭',mistakes:'💥',sins:'😈',tortured:'😖',voices:'🎤',crawl:'🐛',mind:'🧠',wall:'🧱',writing:'📝',better:'🌅',days:'🌅',mother:'👩',lose:'🥀',sedih:'😢',mati:'💀',malam:'🌙',cinta:'💖',luka:'🩸',hati:'💔',pergi:'🌫',rindu:'🥀',kangen:'🥀'};
+function emoOf(ws){var o=[];ws.forEach(function(w){var e=EM[w];if(e&&o.indexOf(e)<0&&o.length<2)o.push(e)});return o.join('')}
 var STY='n',FXG=true,FXC=1,TH={bar:'rgba(30,70,95,.55)',ln:'rgba(34,211,238,.35)',hd:'#22d3ee'};
 var THEMES={neon:{id:'#22d3ee',fn:'#ff9f1c',p:'#f5c518',str:'#2ee6a6',arg:'#8b7cf6',kw:'#3b9cff',err:'#ff2d55',bar:'rgba(30,70,95,.55)',ln:'rgba(34,211,238,.35)',hd:'#22d3ee'},hijau:{id:'#39ff88',fn:'#b6ff3b',p:'#e8ffe0',str:'#2ee6a6',arg:'#7dffb0',kw:'#00d9a0',err:'#ff2d55',bar:'rgba(10,70,40,.55)',ln:'rgba(57,255,136,.35)',hd:'#39ff88'},merah:{id:'#ff6b6b',fn:'#ffb347',p:'#ffd166',str:'#ff9a8b',arg:'#ff7ac6',kw:'#ff5d5d',err:'#ffffff',bar:'rgba(90,20,30,.55)',ln:'rgba(255,90,90,.35)',hd:'#ff5d5d'},ungu:{id:'#c084fc',fn:'#f0abfc',p:'#fde68a',str:'#67e8f9',arg:'#a5b4fc',kw:'#818cf8',err:'#ff2d55',bar:'rgba(60,30,95,.55)',ln:'rgba(192,132,252,.35)',hd:'#c084fc'}};
 var LIVE=0,lt=null;function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -149,14 +155,15 @@ function build(text,bpm){
       else{add(LG.pre+a,'id');add(LG.dot,'p');add(b,'fn');add('(','p');add('"','str');add(ws.slice(2).join(' '),'str');add('"','str');add(')','p')}
     }
     if(LG.semi=='a'||(LG.semi=='r'&&r()<.35))add(';','p');
+    if(EMO){var em=emoOf(ws);if(em){add('  '+LG.cm,'kw');add(em,'str')}}
     var full=[];
-    tk.forEach(function(o){for(var q=0;q<o.s.length;q++)full.push({ch:o.s[q],col:PAL[o.role]})});
-    var typo=STY=='s'?-1:full.length>8&&r()<(STY=='g'?.9:.3)?3+Math.floor(r()*(full.length-5)):-1;
+    tk.forEach(function(o){Array.from(o.s).forEach(function(ch){full.push({ch:ch,col:PAL[o.role]});if(ch.length>1)full.push({ch:' ',col:PAL[o.role]})})});
+    var typo=STY=='s'||STY=='c'?-1:full.length>8&&r()<(STY=='g'?.9:.3)?3+Math.floor(r()*(full.length-5)):-1;
     var ev=[],u=0;
     full.forEach(function(c,p){
       if(p==typo){ev.push({t:u,op:'a',c:{ch:'qwertyuiopasdfghjklzxcvbnm'[Math.floor(r()*26)],col:PAL.err}});u+=.28;ev.push({t:u,op:'d'});u+=.15}
       if(STY=='g'&&p>0&&r()<.16){ev.push({t:u+.04,op:'a',c:{ch:'!@#$%&*?<>/|'[Math.floor(r()*12)],col:PAL.err}});ev.push({t:u+.1,op:'d'});u+=.12}
-      u+=(STY=='s'?.07:r()<.25?.025:.055+r()*.05)+(/[._("]/.test(c.ch)?.07:0);
+      u+=(STY=='s'||STY=='c'?.07:r()<.25?.025:.055+r()*.05)+(/[._("]/.test(c.ch)?.07:0);
       ev.push({t:u,op:'a',c:c,hit:c.col===PAL.err&&(p==0||full[p-1].col!==PAL.err)});
     });
     tmp.push({ev:ev,full:full,u:u,fs:Math.min(78,(LN?840:940)/(full.length*MR)),gap:.55+r()*.5,pin:pin,pend:pend});
@@ -171,7 +178,7 @@ function build(text,bpm){
   });
   if(fit){lastEnd=lo.lim;total=D}else{lastEnd=L.length?L[L.length-1].end:1;total=lastEnd+1.4+OUT}
 }
-function typed(l,tt){var a=[];for(var i=0;i<l.ev.length;i++){var e=l.ev[i];if(e.t>tt)break;if(e.op=='a')a.push(e.c);else a.pop()}return a}
+function typed(l,tt){var a=[];for(var i=0;i<l.ev.length;i++){var e=l.ev[i];if(e.t>tt)break;if(e.op=='a')a.push({ch:e.c.ch,col:e.c.col,at:e.t});else a.pop()}return a}
 
 // atmosphere
 var dust=[];for(var i=0;i<70;i++)dust.push({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*8,v:.15+Math.random()*.5,a:.04+Math.random()*.12,c:Object.values(PAL)[i%7]});
@@ -180,9 +187,9 @@ var nc=document.createElement('canvas');nc.width=nc.height=160;(function(){var g
 var grain=x.createPattern(nc,'repeat');
 
 function drawChars(a,fs,ov,glow){
-  x.font='700 '+fs+'px '+FONT;x.textBaseline='middle';var cw=fs*MR;
-  for(var k=0;k<a.length;k++){var c=ov||a[k].col;x.fillStyle=c;if(glow){x.shadowColor=c;x.shadowBlur=glow}x.fillText(a[k].ch,k*cw,0)}
-  x.shadowBlur=0;
+  x.font='700 '+fs+'px '+FONT;x.textBaseline='middle';var cw=fs*MR,g0=x.globalAlpha;
+  for(var k=0;k<a.length;k++){var c=ov||a[k].col,rp=1;if(CLN&&a[k].at!=null){rp=clamp((TTN-a[k].at)/.16,0,1);rp=rp*rp*(3-2*rp)}x.globalAlpha=g0*rp;x.fillStyle=c;if(glow){x.shadowColor=c;x.shadowBlur=glow}x.fillText(a[k].ch,k*cw,CLN?(1-rp)*fs*.2:0)}
+  x.shadowBlur=0;x.globalAlpha=g0;
 }
 var RAIN='01{}();<>=/+*[]&|$#';
 function bg(T,dt){
@@ -274,7 +281,7 @@ function frame(now,man){
   for(var i=Math.max(0,Math.floor(sm)-8);i<=idx;i++){
     var l=L[i],d=sm-i,s=1/(1+.09*Math.max(d,0)),al=clamp(1-.17*d,0,1)*(1-clamp(oe*1.4,0,1));
     if(al<=.01)continue;
-    var y=-LH*d/(1+.07*Math.max(d,0)),isA=(i==idx),arr=isA?typed(l,T-l.st):l.full;
+    var y=-LH*d/(1+.07*Math.max(d,0)),isA=(i==idx),arr=isA?typed(l,T-l.st):l.full;TTN=T-l.st;
     x.save();x.translate(left-d*14,y);x.scale(s,s);x.globalAlpha=al;
     if(LN){x.font='700 '+Math.round(l.fs*.62)+'px '+FONT;x.textBaseline='middle';x.textAlign='right';x.fillStyle=isA?'#cccccc':'#6e7681';x.fillText(String(i+1),-26,0);x.textAlign='left'}
     var bl=Math.max(0,d-.6)*3;x.textBaseline='middle';if(bl>0.1&&'filter' in x)x.filter='blur('+bl.toFixed(1)+'px)';
@@ -299,7 +306,7 @@ function frame(now,man){
   x.restore();
 
   x.globalAlpha=1;x.fillStyle=vig;x.fillRect(0,0,W,H);
-  x.globalAlpha=.025;x.save();x.translate(Math.random()*160,Math.random()*160);x.fillStyle=grain;x.fillRect(-160,-160,W+320,H+320);x.restore();
+  if(!CLN){x.globalAlpha=.025;x.save();x.translate(Math.random()*160,Math.random()*160);x.fillStyle=grain;x.fillRect(-160,-160,W+320,H+320);x.restore()}
   if(flash>0){x.globalAlpha=flash*.04;x.fillStyle='#ff0028';x.fillRect(0,0,W,H)}
 
   // watermark
@@ -316,7 +323,7 @@ function frame(now,man){
 function start(){
   S0=parseFloat($('s0').value);if(!(S0>=0))S0=.9;
   LG=LANGS[$('lg').value]||LANGS.js;BG=BGS[$('bgs').value]||BGS.vsc;LN=$('lnum').checked||!!BG.ln;FN=$('fn').value.trim()||'jack.'+LG.ext;
-  STY=$('sty').value;FXG=$('fxg').checked;FXC=parseFloat($('cam').value);if(!(FXC>=0))FXC=1;
+  STY=$('sty').value;CLN=STY=='c';EMO=$('emo').checked;FXG=$('fxg').checked&&!CLN;FXC=parseFloat($('cam').value);if(!(FXC>=0))FXC=1;if(CLN&&$('cam').value=='1')FXC=.55;
   var T0=THEMES[$('th').value]||THEMES.neon;for(var kk in T0){if(kk in PAL)PAL[kk]=T0[kk]}TH={bar:T0.bar,ln:T0.ln,hd:T0.hd};
   build($('ly').value,parseFloat($('bpm').value)||0);
   if(!L.length)return;
@@ -332,16 +339,17 @@ function start(){
 }
 function restart(){t0=performance.now();Tprev=0;sm=0;if(audio){audio.currentTime=0;audio.play().catch(function(){})}}
 function say(t){var m=$('msg');m.textContent=t;m.style.display=t?'block':'none'}
+function dl(blob,ext){var a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='Jexk-lyrics.'+ext;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);say('Video diunduh. Cek folder Download.')}
 function save(blob,ext){
   var C=window.claude;
-  if(!C||!C.use){say('Fitur unduh tidak tersedia di tampilan ini.');return}
+  if(!C||!C.use){dl(blob,ext);return}
   C.use('downloads').then(function(d){
-    if(!d){say('Fitur unduh tidak tersedia di tampilan ini.');return}
+    if(!d){dl(blob,ext);return}
     say('Video siap. Konfirmasi unduhan di layar.');
     d.save({filename:'Jexk-lyrics.'+ext,data:blob}).then(function(){say('Video tersimpan.')}).catch(function(e){
       var c=e&&e.code;
       say(c=='host_unavailable'?'Aplikasi ini belum bisa menyimpan file. Buka halaman ini di browser Chrome, lalu rekam lagi.':c=='declined'?'Unduhan dibatalkan. Tekan Unduh lagi kalau mau simpan.':'Gagal menyimpan ('+(c||'error')+'). Coba Unduh lagi.')});
-  });
+  }).catch(function(){dl(blob,ext)});
 }
 function startRec(){
   if(recOn||!run)return;
@@ -365,30 +373,33 @@ function startRec(){
 async function renderMp4(){
   if(off||recOn||!run)return;
   if(!window.Mp4Muxer||!window.VideoEncoder||!window.VideoFrame){startRec();return}
-  var FPS=30,N=Math.ceil(total*FPS),f=$('au').files[0],ch=0,sr=0,pcm=null,ac='aac',err=null;
+  var FPS=30,VW=720,VH=1280,BR=6e6,CD='avc1.64001f',N=0,f=$('au').files[0],ch=0,sr=0,pcm=null,ac='aac',err=null;
   try{
     if(f){var AC=window.AudioContext||window.webkitAudioContext,dc=new AC({sampleRate:48000});pcm=await dc.decodeAudioData(await f.arrayBuffer());ch=Math.min(2,pcm.numberOfChannels);sr=pcm.sampleRate;
       var sa=await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:sr,numberOfChannels:ch,bitrate:128000});
       if(!sa.supported){var so=await AudioEncoder.isConfigSupported({codec:'opus',sampleRate:sr,numberOfChannels:ch,bitrate:128000});if(!so.supported){pcm=null}else ac='opus'}}
-    var sv=await VideoEncoder.isConfigSupported({codec:'avc1.42001f',width:720,height:1280,bitrate:4e6,framerate:FPS});
-    if(!sv.supported){startRec();return}
+    var Q=$('qual').value,ld=Q=='hd60'?[[1080,1920,60,18e6],[1080,1920,30,12e6],[720,1280,30,6e6]]:Q=='hd30'?[[1080,1920,30,12e6],[720,1280,30,6e6]]:[[720,1280,30,6e6]],ok=false;
+    for(var li=0;li<ld.length&&!ok;li++){var tt=ld[li],cdc=tt[0]>1280?'avc1.640032':'avc1.64001f',sv=await VideoEncoder.isConfigSupported({codec:cdc,width:tt[0],height:tt[1],bitrate:tt[3],framerate:tt[2]});if(sv.supported){ok=true;VW=tt[0];VH=tt[1];FPS=tt[2];BR=tt[3];CD=cdc}}
+    if(!ok){startRec();return}
+    N=Math.ceil(total*FPS);
   }catch(e){startRec();return}
-  var mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:720,height:1280},fastStart:'in-memory'};
+  var mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:VW,height:VH},fastStart:'in-memory'};
   if(pcm)mo.audio={codec:ac,numberOfChannels:ch,sampleRate:sr};
   var mx=new Mp4Muxer.Muxer(mo);
   var ve=new VideoEncoder({output:function(c,m){mx.addVideoChunk(c,m)},error:function(e){err=e}});
-  ve.configure({codec:'avc1.42001f',width:720,height:1280,bitrate:4e6,framerate:FPS});
+  ve.configure({codec:CD,width:VW,height:VH,bitrate:BR,framerate:FPS});
   var ae=null;
   if(pcm){ae=new AudioEncoder({output:function(c,m){mx.addAudioChunk(c,m)},error:function(e){err=e}});ae.configure({codec:ac=='aac'?'mp4a.40.2':'opus',sampleRate:sr,numberOfChannels:ch,bitrate:128000})}
   if(audio)audio.pause();
   off=true;prev=-33.3;t0=0;sm=0;px=0;Tprev=0;flash=0;kick=0;gUntil=0;
-  say('Merender video... jangan tutup atau pindah layar. Bisa 1 sampai 3 menit.');
+  var oc=null,ox=null;if(VW!=W){oc=document.createElement('canvas');oc.width=VW;oc.height=VH;ox=oc.getContext('2d');ox.imageSmoothingQuality='high'}
+  say('Merender video '+VW+'p '+FPS+' fps... jangan tutup atau pindah layar. Bisa beberapa menit.');
   try{
     if(pcm){var tot=Math.min(pcm.length,Math.floor(total*sr));for(var s=0;s<tot;s+=sr){var n=Math.min(sr,tot-s),buf=new Float32Array(n*ch);for(var c=0;c<ch;c++)buf.set(pcm.getChannelData(c).subarray(s,s+n),c*n);var ad=new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:ch,timestamp:Math.round(s/sr*1e6),data:buf});ae.encode(ad);ad.close()}}
     for(var k=0;k<N&&!err;k++){
       frame(k*1000/FPS,true);
-      var vf=new VideoFrame(cv,{timestamp:Math.round(k*1e6/FPS),duration:Math.round(1e6/FPS)});
-      ve.encode(vf,{keyFrame:k%60==0});vf.close();
+      if(ox)ox.drawImage(cv,0,0,VW,VH);var vf=new VideoFrame(oc||cv,{timestamp:Math.round(k*1e6/FPS),duration:Math.round(1e6/FPS)});
+      ve.encode(vf,{keyFrame:k%(FPS*2)==0});vf.close();
       while(ve.encodeQueueSize>8)await new Promise(function(r){setTimeout(r,5)});
       if(k%10==0){say('Merender '+Math.round(k/N*100)+'%... jangan tutup atau pindah layar.');await new Promise(function(r){setTimeout(r,0)})}
     }
