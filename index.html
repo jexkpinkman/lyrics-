@@ -34,17 +34,17 @@ i cry alone</textarea>
   <label class="chk"><input id="lnum" type="checkbox"> Nomor baris di kiri</label>
   <label for="emoc">Emoji kustom (kata=emoji, pisah koma)</label>
   <input id="emoc" type="text" placeholder="contoh: jek=💀, kopi=☕">
-  <label for="au">Audio (opsional, durasi + zoom ikut dentuman bass)</label>
+  <label for="au">Audio lagu (wajib pilih agar render mengikuti durasi penuh lagu)</label>
   <input id="au" type="file" accept="audio/*">
-  <label for="cam">Kamera</label>
-  <select id="cam"><option value="1">Goyang normal</option><option value="0">Diam</option><option value="1.8">Goyang kuat</option></select>
+  <label for="cam">Gerakan kamera</label>
+  <select id="cam"><option value="1">Cinematic (pan + tilt)</option><option value="0">Kamera diam</option><option value="1.8">Cinematic kuat</option></select>
   <label for="zm">Zoom ikut beat</label>
   <select id="zm"><option value="0">Mati</option><option value="1" selected>Normal</option><option value="1.8">Kuat</option></select>
   <label for="bpm">BPM (kalau tanpa audio)</label>
   <input id="bpm" type="number" value="90" min="40" max="220">
   <label for="wm">Watermark</label>
   <input id="wm" type="text" value="JexkCode">
-  <label for="fps">Kualitas render</label>
+  <label for="fps">Kualitas render (30 fps paling stabil di HP)</label>
   <select id="fps"><option value="30" selected>1080x1920 30 fps (aman)</option><option value="60">1080x1920 60 fps (berat, bisa kepotong di HP)</option></select>
   <button id="tap" class="alt">Tap sinkron: tahan tiap baris (cocokin tempo + lirik)</button>
   <div id="terr"></div><div id="tst"></div>
@@ -53,7 +53,7 @@ i cry alone</textarea>
 <div id="tapui"><div id="tapn"></div><div id="tapx"></div><div id="tapnext"></div><div class="hint">TAHAN layar pas baris di atas mulai dinyanyiin, LEPAS pas baris itu selesai. Lagu diputar 0.75x biar gampang.</div><div class="row"><button id="tapundo">Ulang baris</button><button id="tapcancel">Batal</button></div></div>
 <div id="app">
   <canvas id="c" width="1080" height="1920"></canvas>
-  <div id="ctl"><button id="bk">Kembali</button><button id="lp">Lirik lebih awal</button><button id="lm">Lirik lebih telat</button><button id="rs">Ulang</button><button id="rec">Rekam dan unduh</button></div>
+  <div id="ctl"><button id="bk">Kembali</button><button id="lp">Lirik lebih awal</button><button id="lm">Lirik lebih telat</button><button id="rs">Ulang</button><button id="rec">Render full & unduh</button></div>
   <div id="msg"></div>
 </div>
 <script src="app.js"></script>
