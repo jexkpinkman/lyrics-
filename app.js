@@ -7,7 +7,7 @@ var FONT='ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace',FS=9
 var PAL={id:'#2bb8ff',fn:'#ff9f1c',p:'#f5c518',str:'#2ee6a6',arg:'#a98bff',kw:'#3b9cff',err:'#ff2d55',cm:'#6b7a8c','':'#e8ecf1'};
 var RED=/^(die|died|dies|dead|death|cry|cries|sin|sins|pain|kill|hurt|hate|blood|lonely|call|mati|sedih|luka|sakit|benci|tangis)$/;
 var TH={black:{bg:'#000',hl:'#0b1016',ln:'#1b2530'},vsc:{bg:'#1e1e1e',hl:'#2a2d2e',ln:'#3c3f40'},drac:{bg:'#282a36',hl:'#343746',ln:'#4a4d63'}};
-var L=[],dur=60,audio=null,actx=null,an=null,adat=null,dest=null,src=null,url=null,run=false,t0=0,last=0,cur=0,camX=60,beat=0,bavg=0,rec=null,chunks=[],recOn=false;
+var TAPS=null,L=[],dur=60,audio=null,actx=null,an=null,adat=null,dest=null,src=null,url=null,run=false,t0=0,last=0,cur=0,camX=60,beat=0,bavg=0,rec=null,chunks=[],recOn=false;
 function camel(a){a=a.filter(Boolean);if(!a.length)return 'it';return a[0]+a.slice(1).map(function(w){return w[0].toUpperCase()+w.slice(1)}).join('')}
 function chunk(ws,n){var o=[],k=Math.max(1,Math.ceil(ws.length/n));for(var i=0;i<ws.length;i+=k)o.push(ws.slice(i,i+k));return o}
 function tok(l,i){
@@ -21,13 +21,15 @@ function tok(l,i){
   if(red){T.splice(T.length-1,0,['.','p'],[red,'err'])}
   return T}
 function build(txt,start,total){
-  var out=[],first=true,sec=0;
+  var out=[],first=true,sec=0,li=0;
   txt.split('\n').forEach(function(r){var l=r.trim();
     if(!l){first=true;sec++;return}
     if(first){out.push({t:[['function ','kw'],[camel(['part',String(sec+1)]),'fn'],['() {','p']],ind:0,w:.5});first=false}
-    var T=tok(l,out.length);out.push({t:T,ind:1,w:1,red:T.some(function(q){return q[1]=='err'})&&T.filter(function(q){return q[1]=='err'})[0][0]})});
+    var T=tok(l,out.length);out.push({t:T,ind:1,w:1,li:li++,red:T.some(function(q){return q[1]=='err'})&&T.filter(function(q){return q[1]=='err'})[0][0]})});
   var sum=0;out.forEach(function(o){o.n=o.t.reduce(function(a,q){return a+q[0].length},0);o.d=o.w*(o.n+6);sum+=o.d});
   var k=(total-start-1.2)/sum,t=start;out.forEach(function(o){o.s=t;o.d*=k;o.e=t+o.d;t=o.e});
+  if(TAPS&&TAPS.length==li){out.forEach(function(o){if(o.li!==undefined){var q=TAPS[o.li];o.s=q.s;o.e=q.e;o.d=Math.max(.2,q.e-q.s)}});
+    out.forEach(function(o,i){if(o.li===undefined&&out[i+1]){var n=out[i+1];o.s=Math.max(0,n.s-.7);o.e=Math.max(o.s+.1,n.s-.05);o.d=o.e-o.s}})}
   return out}
 function text(ctx,str,X,Y,cw){ctx.fillText(str,X,Y)}
 function drawLine(o,y,al,t,active,full,th){
@@ -78,20 +80,45 @@ function loop(now){
   else{var bp=+$('bpm').value||90;beat=Math.pow(1-((t*bp/60)%1),3)}
   beat*=an?.9:1;
   scene(t,dt,TH[$('th').value]);compose(t,dt,TH[$('th').value]);
-  if(t>=dur+.8){if(recOn)stopRec();else restart()}}
+  if(t>=dur+.8||(audio&&audio.ended)){if(recOn)stopRec();else restart()}}
 function restart(){cur=0;camX=60;t0=performance.now();if(audio){audio.currentTime=0;audio.play()}}
 function msg(t){var e=$('msg');e.textContent=t;e.style.display=t?'block':'none'}
-function start(){
+function loadAudio(cb){
   var f=$('au').files[0];
   if(audio){audio.pause();audio=null}
-  function go(){L=build($('ly').value,.6,dur);document.body.classList.add('play');run=true;cur=0;camX=60;t0=performance.now();last=t0;if(audio)audio.play();requestAnimationFrame(loop)}
-  if(f){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);audio=new Audio(url);
-    audio.onloadedmetadata=function(){dur=audio.duration;
-      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-      src=actx.createMediaElementSource(audio);an=actx.createAnalyser();an.fftSize=512;adat=new Uint8Array(an.frequencyBinCount);dest=actx.createMediaStreamDestination();
-      src.connect(an);an.connect(actx.destination);an.connect(dest);actx.resume();go()};
-    audio.onended=null}
-  else{an=null;dur=Math.max(12,$('ly').value.split('\n').filter(Boolean).length*2.4);go()}}
+  if(!f){an=null;dest=null;dur=Math.max(12,$('ly').value.split('\n').filter(Boolean).length*2.4);cb();return}
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);audio=new Audio(url);
+  audio.onloadedmetadata=function(){dur=audio.duration;
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    src=actx.createMediaElementSource(audio);an=actx.createAnalyser();an.fftSize=512;adat=new Uint8Array(an.frequencyBinCount);dest=actx.createMediaStreamDestination();
+    src.connect(an);an.connect(actx.destination);an.connect(dest);actx.resume();cb()}}
+function start(){
+  loadAudio(function(){L=build($('ly').value,.6,dur);document.body.classList.add('play');run=true;cur=0;camX=60;t0=performance.now();last=t0;if(audio)audio.play();requestAnimationFrame(loop)})}
+var tp=null;
+function startTap(){
+  if(!$('au').files[0]){$('terr').textContent='Pilih file audio dulu buat Tap sinkron.';return}
+  var ls=$('ly').value.split('\n').map(function(l){return l.trim()}).filter(Boolean);
+  if(!ls.length){$('terr').textContent='Lirik masih kosong.';return}
+  $('terr').textContent='';
+  loadAudio(function(){
+    tp={ls:ls,i:0,taps:[],down:false,ts:0};audio.playbackRate=.75;
+    $('tapui').style.display='flex';tapShow();audio.play()})}
+function tapShow(){
+  $('tapn').textContent=(tp.i+1)+' / '+tp.ls.length;$('tapx').textContent=tp.ls[tp.i]||'';$('tapnext').textContent=tp.ls[tp.i+1]||'(baris terakhir)'}
+function tapEnd(){if(audio){audio.pause();audio.playbackRate=1}$('tapui').style.display='none';tp=null}
+$('tapui').addEventListener('pointerdown',function(e){
+  if(!tp||tp.down||e.target.tagName=='BUTTON')return;tp.down=true;tp.ts=audio.currentTime});
+function tapUp(e){
+  if(!tp||!tp.down)return;tp.down=false;var n=audio.currentTime;
+  tp.taps[tp.i]={s:tp.ts,e:Math.max(tp.ts+.25,n)};tp.i++;
+  if(tp.i>=tp.ls.length){TAPS=tp.taps;$('tst').textContent='Sinkron tersimpan ('+TAPS.length+' baris)';tapEnd();start();return}
+  tapShow()}
+$('tapui').addEventListener('pointerup',tapUp);
+$('tapui').addEventListener('pointercancel',tapUp);
+$('tapundo').onclick=function(){if(!tp)return;tp.i=Math.max(0,tp.i-1);tp.taps.length=tp.i;tp.down=false;audio.currentTime=Math.max(0,(tp.i>0?tp.taps[tp.i-1].e:0)-.5);tapShow()};
+$('tapcancel').onclick=tapEnd;
+$('tap').onclick=startTap;
+$('ly').addEventListener('input',function(){TAPS=null;$('tst').textContent=''});
 function stopRec(){recOn=false;if(rec&&rec.state!='inactive')rec.stop()}
 function startRec(){
   if(!window.MediaRecorder){msg('Browser ini nggak support MediaRecorder');return}
