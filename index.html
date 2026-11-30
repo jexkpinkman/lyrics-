@@ -117,36 +117,61 @@ var S0=.9,px=0,off=false,recOn=false,recorder=null,adest=null,lastBlob=null,last
 var LANGS={js:{name:'JavaScript',ext:'js',cm:'// ',semi:'r',dot:'.',pre:'',run:'node',ic:'#f1e05a'},py:{name:'Python',ext:'py',cm:'# ',semi:'',dot:'.',pre:'',run:'python3',ic:'#4b8bbe'},java:{name:'Java',ext:'java',cm:'// ',semi:'a',dot:'.',pre:'',run:'java',ic:'#b07219'},php:{name:'PHP',ext:'php',cm:'// ',semi:'a',dot:'->',pre:'$',run:'php',ic:'#8892bf'},rs:{name:'Rust',ext:'rs',cm:'// ',semi:'a',dot:'::',pre:'',run:'rustc',ic:'#dea584'},lua:{name:'Lua',ext:'lua',cm:'-- ',semi:'',dot:'.',pre:'',run:'lua',ic:'#51a0cf'},sh:{name:'Shell',ext:'sh',cm:'# ',semi:'',dot:'.',pre:'',run:'bash',ic:'#89e051'},ts:{name:'TypeScript',ext:'ts',cm:'// ',semi:'a',dot:'.',pre:'',run:'ts-node',ic:'#3178c6'},cpp:{name:'C++',ext:'cpp',cm:'// ',semi:'a',dot:'::',pre:'',run:'./a.out',ic:'#f34b7d'},c:{name:'C',ext:'c',cm:'// ',semi:'a',dot:'->',pre:'',run:'./a.out',ic:'#a8b9cc'},cs:{name:'C#',ext:'cs',cm:'// ',semi:'a',dot:'.',pre:'',run:'dotnet run',ic:'#178600'},go:{name:'Go',ext:'go',cm:'// ',semi:'',dot:'.',pre:'',run:'go run',ic:'#00add8'},kt:{name:'Kotlin',ext:'kt',cm:'// ',semi:'',dot:'.',pre:'',run:'kotlin',ic:'#a97bff'},swift:{name:'Swift',ext:'swift',cm:'// ',semi:'',dot:'.',pre:'',run:'swift',ic:'#f05138'},rb:{name:'Ruby',ext:'rb',cm:'# ',semi:'',dot:'.',pre:'',run:'ruby',ic:'#cc342d'},dart:{name:'Dart',ext:'dart',cm:'// ',semi:'a',dot:'.',pre:'',run:'dart run',ic:'#00b4ab'}};var LG=LANGS.js;
 var BGS={vsc:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc'},mono:{st:'v',bg:'#272822',bar:'#1e1f1c',ac:'#a6e22e',sb:'#3e3d32'},drac:{st:'v',bg:'#282a36',bar:'#21222c',ac:'#bd93f9',sb:'#6272a4'},term:{st:'t',bg:'#0c0c0c',bar:'#1f1f1f'},ubun:{st:'t',bg:'#300a24',bar:'#2c001e'},gh:{st:'c',bg:'#0d1117',bar:'#161b22'},plain:{st:'c',bg:'#000000',bar:'#0a0b0d'},vsln:{st:'v',bg:'#1e1e1e',bar:'#252526',ac:'#007acc',sb:'#007acc',ln:1},vps:{st:'p',bg:'#0b0f14',bar:'#161b22'},nano:{st:'n',bg:'#0c0c0c',bar:'#d4d4d4',ln:1}};var BG=BGS.vsc,FN='jack.js',LN=false;
 var CLN=false,TTN=0,EMO=true;
-var CAMEL={js:1,ts:1,java:1,cs:1,kt:1,swift:1,dart:1,go:1,php:1},LGK='js',STR=true,ZMF=1,ENV=null,SEEN={},PK=-1;
+var CAMEL={js:1,ts:1,java:1,cs:1,kt:1,swift:1,dart:1,go:1,php:1},LGK='js',STR=true,ZMF=1,ENV=null,SEEN={},PK=-1,VARS=[],GTAIL=0,CS=-1;
 var LX={js:{d:'const ',a:' = ',s:';',aw:'await ',r:'return ',p:['console.log(',')'],ar:['[',']'],i:['if (',') ',''],f:['for (let i = 0; i < 3; i++) ',''],t:['throw new Error(',')'],fn:['function {n}() {','}']},ts:{d:'const ',a:' = ',s:';',aw:'await ',r:'return ',p:['console.log(',')'],ar:['[',']'],i:['if (',') ',''],f:['for (let i = 0; i < 3; i++) ',''],t:['throw new Error(',')'],fn:['function {n}(): void {','}']},py:{d:'',a:' = ',s:'',aw:'await ',r:'return ',p:['print(',')'],ar:['[',']'],i:['if ',': ',''],f:['for i in range(3): ',''],t:['raise Exception(',')'],fn:['def {n}():','']},java:{d:'var ',a:' = ',s:';',aw:'',r:'return ',p:['System.out.println(',')'],ar:['List.of(',')'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['throw new RuntimeException(',')'],fn:['void {n}() {','}']},cs:{d:'var ',a:' = ',s:';',aw:'await ',r:'return ',p:['Console.WriteLine(',')'],ar:['new[] { ',' }'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['throw new Exception(',')'],fn:['void {n}() {','}']},go:{d:'',a:' := ',s:'',aw:'',r:'return ',p:['fmt.Println(',')'],ar:['[]string{','}'],i:['if ',' { ',' }'],f:['for i := 0; i < 3; i++ { ',' }'],t:['panic(',')'],fn:['func {n}() {','}']},rs:{d:'let ',a:' = ',s:';',aw:'',r:'return ',p:['println!(',')'],ar:['vec![',']'],i:['if ',' { ',' }'],f:['for i in 0..3 { ',' }'],t:['panic!(',')'],fn:['fn {n}() {','}']},kt:{d:'val ',a:' = ',s:'',aw:'',r:'return ',p:['println(',')'],ar:['listOf(',')'],i:['if (',') ',''],f:['repeat(3) { ',' }'],t:['throw Exception(',')'],fn:['fun {n}() {','}']},swift:{d:'let ',a:' = ',s:'',aw:'await ',r:'return ',p:['print(',')'],ar:['[',']'],i:['if ',' { ',' }'],f:['for i in 0..<3 { ',' }'],t:['fatalError(',')'],fn:['func {n}() {','}']},rb:{d:'',a:' = ',s:'',aw:'',r:'return ',p:['puts ',''],ar:['[',']'],i:['if ',' then ',' end'],f:['3.times { ',' }'],t:['raise ',''],fn:['def {n}','end']},lua:{d:'local ',a:' = ',s:'',aw:'',r:'return ',p:['print(',')'],ar:['{','}'],i:['if ',' then ',' end'],f:['for i = 1, 3 do ',' end'],t:['error(',')'],fn:['function {n}()','end']},sh:{d:'',a:'=',s:'',aw:'',r:'echo ',p:['echo ',''],ar:['(',')'],i:['[ ',' ] && ',''],f:['for i in 1 2 3; do ','; done'],t:['exit 1 # ',''],fn:['{n}() {','}']},php:{d:'',a:' = ',s:';',aw:'',r:'return ',p:['echo ',''],ar:['[',']'],i:['if (',') ',''],f:['for ($i = 0; $i < 3; $i++) ',''],t:['throw new Exception(',')'],fn:['function {n}() {','}']},dart:{d:'final ',a:' = ',s:';',aw:'await ',r:'return ',p:['print(',')'],ar:['[',']'],i:['if (',') ',''],f:['for (var i = 0; i < 3; i++) ',''],t:['throw Exception(',')'],fn:['void {n}() {','}']},cpp:{d:'auto ',a:' = ',s:';',aw:'',r:'return ',p:['std::cout << ',' << std::endl'],ar:['{','}'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['throw std::runtime_error(',')'],fn:['void {n}() {','}']},c:{d:'int ',a:' = ',s:';',aw:'',r:'return ',p:['printf(',')'],ar:['{','}'],i:['if (',') ',''],f:['for (int i = 0; i < 3; i++) ',''],t:['abort(',')'],fn:['void {n}() {','}']}};
 function nm(w){w=w.filter(Boolean);if(!w.length)return 'x';return CAMEL[LGK]?w[0]+w.slice(1).map(function(s){return s.charAt(0).toUpperCase()+s.slice(1)}).join(''):w.join('_')}
 function iv(s){return (LGK=='php'?'$':'')+s}
+var RES={};'if else elif for while do in is not and or as with class def fn func function let var val const new return throw try catch case switch break continue import from true false null none nil end then fun when match type use pass del global lambda yield async await self this super void int char long float double bool string static final public private package default enum struct union goto auto register extern typedef template try except finally raise assert print echo unset list array'.split(' ').forEach(function(w){RES[w]=1});
+function safeName(n){var q=nm(n);return RES[q.toLowerCase()]?nm(['my'].concat(n)):q}
+var LPU={js:['.push(',')'],ts:['.push(',')'],py:['.append(',')'],java:['.add(',')'],cs:['.Add(',')'],rs:['.push(',')'],kt:['.add(',')'],swift:['.append(',')'],rb:['.push(',')'],dart:['.add(',')'],cpp:['.push_back(',')']};
 function GS(ws,raw,cm,r,add){
-  var X=LX[LGK]||LX.js,sm=X.s,W=ws,f0=W[0],rs=W.slice(1),txt=W.join(' '),rep=SEEN[txt];SEEN[txt]=1;
+  var X=LX[LGK]||LX.js,sm=X.s,W=ws,f0=W[0],rs=W.slice(1),txt=W.join(' '),rep=SEEN[txt],asg=LGK=='sh'?'=':' = ';SEEN[txt]=(rep||0)+1;var cnt=SEEN[txt];
+  var sc=VARS.filter(function(v){return !v.l}),ls=VARS.filter(function(v){return v.l});
+  function pick(a){return a[Math.floor(r()*a.length)]}
+  function reg(n,l,t){if(!VARS.some(function(v){return v.n==n})){VARS.push({n:n,l:!!l,t:t});if(VARS.length>8)VARS.shift()}}
   function str(t){add('"','str');add(t,'str');add('"','str')}
-  function words(a){a.forEach(function(w,i){if(i)add(', ','p');str(w)})}
-  function call(){if(X.aw&&r()<.5)add(X.aw,'kw');add(iv(nm([f0])),'id');add(LG.dot,'p');add(nm(rs.slice(0,2)),'fn');add('(','p');str(rs.slice(2).join(' ')||rs.join(' ')||f0);add(')','p')}
-  function decl(n){add(X.d,'kw');add(iv(nm(n)),'id');add(X.a,'p')}
+  function words(a){a.forEach(function(w,i){if(i)add(LGK=='sh'?' ':', ','p');str(w)})}
+  function recv(){return iv(sc.length?pick(sc).n:nm([f0]))}
+  function call(){if(LGK=='sh'){add(nm([f0].concat(rs.slice(0,1))),'fn');add(' ','p');str(rs.slice(1).join(' ')||txt);return}add(recv(),'id');add(LG.dot,'p');add(safeName(rs.slice(0,2)),'fn');add('(','p');str(rs.slice(2).join(' ')||rs.join(' ')||f0);add(')','p')}
+  function decl(n){var nn=safeName(n),j=2;while(VARS.some(function(v){return v.n==nn}))nn=safeName(n.concat([String(j++)]));add(X.d,'kw');add(iv(nn),'id');add(X.a,'p');return nn}
+  function vref(n){return (LGK=='sh'?'$':'')+iv(n)}
+  function prn(n){add(X.p[0],'fn');if(LGK=='rs')add('"{}", ','p');if(LGK=='c')add('"%s", ','p');add(vref(n),'id');add(X.p[1],'p')}
+  function pushTo(v){var q=LPU[LGK],n=iv(v.n);
+    if(q){add(n,'id');add(q[0],'fn');str(txt);add(q[1],'p')}
+    else if(LGK=='go'){add(n,'id');add(' = ','p');add('append','fn');add('(','p');add(n,'id');add(', ','p');str(txt);add(')','p')}
+    else if(LGK=='lua'){add('table','id');add('.','p');add('insert','fn');add('(','p');add(n,'id');add(', ','p');str(txt);add(')','p')}
+    else if(LGK=='sh'){add(n,'id');add('+=(','p');str(txt);add(')','p')}
+    else if(LGK=='php'){add(n,'id');add('[] = ','p');str(txt)}
+    else{add(X.p[0],'fn');str(txt);add(X.p[1],'p')}}
   if(cm){add(LG.cm,'kw');add(txt,'str');return}
-  var qn=/\?\s*$/.test(raw)||/^(what|why|how|who|where|when|are|do|does|is|can|will)$/.test(f0),k;
-  if(rep)k=8;else if(qn)k=4;else if(W.length<=2)k=6;else{k=Math.floor(r()*6);if(k==PK)k=(k+1)%6}
+  var qn=/\?\s*$/.test(raw)||/^(what|why|how|who|where|when|are|do|does|is|can|will)$/.test(f0),k,POOL=[0,1,2,3,4,5,7];
+  if(rep)k=8;else if(qn)k=4;else if(W.length<=2)k=6;else{k=pick(POOL);if(k==PK)k=POOL[(POOL.indexOf(k)+1)%POOL.length]}
+  if(!sc.length&&(k==0||k==4||k==7))k=1;
   PK=k;
   if(k==0)call();
-  else if(k==1){decl(rs.length?[f0,rs[0]]:[f0]);call()}
-  else if(k==2){decl([f0,'list']);add(X.ar[0],'p');words(W);add(X.ar[1],'p')}
+  else if(k==1){var n1=decl(rs.length?[f0,rs[0]]:[f0]);if(sc.length)call();else str(txt);reg(n1,false,txt)}
+  else if(k==2){var n2=decl([f0,'list']);add(X.ar[0],'p');words(W);add(X.ar[1],'p');reg(n2,true,txt)}
   else if(k==3){add(X.p[0],'fn');str(txt);add(X.p[1],'p')}
-  else if(k==4){add(X.i[0],'kw');add(iv(nm([f0])),'id');add(' > ','p');add(String(W.length),'arg');add(X.i[1],'p');add(X.r,'kw');str(rs.join(' ')||txt);add(X.i[2],'p')}
+  else if(k==4){add(X.i[0],'kw');add(vref(pick(sc).n),'id');add(' != ','p');add('""','str');add(X.i[1],'p');add(X.r,'kw');str(rs.join(' ')||txt);add(X.i[2],'p')}
   else if(k==5){add(X.f[0],'kw');add(X.p[0],'fn');str(txt);add(X.p[1],'p');add(X.f[1],'p')}
-  else if(k==6){if(r()<.5){add(X.r,'kw');str(txt)}else{add(X.t[0],'fn');str(txt);add(X.t[1],'p')}}
-  else{if(X.aw)add(X.aw,'kw');add(nm(['chorus']),'id');add(LG.dot,'p');add(nm(['replay']),'fn');add('(','p');str(txt);add(')','p')}
-  add(sm,'p')
+  else if(k==6){var n6=decl(W.length>1?[f0,rs[0]]:[f0]);str(txt);reg(n6,false,txt)}
+  else if(k==7){if(ls.length)pushTo(pick(ls));else if(sc.length){prn(pick(sc).n)}else call()}
+  else{
+    var rv=Math.floor(r()*4),pv=VARS.filter(function(v){return !v.l&&v.t==txt})[0];
+    if(rv==1){add(X.f[0],'kw');add(X.p[0],'fn');str(txt);add(X.p[1],'p');add(X.f[1],'p')}
+    else if(rv==2&&pv)prn(pv.n);
+    else if(rv==3){var n3=decl([pick(['line','again','echo']),String(cnt)]);str(txt);reg(n3,false,txt)}
+    else{add(X.p[0],'fn');str(txt);add(X.p[1],'p');GTAIL=1}
+  }
+  add(sm,'p');
+  if(GTAIL){add('  '+LG.cm,'kw');add('x'+cnt,'str')}
 }
 function mkL(tk,st,u,fs){var full=[],ev=[];tk.forEach(function(o){Array.from(o[0]).forEach(function(ch){full.push({ch:ch,col:PAL[o[1]]})})});var n=Math.max(1,full.length);full.forEach(function(c,i){ev.push({t:(i+1)*u/n,op:'a',c:c,hit:false})});return{st:st,ev:ev,full:full,end:st+u,fs:fs}}
 function ind(l){var sp={ch:' ',col:PAL.p};l.full=[sp,sp].concat(l.full);l.ev=[{t:0,op:'a',c:sp},{t:0,op:'a',c:sp}].concat(l.ev)}
 function scaffold(tmp){
   var X=LX[LGK]||LX.js,n=L.length;if(!n)return;
   var bl=[],cur=[0],i;
-  for(i=1;i<n;i++){if(L[i].st-L[i-1].end>1.6||cur.length>=5){bl.push(cur);cur=[]}cur.push(i)}
+  for(i=1;i<n;i++){if(tmp[i]&&tmp[i-1]&&tmp[i].sc!==tmp[i-1].sc){bl.push(cur);cur=[]}cur.push(i)}
   bl.push(cur);
   var seen={},vn=0,out=[],pe=-1;
   bl.forEach(function(b,bi){
@@ -202,10 +227,11 @@ function layout(tmp,fit,D){
   return{st:st,lim:lim}
 }
 function build(text,bpm){
-  L=[];beat=bpm>0?60/bpm:0;
+  L=[];SEEN={};PK=-1;VARS=[];GTAIL=0;CS=-1;beat=bpm>0?60/bpm:0;
   x.font='100px '+FONT;MR=x.measureText('M').width/100||0.6;
   var tmp=[];
-  text.split('\n').map(function(s){return s.trim()}).filter(Boolean).forEach(function(raw,i){
+  var SCL=[],scn=0,scc=0;text.split('\n').map(function(s){return s.trim()}).forEach(function(l){if(!l){if(scc){scn++;scc=0}return}if(scc>=5){scn++;scc=0}scc++;SCL.push({raw:l,sc:scn})});
+  SCL.forEach(function(o,i){var raw=o.raw;if(o.sc!==CS){VARS=[];CS=o.sc}
     var pin=null,pend=null,pm=raw.match(/^@(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?\s+(.*)$/);if(pm){pin=parseFloat(pm[1]);if(pm[2])pend=parseFloat(pm[2]);raw=pm[3]}
     var r=rng(i*7919+13),cm=/^\(.*\)$/.test(raw);
     var ws=raw.toLowerCase().replace(/[\u2019']/g,'').replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean);
@@ -213,7 +239,7 @@ function build(text,bpm){
     var tk=[];
     function add(s,role){if(!s)return;var red=s.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase().split(/[_ ]/).some(function(w){return RED.has(w)});tk.push({s:s,role:red?'err':role})}
     function j(a){return a.join('_')}
-    if(STR){GS(ws,raw,cm,r,add)}else if(cm){add(LG.cm,'kw');add(j(ws),'str')}
+    GTAIL=0;if(STR){GS(ws,raw,cm,r,add)}else if(cm){add(LG.cm,'kw');add(j(ws),'str')}
     else if(ws.length==1){add(LG.pre+ws[0],'id');add('()','p')}
     else if(ws.length==2){add(LG.pre+ws[0],'id');add(LG.dot,'p');add(ws[1],'fn');add('()','p')}
     else{
@@ -223,7 +249,7 @@ function build(text,bpm){
       else{add(LG.pre+a,'id');add(LG.dot,'p');add(b,'fn');add('(','p');add('"','str');add(ws.slice(2).join(' '),'str');add('"','str');add(')','p')}
     }
     if(!STR&&(LG.semi=='a'||(LG.semi=='r'&&r()<.35)))add(';','p');
-    if(EMO){var em=emoOf(ws,raw);if(em){add('  '+LG.cm,'kw');add(em,'str')}}
+    if(EMO&&!GTAIL){var em=emoOf(ws,raw);if(em){add('  '+LG.cm,'kw');add(em,'str')}}
     var full=[];
     tk.forEach(function(o){Array.from(o.s).forEach(function(ch){full.push({ch:ch,col:PAL[o.role]});if(ch.length>1||/[\u2300-\u27bf\u2b50]/.test(ch))full.push({ch:' ',col:PAL[o.role]})})});
     var typo=STY=='s'||STY=='c'?-1:full.length>8&&r()<(STY=='g'?.9:.3)?3+Math.floor(r()*(full.length-5)):-1;
@@ -234,7 +260,7 @@ function build(text,bpm){
       u+=(STY=='s'||STY=='c'?.07:r()<.25?.025:.055+r()*.05)+(/[._("]/.test(c.ch)?.07:0);
       ev.push({t:u,op:'a',c:c,hit:c.col===PAL.err&&(p==0||full[p-1].col!==PAL.err)});
     });
-    tmp.push({ev:ev,full:full,u:u,fs:Math.min(78,(LN?840:940)/((full.length+(STR?2:0))*MR)),gap:.55+r()*.5,pin:pin,pend:pend,key:ws.join(' ')});
+    tmp.push({ev:ev,full:full,u:u,fs:Math.min(78,(LN?840:940)/((full.length+(STR?2:0))*MR)),gap:.55+r()*.5,pin:pin,pend:pend,key:ws.join(' '),sc:o.sc});
   });
   var D=parseFloat($('dur').value)||0,fit=$('fit').checked&&D>S0+tmp.length*1.2+1.4+OUT;
   var lo=layout(tmp,fit,D);
