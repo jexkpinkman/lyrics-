@@ -17,7 +17,7 @@ mati:'💀',die:'💀',died:'💀',dies:'💀',dead:'💀',death:'💀',dark:'�
 // musim / waktu — JANGAN pakai 📅 (kalender Unicode selalu July 17)
 malam:'🌙',night:'🌙',tonight:'🌃',december:'🗓️',christmas:'🎄',long:'⏳',
 // aksi / benda dari lirik
-permanent:'♾️',killing:'🗡️',kill:'🗡️',hope:'🙏',ballroom:'💃',floor:'🪵',
+permanent:'🔒',killing:'🗡️',kill:'🗡️',hope:'🙏',ballroom:'💃',floor:'🪵',
 perfect:'✨',house:'🏠',rose:'🌹',doors:'🚪',remember:'🧠',wish:'🌠',
 known:'💡',less:'➖',more:'➕',passed:'😵',out:'💤',last:'🔚',
 thing:'🧩',never:'🚫',red:'🔴',blood:'🩸',darah:'🩸',
@@ -31,8 +31,8 @@ var BGS={black:B('c','#000','#0a0b0d'),vsc:B('v','#1e1e1e','#252526','#007acc','
 var LX={js:{d:'const ',a:' = ',s:';',i:['if (',') ',''],t:['throw new Error(',')'],p:['console.log(',')'],ar:['[',']'],fn:['function {n}() {','}']},ts:{d:'const ',a:' = ',s:';',i:['if (',') ',''],t:['throw new Error(',')'],p:['console.log(',')'],ar:['[',']'],fn:['function {n}(): void {','}']},py:{d:'',a:' = ',s:'',i:['if ',': ',''],t:['raise Exception(',')'],p:['print(',')'],ar:['[',']'],fn:['def {n}():','']},java:{d:'var ',a:' = ',s:';',i:['if (',') ',''],t:['throw new RuntimeException(',')'],p:['System.out.println(',')'],ar:['List.of(',')'],fn:['void {n}() {','}']},cs:{d:'var ',a:' = ',s:';',i:['if (',') ',''],t:['throw new Exception(',')'],p:['Console.WriteLine(',')'],ar:['new[] { ',' }'],fn:['void {n}() {','}']},go:{d:'',a:' := ',s:'',i:['if ',' { ',' }'],t:['panic(',')'],p:['fmt.Println(',')'],ar:['[]string{','}'],fn:['func {n}() {','}']},rs:{d:'let ',a:' = ',s:';',i:['if ',' { ',' }'],t:['panic!(',')'],p:['println!(',')'],ar:['vec![',']'],fn:['fn {n}() {','}']},kt:{d:'val ',a:' = ',s:'',i:['if (',') ',''],t:['throw Exception(',')'],p:['println(',')'],ar:['listOf(',')'],fn:['fun {n}() {','}']},swift:{d:'let ',a:' = ',s:'',i:['if ',' { ',' }'],t:['fatalError(',')'],p:['print(',')'],ar:['[',']'],fn:['func {n}() {','}']},rb:{d:'',a:' = ',s:'',i:['if ',' then ',' end'],t:['raise ',''],p:['puts ',''],ar:['[',']'],fn:['def {n}','end']},lua:{d:'local ',a:' = ',s:'',i:['if ',' then ',' end'],t:['error(',')'],p:['print(',')'],ar:['{','}'],fn:['function {n}()','end']},sh:{d:'',a:'=',s:'',i:['[ ',' ] && ',''],t:['exit 1 # ',''],p:['echo ',''],ar:['(',')'],fn:['{n}() {','}']},php:{d:'',a:' = ',s:';',i:['if (',') ',''],t:['throw new Exception(',')'],p:['echo ',''],ar:['[',']'],fn:['function {n}() {','}']},dart:{d:'final ',a:' = ',s:';',i:['if (',') ',''],t:['throw Exception(',')'],p:['print(',')'],ar:['[',']'],fn:['void {n}() {','}']},cpp:{d:'auto ',a:' = ',s:';',i:['if (',') ',''],t:['throw std::runtime_error(',')'],p:['std::cout << ',' << std::endl'],ar:['{','}'],fn:['void {n}() {','}']},c:{d:'int ',a:' = ',s:';',i:['if (',') ',''],t:['abort(',')'],p:['printf(',')'],ar:['{','}'],fn:['void {n}() {','}']}};
 var CAMEL={js:1,ts:1,java:1,cs:1,kt:1,swift:1,dart:1,go:1,php:1};
 var RES={};'if else elif for while do in is not and or as with class def fn func function let var val const new return throw try catch case switch break continue import from true false null none nil end then fun when match type use pass del global lambda yield async await self this super void int char long float double bool string static final public private package default enum struct union goto auto register extern typedef template except finally raise assert print echo unset list array'.split(' ').forEach(function(w){RES[w]=1});
-var LGK='js',LG=LANGS.js,FN='jack.js',BG=BGS.vsc,STY='n',STR=true,GL=true,EMO=true,LN=false,EMC={},OFS=0,gl=0,CURLN=1,CURCOL=1;
-var TAPS=null,L=[],dur=60,audio=null,actx=null,an=null,adat=null,dest=null,src=null,url=null,run=false,t0=0,last=0,cur=0,camX=60,beat=0,bavg=0,rec=null,chunks=[],recOn=false,recCv=null,recX=null,recW=0,recH=0,recScale=1,lightRec=false;
+var LGK='js',LG=LANGS.js,FN='jack.js',BG=BGS.vsc,STY='n',STR=true,GL=true,EMO=true,LN=false,CM='chain',EMC={},OFS=0,gl=0,CURLN=1,CURCOL=1;
+var TAPS=null,L=[],dur=60,audio=null,actx=null,an=null,adat=null,dest=null,src=null,url=null,run=false,t0=0,last=0,cur=0,camX=W*0.12,beat=0,bavg=0,rec=null,chunks=[],recOn=false,recCv=null,recX=null,recW=0,recH=0,recScale=1,lightRec=false,rendering=false,lastBlob=null,lastExt='mp4';
 function nm(w){w=w.filter(Boolean);if(!w.length)return 'x';return CAMEL[LGK]?w[0]+w.slice(1).map(function(q){return q.charAt(0).toUpperCase()+q.slice(1)}).join(''):w.join('_')}
 function sn(w){var q=nm(w);return RES[q.toLowerCase()]?nm(['my'].concat(w)):q}
 function iv(q){return (LGK=='php'?'$':'')+q}
@@ -45,73 +45,51 @@ function tok(l,i,r,V){
   var ws=words(l);if(!ws.length){a(LG[2]+l,'cm');return T}
   function str(t){a('"','str');a(t,'str');a('"','str')}
   var q=l.replace(/"/g,"'"),red=ws.filter(function(w){return RED.test(w)})[0];
-  var isCamel = !!CAMEL[LGK];
-  var sep = LG[3]; // . or -> or ::
+  var isCamel=!!CAMEL[LGK],sep=LG[3];
 
-  // === Always include EVERY word ===
-  // Style inspired by the example video: method / property chains that read as the lyric
-
-  if(isCamel && ws.length >= 1){
-    // JS/TS/Java/Kotlin/etc style
-    // e.g. please.dont("call")
-    //      just(oneTicket).outOf(yourHeavyGaze)
-    //      i.want(oneTicket)
-    a(sn([ws[0]]),'id');
-    var used = 1;
-    while(used < ws.length){
-      a(sep,'p');
-      var left = ws.length - used;
-      if(left === 1){
-        // last word → method with optional string arg (prefer the red/sad word)
-        a(sn([ws[used]]),'fn'); a('(','p');
-        if(red) str(red);
-        else if(V.length && r() < 0.45) a(iv(V[V.length-1]),'arg');
-        a(')','p');
-        used++;
-      } else if(left === 2){
-        a(sn([ws[used]]),'fn'); a('(','p'); a(sn([ws[used+1]]),'arg'); a(')','p');
-        used += 2;
-      } else {
-        // 3+ remaining: make a method of 1-2 words, then continue chain
-        var take = (left > 3 && r() < 0.55) ? 2 : 1;
-        a(sn(ws.slice(used, used+take)),'fn'); a('(','p');
-        // sometimes put next word as arg instead of consuming in name
-        if(take === 1 && used+1 < ws.length && r() < 0.38){
-          a(sn([ws[used+1]]),'arg'); used += 2;
-        } else {
-          used += take;
-        }
-        a(')','p');
-      }
-    }
-  } else if(LGK === 'py' || LGK === 'rb'){
-    // Python / Ruby: more natural
-    // please.dont("call") still works in both, or use snake
-    a(sn([ws[0]]),'id');
-    for(var wi=1; wi<ws.length; wi++){
-      a(sep,'p'); a(sn([ws[wi]]),'fn'); a('(','p');
-      if(wi === ws.length-1 && red) str(red);
-      a(')','p');
-    }
-  } else if(LGK === 'sh'){
-    // Shell: echo style or simple calls
-    a(X.p[0],'fn'); str(q); a(X.p[1]||'','p');
-  } else if(LGK === 'lua'){
-    a(sn([ws[0]]),'id');
-    for(var wi=1; wi<ws.length; wi++){
-      a(sep,'p'); a(sn([ws[wi]]),'fn'); a('(','p');
-      if(wi === ws.length-1 && red) str(red);
-      a(')','p');
-    }
-  } else {
-    // Fallback for other languages: keep full lyric as string, name from first words
-    var n = sn(ws.slice(0, Math.min(3, ws.length)));
-    a(X.d,'kw'); a(iv(n),'id'); a(X.a,'p'); str(q);
-    V.push(n); if(V.length > 4) V.shift();
+  // Mode "full": classic code with const / if / console.log
+  if(CM==='full'){
+    var tp=red?4:(/\?\s*$/.test(l)?2:[0,1,3,2][i%4]);
+    if(tp==0&&V.length){a(iv(V[V.length-1]),'id');a(sep,'p');a(sn(ws.slice(0,2)),'fn');a('(','p');str(q);a(')','p')}
+    else if(tp==0||tp==1){var n=sn(ws.slice(0,Math.min(3,ws.length)));a(X.d,'kw');a(iv(n),'id');a(X.a,'p');str(q);V.push(n);if(V.length>5)V.shift()}
+    else if(tp==3){a(X.d,'kw');a(iv(sn([ws[0],'list'])),'id');a(X.a,'p');a(X.ar[0],'p');ws.slice(0,3).forEach(function(w,j){if(j)a(', ','p');str(w)});a(X.ar[1],'p')}
+    else if(tp==2){a(X.p[0],'fn');str(q);a(X.p[1],'p')}
+    else{a(X.i[0],'kw');a(iv(sn(['is',red||ws[0]])),'arg');a(X.i[1],'p');a(X.t[0],'kw');str(q);a(X.t[1],'p');a(X.i[2],'p')}
+    if(X.s)a(X.s,'p');
+    return T;
   }
 
-  if(X.s) a(X.s,'p');
-  return T}
+  // Mode "chain" (default): lyric reads as method chain — like the example video
+  if(isCamel&&ws.length>=1){
+    a(sn([ws[0]]),'id');
+    var used=1;
+    while(used<ws.length){
+      a(sep,'p');
+      var left=ws.length-used;
+      if(left===1){
+        a(sn([ws[used]]),'fn');a('(','p');
+        if(red)str(red);
+        a(')','p');used++;
+      } else if(left===2){
+        a(sn([ws[used]]),'fn');a('(','p');a(sn([ws[used+1]]),'arg');a(')','p');used+=2;
+      } else {
+        var take=(left>3&&r()<0.45)?2:1;
+        a(sn(ws.slice(used,used+take)),'fn');a('(','p');
+        if(take===1&&used+1<ws.length&&r()<0.35){a(sn([ws[used+1]]),'arg');used+=2}
+        else used+=take;
+        a(')','p');
+      }
+      if(used>=ws.length)break;
+      if(r()<0.12)break;
+    }
+  } else {
+    var n=sn(ws.slice(0,Math.min(3,ws.length)));
+    a(X.d,'kw');a(iv(n),'id');a(X.a,'p');str(q);
+  }
+  if(X.s)a(X.s,'p');
+  return T;
+}
+
 function flat(T){var F=[],C=[];T.forEach(function(t){var st=F.length,i,mm,re=/[\p{L}\p{N}]+/gu;for(i=0;i<t[0].length;i++){F.push(t[0][i]);C.push(t[1])}
   if(t[1]=='str')while(mm=re.exec(t[0]))if(RED.test(mm[0].toLowerCase()))for(i=0;i<mm[0].length;i++)C[st+mm.index+i]='err'});return {F:F,C:C}}
 function script(F,C,r){
@@ -161,7 +139,7 @@ function drawLine(o,y,al,t,active,full){
     if(active&&gl>0){s.globalAlpha=a*.55;s.fillStyle=PAL.err;s.fillText(str,xx-10*gl,y);s.fillStyle='#35d6ff';s.fillText(str,xx+10*gl,y)}
     s.globalAlpha=a;s.fillStyle=cc;if(active){s.shadowColor=cc;s.shadowBlur=28}
     s.fillText(str,xx,y);s.shadowBlur=0;
-    if(S[i].col=='err'){s.strokeStyle=PAL.err;s.lineWidth=5;s.beginPath();var yy=y+FS*.5,w=str.length*cw,jj;s.moveTo(xx,yy);for(jj=0;jj<w;jj+=14)s.lineTo(xx+jj+7,yy+(jj/14%2?0:8));s.stroke()}
+    if(S[i].col=='err'){s.strokeStyle=PAL.err;s.lineWidth=6;s.globalAlpha=a;s.beginPath();var yy=y+FS*.42,w=str.length*cw;s.moveTo(xx,yy);s.lineTo(xx+w,yy);s.stroke();s.lineWidth=3;s.beginPath();s.moveTo(xx,yy+8);s.lineTo(xx+w,yy+8);s.stroke()}
     i=j}
   s.globalAlpha=1;
   var ex=X0+(c0+S.length)*cw;
@@ -183,7 +161,7 @@ function scene(t,dt,th){
     if(LN){s.globalAlpha=al;s.fillStyle=th.bg;s.fillRect(0,yy-LH/2,GUT-8,LH);if(i==idx){s.fillStyle=th.hl;s.fillRect(0,yy-LH/2,GUT-8,LH)}
       s.fillStyle=i==idx?'#b8c2cf':'#5b6573';s.font='600 44px '+FONT;s.textAlign='right';s.fillText(String(L[i].ln),GUT-34,yy);s.textAlign='left';s.font='600 '+FS+'px '+FONT;s.globalAlpha=1}}
   if(info){var o2=L[idx],done=info.done,gx=LN?GUT:0;CURLN=o2.ln;CURCOL=info.col+1;
-    camX+=(Math.min(70,W*.6-info.col*info.cw-gx)-camX)*Math.min(1,dt*7);
+    camX+=(Math.min(W*0.22, Math.max(40, W*0.55-info.col*info.cw-(LN?GUT:0)))-camX)*Math.min(1,dt*6);
     var cx=camX+gx+info.col*info.cw,typing=!done&&t>=o2.s,on=typing||Math.floor(t*2.2)%2==0;
     if(on){var hc=['#ffd24a','#ff7aa8','#7cf0ff','#9dff8a'][Math.floor(t*1.5)%4];s.fillStyle=hc;s.shadowColor=hc;s.shadowBlur=36;s.fillRect(cx+4,cy-FS*.58,12,FS*1.16);s.shadowBlur=0}
     if(done&&o2.red){var bx=camX+gx+info.end*info.cw+cw*.8+(o2.emo?FS*1.2:0),bw=(o2.red.length+3)*cw*.42+60;s.fillStyle='rgba(255,45,85,.22)';s.strokeStyle=PAL.err;s.lineWidth=3;s.beginPath();s.roundRect?s.roundRect(bx,cy-38,bw,76,10):s.rect(bx,cy-38,bw,76);s.fill();s.stroke();s.fillStyle='#ff6a86';s.font='600 40px '+FONT;s.fillText('\u2298 '+o2.red,bx+20,cy+2);s.font='600 '+FS+'px '+FONT}}}
@@ -225,19 +203,23 @@ function compose(t,dt,th){
   x.fillStyle='#000';x.fillRect(0,0,W,H);
   // smoother + slightly more cinematic movement like the example video
   // Stronger 3D-like perspective + floating camera (closer to example video)
-  var zoom=1+.07*beat*zb + .018*Math.sin(t*.48) + .01*Math.sin(t*1.3);
-  var tilt=cm*(.42+.18*Math.sin(t*.55)+.08*Math.sin(t*.97)+.04*Math.sin(t*1.7));
-  var rot=cm*.055*Math.sin(t*.38)+cm*.022*Math.sin(t*.81)+cm*.01*Math.sin(t*1.4);
-  var sk=cm*.14*Math.sin(t*.29+1.1)+cm*.06*Math.sin(t*.71)+cm*.03*Math.sin(t*1.15);
-  var ax=H*.40 + cm*8*Math.sin(t*.22);
-  x.save();x.translate(W/2,ax);x.rotate(rot);x.scale(zoom,zoom);x.translate(-W/2,-ax);
-  // finer slices + slight vertical stretch for depth
+  // Balanced 3D: orbit left-right + pitch, not stuck on one side
+  var zoom=1+.06*beat*zb + .015*Math.sin(t*.5);
+  var tilt=cm*(.38+.16*Math.sin(t*.52)+.07*Math.sin(t*1.05)); // vertical perspective
+  var rot=cm*.04*Math.sin(t*.35)+cm*.02*Math.sin(t*.9); // roll
+  var yaw=cm*.12*Math.sin(t*.28)+cm*.05*Math.sin(t*.67); // left-RIGHT sweep
+  var ax=H*.42 + cm*10*Math.sin(t*.2);
+  x.save();
+  x.translate(W/2,ax);
+  x.rotate(rot);
+  x.scale(zoom*(1+Math.abs(yaw)*.04), zoom);
+  x.translate(-W/2 + yaw*W*0.08, -ax); // shift with yaw so both sides show
   for(var y=0;y<H;y+=3){
     var p=(y-ax)/H;
-    var k=1+tilt*p*(1.05+.08*Math.sin(t*.4));
-    var gx=gl>0&&((y>>5)*7+Math.floor(t*30))%6==0?((y>>5)%2?1:-1)*gl*55:0;
-    var dx=sk*p*W + cm*6*Math.sin(t*.5+p*2);
-    x.drawImage(sc,0,y,W,3, W/2-W*k/2+dx+gx, y - p*tilt*4, W*k, 4);
+    var k=1+tilt*p*(1.02+.06*Math.sin(t*.45));
+    var gx=gl>0&&((y>>5)*7+Math.floor(t*28))%6==0?((y>>5)%2?1:-1)*gl*48:0;
+    var dx=yaw*p*W*0.35 + cm*4*Math.sin(t*.55+p*1.8);
+    x.drawImage(sc,0,y,W,3, W/2-W*k/2+dx+gx, y-p*tilt*5, W*k, 4);
   }
   x.restore();
   if(!lightRec){m.clearRect(0,0,sm.width,sm.height);m.drawImage(cv,0,0,sm.width,sm.height);
@@ -282,7 +264,7 @@ function loop(now){
     var elapsed=(performance.now()-recT0)/1000;
     if(elapsed>=dur+1.0){stopRec()}
   } else if(t>=dur+.8||(audio&&audio.ended)){restart()}}
-function restart(){cur=0;camX=60;t0=performance.now();if(audio){audio.currentTime=0;var pp=audio.play();if(pp&&pp.catch)pp.catch(function(){})}}
+function restart(){cur=0;camX=Math.round(W*0.15);t0=performance.now();if(audio){audio.currentTime=0;var pp=audio.play();if(pp&&pp.catch)pp.catch(function(){})}}
 function msg(t){var e=$('msg');e.textContent=t;e.style.display=t?'block':'none'}
 function loadAudio(cb){
   var f=$('au').files[0];
@@ -295,12 +277,12 @@ function loadAudio(cb){
     src.connect(an);an.connect(actx.destination);an.connect(dest);actx.resume();cb()}}
 function cfg(){
   LGK=$('lg').value;LG=LANGS[LGK];FN=$('fn').value.trim()||('main.'+LG[1]);BG=BGS[$('bgs').value];STY=$('sty').value;
-  STR=$('str').checked;GL=$('fxg').checked;EMO=$('emo').checked;LN=$('lnum').checked;
+  STR=$('str').checked;GL=$('fxg').checked;EMO=$('emo').checked;LN=$('lnum').checked;CM=($('cm')&&$('cm').value)||'chain';
   Object.assign(PAL,BASEP,PALS[$('th').value]);EMC={};
   $('emoc').value.split(',').forEach(function(p){var q=p.split('=');if(q.length==2&&q[0].trim()&&q[1].trim())EMC[q[0].trim().toLowerCase()]=q[1].trim()})}
 function start(){
   cfg();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
-  loadAudio(function(){L=build($('ly').value,.6,dur);document.body.classList.add('play');run=true;cur=0;camX=60;OFS=0;t0=performance.now();last=t0;if(audio)audio.play();requestAnimationFrame(loop)})}
+  loadAudio(function(){L=build($('ly').value,.6,dur);document.body.classList.add('play');run=true;cur=0;camX=Math.round(W*0.15);OFS=0;t0=performance.now();last=t0;if(audio)audio.play();requestAnimationFrame(loop)})}
 var tp=null;
 function startTap(){
   if(!$('au').files[0]){$('terr').textContent='Pilih file audio dulu buat Tap sinkron.';return}
@@ -399,8 +381,90 @@ function startRec(){
     wlOn();
     msg('Merekam '+recW+'x'+recH+' @'+fps+'fps'+(hasAu?'':' (tanpa audio)')+'... JANGAN pindah app')})}
 $('go').onclick=start;
-$('bk').onclick=function(){run=false;if(recOn){recCancel=true;stopRec()}recOn=false;if(audio)audio.pause();wlOff();document.body.classList.remove('play')};
+$('bk').onclick=function(){run=false;if(recOn){recCancel=true;stopRec()}recOn=false;rendering=false;if(audio)audio.pause();wlOff();document.body.classList.remove('play')};
 $('rs').onclick=restart;
-$('rec').onclick=startRec;
+
+function dlBlob(blob,ext){
+  var a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download='Jexk-lyrics.'+ext;document.body.appendChild(a);a.click();
+  setTimeout(function(){a.remove();URL.revokeObjectURL(u)},5000);
+  msg('Video diunduh (. '+ext+'). Cek folder Download / Galeri.');
+}
+
+async function renderMp4(){
+  if(rendering||recOn||!run){msg(!run?'Tekan Mulai dulu':'Render sedang jalan');return}
+  // True offline encode — NOT MediaRecorder
+  if(!window.Mp4Muxer||!window.VideoEncoder||!window.VideoFrame){
+    msg('Browser ini belum support VideoEncoder. Fallback ke rekam...');
+    startRec();return;
+  }
+  var FPS=30,VW=W,VH=H,BR=12e6,CD='avc1.64001f',err=null,Q=($('qual')&&$('qual').value)||'hd30';
+  var ladder=Q==='hd60'?[[1080,1920,60,18e6],[1080,1920,30,12e6],[720,1280,30,6e6]]:
+             Q==='hd30'?[[1080,1920,30,12e6],[720,1280,30,6e6]]:
+                        [[720,1280,30,6e6]];
+  var ok=false;
+  try{
+    for(var li=0;li<ladder.length&&!ok;li++){
+      var tt=ladder[li],cdc=tt[0]>=1080?'avc1.640028':'avc1.64001f';
+      var sv=await VideoEncoder.isConfigSupported({codec:cdc,width:tt[0],height:tt[1],bitrate:tt[3],framerate:tt[2]});
+      if(sv.supported){ok=true;VW=tt[0];VH=tt[1];FPS=tt[2];BR=tt[3];CD=cdc}
+    }
+  }catch(e){ok=false}
+  if(!ok){msg('VideoEncoder tidak support di device ini. Fallback rekam...');startRec();return}
+
+  rendering=true;run=false; // pause live loop
+  if(audio)try{audio.pause()}catch(e){}
+  var N=Math.ceil(dur*FPS);
+  var mo={target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:VW,height:VH},fastStart:'in-memory'};
+  var mx=new Mp4Muxer.Muxer(mo);
+  var ve=new VideoEncoder({output:function(c,m){mx.addVideoChunk(c,m)},error:function(e){err=e}});
+  ve.configure({codec:CD,width:VW,height:VH,bitrate:BR,framerate:FPS});
+
+  var oc=null,ox=null;
+  if(VW!==W||VH!==H){oc=document.createElement('canvas');oc.width=VW;oc.height=VH;ox=oc.getContext('2d');ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality='high'}
+
+  msg('Merender '+VW+'p '+FPS+'fps · 0%... JANGAN pindah tab');
+  var bp=+$('bpm').value||90;
+  var savedBeat=beat;
+  try{
+    for(var k=0;k<N&&!err;k++){
+      var t=k/FPS;
+      // offline beat from BPM (no analyser)
+      beat=Math.pow(1-((t*bp/60)%1),3)*0.85;
+      scene(t+OFS,1/FPS,BG);
+      compose(t+OFS,1/FPS,BG);
+      if(ox){ox.drawImage(cv,0,0,W,H,0,0,VW,VH)}
+      var vf=new VideoFrame(oc||cv,{timestamp:Math.round(k*1e6/FPS),duration:Math.round(1e6/FPS)});
+      ve.encode(vf,{keyFrame:(k%(FPS*2)===0)});
+      vf.close();
+      while(ve.encodeQueueSize>10)await new Promise(function(r){setTimeout(r,4)});
+      if(k%Math.max(1,Math.floor(FPS/2))===0){
+        msg('Merender '+VW+'p '+FPS+'fps · '+Math.round(k/N*100)+'%... JANGAN pindah tab');
+        await new Promise(function(r){setTimeout(r,0)});
+      }
+    }
+    await ve.flush();
+    if(err)throw err;
+    mx.finalize();
+    lastBlob=new Blob([mx.target.buffer],{type:'video/mp4'});
+    lastExt='mp4';
+    if($('dl2'))$('dl2').style.display='';
+    if($('dl'))$('dl').textContent='Render ulang';
+    dlBlob(lastBlob,'mp4');
+    msg('Selesai ✓ MP4 full '+VW+'p '+FPS+'fps · '+dur.toFixed(0)+' dtk');
+  }catch(e){
+    console.error(e);
+    msg('Render gagal: '+(e&&e.message||e)+'. Coba 720p atau Chrome terbaru.');
+  }
+  beat=savedBeat;
+  rendering=false;run=true;last=performance.now();t0=performance.now()-((audio&&audio.currentTime)||0)*1000;
+  if(audio)try{audio.currentTime=0;audio.play()}catch(e){}
+  requestAnimationFrame(loop);
+}
+
+if($('dl'))$('dl').onclick=renderMp4;
+if($('dl2'))$('dl2').onclick=function(){if(lastBlob)dlBlob(lastBlob,lastExt)};
+// keep old rec as hidden fallback if button still exists
+if($('rec'))$('rec').onclick=startRec;
 })();
 
