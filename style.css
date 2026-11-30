@@ -22,3 +22,13 @@ canvas{height:100%;max-width:100%;aspect-ratio:9/16;background:#000;display:bloc
 #ctl{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;display:flex;gap:6px;flex-wrap:wrap}
 #ctl button{padding:8px 11px;background:rgba(20,24,30,.8);color:#e8ecf1;font-size:13px}
 #msg{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;background:rgba(20,24,30,.92);color:#e8ecf1;font-size:13px;padding:10px 12px;border-radius:8px;text-align:center}
+button.alt{width:100%;margin-top:12px;background:var(--panel);color:var(--fg);border:1px solid var(--bd)}
+#terr{font-size:13px;color:#e5484d;margin-top:6px}
+#tst{font-size:13px;color:var(--ac);margin-top:6px}
+#tapui{display:none;position:fixed;inset:0;z-index:9;background:#05070a;color:#e8ecf1;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#tapn{font:600 14px ui-monospace,Menlo,monospace;color:#35d6ff}
+#tapx{font:700 26px/1.3 ui-monospace,Menlo,monospace;max-width:100%}
+#tapnext{font:14px ui-monospace,Menlo,monospace;color:#7d8794}
+#tapui .hint{font-size:13px;color:#7d8794;margin-top:10px;max-width:340px}
+#tapui .row{display:flex;gap:8px;margin-top:18px}
+#tapui button{background:#1b2028;color:#e8ecf1}
