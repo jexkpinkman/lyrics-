@@ -11,14 +11,7 @@
 <div id="setup">
   <h1>code_lyric_video()</h1>
   <label for="ly">Lirik (1 baris = 1 baris kode, baris kosong = pisah bagian, (kurung) = komentar)</label>
-  <textarea id="ly" spellcheck="false">please don't call
-merry christmas
-only you
-(whisper it)
-i died slowly
-
-why does the night feel so cold
-i cry alone</textarea>
+  <textarea id="ly" spellcheck="false" placeholder="Tempel lirik di sini, satu baris = satu baris kode"></textarea>
   <label for="lg">Bahasa pemrograman</label>
   <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select>
   <label for="fn">Nama file (tampil di tab / terminal)</label>
@@ -40,7 +33,7 @@ i cry alone</textarea>
   <label for="cam">Kamera</label>
   <select id="cam"><option value="1">Sinematik 3D (miring, zoom, blur)</option><option value="0">Datar / diam</option><option value="1.5">Sinematik kuat</option></select>
   <label for="zm">Zoom ikut beat</label>
-  <select id="zm"><option value="0">Mati</option><option value="1" selected>Normal</option><option value="1.8">Kuat</option></select>
+  <select id="zm"><option value="0" selected>Mati</option><option value="1">Normal</option><option value="1.8">Kuat</option></select>
   <label for="bpm">BPM (kalau tanpa audio)</label>
   <input id="bpm" type="number" value="90" min="40" max="220">
   <label for="wm">Watermark</label>
