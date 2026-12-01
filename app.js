@@ -31,13 +31,14 @@ function tok(l,i,r,V){
   function str(t){a('"','str');a(t,'str');a('"','str')}
   var q=l.replace(/"/g,"'"),red=ws.filter(function(w){return RED.test(w)})[0],tp=red?4:(/\?\s*$/.test(l)?2:[0,1,3,2][i%4]);
   if(MODE=='k'&&LGK!='sh'){
-    var sp=LG[3],u=1,lf,tk,mn=CAMEL[LGK]?nm:sn;
-    a(iv(sn([ws[0]])),'id');
+    var sp=LG[3],u=1,tk;
+    a(iv(nm([ws[0]])),'id');
     while(u<ws.length){
-      a(sp,'p');lf=ws.length-u;
-      if(lf===1){a(mn([ws[u]]),'fn');a('(','p');if(red)str(red);a(')','p');u++}
-      else if(lf===2){a(mn([ws[u]]),'fn');a('(','p');a(iv(sn([ws[u+1]])),'arg');a(')','p');u+=2}
-      else{tk=(lf>3&&r()<.45)?2:1;a(mn(ws.slice(u,u+tk)),'fn');a('(','p');if(tk===1&&u+1<ws.length&&r()<.35){a(iv(sn([ws[u+1]])),'arg');u+=2}else u+=tk;a(')','p')}}
+      a(sp,'p');
+      tk=(!RED.test(ws[u])&&u+1<ws.length&&!RED.test(ws[u+1])&&r()<.4)?2:1;
+      a(nm(ws.slice(u,u+tk)),'fn');a('(','p');u+=tk;
+      if(u<ws.length&&!RED.test(ws[u])&&r()<.45){a(iv(nm([ws[u]])),'arg');u++}
+      a(')','p')}
     if(X.s)a(X.s,'p');return T}
   if(tp==0&&V.length){a(iv(V[V.length-1]),'id');a(LG[3],'p');a(sn(ws.slice(0,2)),'fn');a('(','p');str(q);a(')','p')}
   else if(tp==0||tp==1){var n=sn(ws.slice(0,2));a(X.d,'kw');a(iv(n),'id');a(X.a,'p');str(q);V.push(n);if(V.length>4)V.shift()}
@@ -46,7 +47,7 @@ function tok(l,i,r,V){
   else{a(X.i[0],'kw');a(iv(sn(['is',red])),'arg');a(X.i[1],'p');a(X.t[0],'kw');str(q);a(X.t[1],'p');a(X.i[2],'p')}
   if(X.s)a(X.s,'p');return T}
 function flat(T){var F=[],C=[];T.forEach(function(t){var st=F.length,i,mm,re=/[\p{L}\p{N}]+/gu;for(i=0;i<t[0].length;i++){F.push(t[0][i]);C.push(t[1])}
-  if(t[1]=='str'||t[1]=='pl')while(mm=re.exec(t[0]))if(RED.test(mm[0].toLowerCase()))for(i=0;i<mm[0].length;i++)C[st+mm.index+i]='err'});return {F:F,C:C}}
+  if(t[1]=='str'||t[1]=='pl'||(MODE=='k'&&(t[1]=='fn'||t[1]=='id'||t[1]=='arg')))while(mm=re.exec(t[0]))if(RED.test(mm[0].toLowerCase()))for(i=0;i<mm[0].length;i++)C[st+mm.index+i]='err'});return {F:F,C:C}}
 function script(F,C,r){
   var st=[],P=STY=='g'?.14:STY=='n'?.045:0,i,j;
   for(i=0;i<F.length;i++){var ch=F[i];
@@ -60,7 +61,7 @@ function script(F,C,r){
     st.push({a:'+',c:ch,k:C[i],w:1})}
   return st}
 function replay(o,n){var S=[],k,z;for(k=0;k<n;k++){z=o.st[k];if(z.a=='+')S.push({ch:z.c,col:z.k});else if(z.a=='-')S.pop()}return S}
-var EMT='😢|3|sad sadness sorrow grief cry cries cried crying tear tears weep sob sedih tangis nangis sendu;🥀|3|lonely alone loneliness lonesome fade fading lost miss missing rindu kangen sepi sendiri;💔|3|heart heartbreak broken break hurt hurts goodbye leave left pain painful sakit patah perih;💀|3|die dies died dying dead death kill killing killed grave ghost mati bunuh;🩸|3|blood bleed bleeding wound scar luka darah;😈|2|sin sins devil demon hell dosa;😇|2|angel heaven holy surga;🙏|2|hope pray prayer god lord blessed tuhan doa harap;🌠|2|wish wishes wishing dream dreams mimpi;💭|2|remember memory memories forget forgot think thought ingat lupa;🌙|1|night tonight midnight moon malam bulan;❄️|2|december winter snow cold freeze frozen ice dingin salju;🎄|2|christmas xmas natal;💃|2|ballroom dance dancing dancer ball waltz;🏠|2|house home room rumah;🚪|2|door doors pintu;🌹|2|rose roses flower flowers bunga mawar;❤️|2|love loved loving red cinta;✨|1|perfect beautiful shine shining magic;⏳|1|long last time forever never permanent always lama;😵|2|passed faint dizzy;🥃|2|whiskey wine beer vodka drink drinks drunk mabuk;🚬|1|smoke smoking cigarette;🔥|2|fire burn burning flame;⚡|1|lightning thunder storm;🌧️|2|rain rainy hujan;☀️|1|sun sunny sunrise;⭐|1|star stars bintang;🌊|1|ocean sea wave waves;🎤|1|sing song voice voices;🎵|1|music melody tune;👁️|1|eyes eye;🤝|1|hand hands;😊|1|smile smiling happy;😂|1|laugh laughing;🚗|1|car drive driving road;✈️|1|plane fly flying;📞|2|call phone;💌|1|letter;🪞|1|mirror;💰|1|money gold rich;👑|1|crown king queen;🕯️|1|candle light;🫥|1|empty nothing numb;🎭|1|pretend mask;🏃|1|run running away;💥|2|mistake mistakes crash explode;🧱|1|wall;🛌|1|sleep sleeping bed;🌅|1|morning better days',EM2={};
+var EMT='😢|3|sad sadness sorrow grief cry cries cried crying tear tears weep sob sedih tangis nangis sendu;🥀|3|lonely alone loneliness lonesome fade fading lost miss missing rindu kangen sepi sendiri;💔|3|heart heartbreak broken break hurt hurts goodbye leave left pain painful sakit patah perih;💀|3|die dies died dying dead death kill killing killed grave ghost mati bunuh;🩸|3|blood bleed bleeding wound scar luka darah;😈|2|sin sins devil demon hell dosa;😇|2|angel heaven holy surga;🙏|2|hope pray prayer god lord blessed tuhan doa harap;🌠|2|wish wishes wishing dream dreams mimpi;💭|2|remember memory memories forget forgot think thought ingat lupa;🌙|1|night tonight midnight moon malam bulan;❄️|2|december winter snow cold freeze frozen ice dingin salju;🎄|2|christmas xmas natal;💃|2|ballroom dance dancing dancer ball waltz;🏠|2|house home room rumah;🚪|3|door doors pintu;🌹|2|rose roses flower flowers bunga mawar;❤️|2|love loved loving red cinta;✨|1|perfect beautiful shine shining magic;⏳|1|long last time forever never permanent always lama;😵|2|passed faint dizzy;🥃|2|whiskey wine beer vodka drink drinks drunk mabuk;🚬|1|smoke smoking cigarette;🔥|2|fire burn burning flame;⚡|1|lightning thunder storm;🌧️|2|rain rainy hujan;☀️|1|sun sunny sunrise;⭐|1|star stars bintang;🌊|1|ocean sea wave waves;🎤|1|sing song voice voices;🎵|1|music melody tune;👁️|1|eyes eye;🤝|1|hand hands;😊|1|smile smiling happy;😂|1|laugh laughing;🚗|1|car drive driving road;✈️|1|plane fly flying;📞|2|call phone;💌|1|letter;🪞|1|mirror;💰|1|money gold rich;👑|1|crown king queen;🕯️|1|candle light;🫥|1|empty nothing numb;🎭|1|pretend mask;🏃|1|run running away;💥|2|mistake mistakes crash explode;🧱|1|wall;🛌|1|sleep sleeping bed;🌅|1|morning better days',EM2={};
 EMT.split(';').forEach(function(g){var p=g.split('|');p[2].split(' ').forEach(function(w){if(w&&!(EM2[w]&&EM2[w][1]>=+p[1]))EM2[w]=[p[0],+p[1]]})});
 function emoOf(ws){var i,j,b='',bp=0,e,st;for(i=0;i<ws.length;i++)if(EMC[ws[i]])return EMC[ws[i]];
   for(i=0;i<ws.length;i++){st=[ws[i],ws[i].replace(/(ing|ed|es|s)$/,''),ws[i].replace(/ing$/,'e'),ws[i].replace(/ed$/,'e')];
