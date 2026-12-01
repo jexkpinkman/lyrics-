@@ -28,7 +28,7 @@
       <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select></div>
     </div>
     <label for="fn">Nama berkas (tampil di tab atau terminal)</label>
-    <input id="fn" type="text" value="jack.js" autocomplete="off" autocapitalize="off">
+    <input id="fn" type="text" value="" placeholder="Kosong = otomatis (main + ekstensi bahasa)" autocomplete="off" autocapitalize="off">
   </section>
 
   <section class="grp g2">
@@ -41,7 +41,7 @@
     </select>
     <div class="row2">
       <div><label for="th">Warna kode</label>
-      <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select></div>
+      <select id="th"><optgroup label="Neon"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></optgroup><optgroup label="Ikut editor"><option value="auto">Otomatis (cocokkan tema editor)</option><option value="dark">VS Code Dark+</option><option value="monokai">Monokai</option><option value="dracula">Dracula</option><option value="nord">Nord</option><option value="tokyo">Tokyo Night</option><option value="catppuccin">Catppuccin</option><option value="onedark">One Dark</option><option value="gruvbox">Gruvbox</option><option value="darcula">Darcula</option><option value="github">GitHub Dark</option><option value="solarized">Solarized</option><option value="ocean">Material Ocean</option></optgroup><optgroup label="Warna bebas"><option value="synthwave">Synthwave</option><option value="cyber">Cyber cyan</option><option value="sunset">Senja oranye</option><option value="sakura">Sakura pink</option><option value="pelangi">Pelangi</option><option value="putih">Monokrom</option></optgroup></select></div>
       <div><label for="sty">Gaya mengetik</label>
       <select id="sty"><option value="n">Normal (sesekali typo, lalu dikoreksi)</option><option value="s">Halus (tanpa typo)</option><option value="c">Bersih (huruf muncul perlahan)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select></div>
     </div>
@@ -80,7 +80,7 @@
   <details class="grp g4">
     <summary><h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M10 9l5 3-5 3z" fill="currentColor"/></svg></span><span>Keluaran<small>Watermark dan kualitas render</small></span></h2><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
     <label for="wm">Watermark</label>
-    <input id="wm" type="text" value="JexkCode" autocomplete="off">
+    <input id="wm" type="text" value="" placeholder="Kosong = tanpa watermark" autocomplete="off">
     <label for="fps">Kualitas render</label>
     <select id="fps"><option value="hd30" selected>1080p 30 fps (HD, direkomendasikan)</option><option value="hd60">1080p 60 fps (paling halus, render lebih lama)</option><option value="sd30">720p 30 fps (cepat)</option></select>
   </details>
