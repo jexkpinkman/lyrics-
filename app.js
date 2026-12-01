@@ -53,24 +53,16 @@ function tok(l,i,r,V){
   function str(t){a('"','str');a(t,'str');a('"','str')}
   var q=l.replace(/"/g,"'"),red=ws.filter(function(w){return RED.test(w)})[0],tp=red?4:(/\?\s*$/.test(l)?2:[0,1,3,2][i%4]);
   if(MODE=='k'&&LGK!='sh'){
-    var STOP=/^(and|the|a|an|of|to|in|on|or|but|though|so|then|well|just|yang|dan|di|ke|dari|itu|ini|y|el|la|et|le|und|der|die|das)$/,kws=ws.filter(function(w){return !STOP.test(w)});if(kws.length)ws=kws;
-    var sp=LG[3],NEG=/^(not|no|never|dont|cant|wont|isnt|arent|wasnt|didnt|cannot|nobody|nothing|tidak|bukan|jangan|gak|ga|nggak|tak|belum)$/,
-      neg=ws.some(function(w){return NEG.test(w)}),
-      bl=function(v){return LGK=='py'?(v?'True':'False'):(v?'true':'false')},
-      h=Math.min(2,Math.max(1,ws.length-1)),head=ws.slice(0,h),rest=ws.slice(h),
-      kd=red?3:(ws.length>2&&r()<.2?4:(i+(r()<.35?1:0))%3),vv;
-    if(kd==0){a(X.d,'kw');a(iv(sn(head)),'id');a(X.a,'op');
-      if(rest.length)a(iv(sn(rest.slice(0,3))),'arg');else a(bl(!neg),'kw')}
-    else if(kd==1){a(iv(nm([ws[0]])),'id');a(sp,'op');a(nm(ws.slice(1,3).length?ws.slice(1,3):['value']),'arg');a(' = ','op');
-      if(ws.length>3)a(iv(nm(ws.slice(3,5))),'arg');else a(bl(!neg),'kw')}
-    else if(kd==2){
-      if(ws.length>1){a(iv(nm([ws[0]])),'id');a(sp,'op');a(nm(ws.slice(1,3)),'fn')}else a(nm(ws),'fn');
-      a('(','p');if(ws.length>3)a(iv(nm(ws.slice(3,5))),'arg');a(')','p')}
-    else if(kd==3){var m0=X.i[0].match(/^(\S+)(.*)$/);a(m0[1],'kw');a(m0[2],'p');a(iv(nm([red])),'arg');a(X.i[1],'p');
-      a(iv(nm([ws[0]==red?(ws[1]||'state'):ws[0]])),'id');a(' = ','op');a(bl(false),'kw');
-      if(X.s)a(X.s,'p');if(X.i[2])a(X.i[2],'p');return T}
-    else{a(X.d,'kw');a(iv(sn([ws[0],'list'])),'id');a(X.a,'op');a(X.ar[0],'p');
-      ws.slice(0,3).forEach(function(w,j){if(j)a(', ','p');a(iv(nm([w])),'arg')});a(X.ar[1],'p')}
+    var sp=LG[3],g=[],u=0,kd=r(),nn,h,pre,pa;
+    while(u<ws.length){nn=(ws.length-u>2&&r()<.35)?2:1;g.push(ws.slice(u,u+nn));u+=nn}
+    function ch(list){list.forEach(function(x,j){if(j)a(sp,'op');a(j?nm(x):iv(nm(x)),j?'arg':'id')})}
+    if(g.length==1)a(iv(nm(g[0])),'id');
+    else if(kd<.4)ch(g);
+    else if(kd<.7){h=Math.ceil(g.length/2);ch(g.slice(0,h));a(' = ','op');ch(g.slice(h))}
+    else{pa=g[g.length-1];pre=g.slice(0,-1);
+      if(pre.length==1)a(nm(pre[0]),'fn');
+      else{ch(pre.slice(0,-1));a(sp,'op');a(nm(pre[pre.length-1]),'fn')}
+      a('(','p');a(iv(nm(pa)),'arg');a(')','p')}
     if(X.s)a(X.s,'p');return T}
   if(tp==0&&V.length){a(iv(V[V.length-1]),'id');a(LG[3],'op');a(sn(ws.slice(0,2)),'fn');a('(','p');str(q);a(')','p')}
   else if(tp==0||tp==1){var n=sn(ws.slice(0,2));a(X.d,'kw');a(iv(n),'id');a(X.a,'op');str(q);V.push(n);if(V.length>4)V.shift()}
