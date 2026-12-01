@@ -4,52 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Lyric Video</title>
-<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="setup">
   <h1>code_lyric_video()</h1>
-  <label for="ly">Lirik (1 baris = 1 baris kode · baris kosong = pisah bagian · (kurung) = komentar). Kosongin dulu, isi sendiri.</label>
-  <textarea id="ly" spellcheck="false">Pain is never permanent
-but tonight it's killing me
+  <label for="ly">Lirik (1 baris = 1 baris kode, baris kosong = pisah bagian, (kurung) = komentar)</label>
+  <textarea id="ly" spellcheck="false">please don't call
+merry christmas
+only you
+(whisper it)
+i died slowly
 
-I hope you get
-your ballroom floor
-
-Your perfect house
-with rose red doors
-
-I'm the last thing
-you'd remember
-
-It's been a long,
-lonely December
-
-I wish I'd known
-that less is more
-
-But I was passed out
-on the floor
-
-And that's the last thing
-I remember
-
-It's been a long,
-lonely December</textarea>
+why does the night feel so cold
+i cry alone</textarea>
   <label for="lg">Bahasa pemrograman</label>
   <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select>
   <label for="fn">Nama file (tampil di tab / terminal)</label>
-  <input id="fn" type="text" value="lonely-december.ts">
+  <input id="fn" type="text" value="jack.js">
   <label for="bgs">Tampilan</label>
-  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option><option value="gh">GitHub dark</option><option value="black">Hitam polos (cuma kode + kamera, tanpa UI)</option></select>
+  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option><option value="gh">GitHub dark</option><option value="black">Hitam pekat (polos)</option></select>
   <label for="th">Warna kode</label>
   <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select>
-  <label for="cm">Gaya kode</label>
-  <select id="cm">
-    <option value="chain" selected>Lirik sebagai chain (mirip contoh video)</option>
-    <option value="full">Kode penuh (const / if / console.log)</option>
-  </select>
   <label for="sty">Gaya ngetik</label>
   <select id="sty"><option value="n">Normal (sesekali typo lalu dikoreksi)</option><option value="s">Halus (tanpa typo)</option><option value="c">Clean (huruf muncul pelan, tanpa noise)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select>
   <label class="chk"><input id="str" type="checkbox" checked> Struktur kode otomatis (fungsi, kurung tutup)</label>
@@ -61,37 +37,23 @@ lonely December</textarea>
   <label for="au">Audio (opsional, durasi + zoom ikut dentuman bass)</label>
   <input id="au" type="file" accept="audio/*">
   <label for="cam">Kamera</label>
-  <select id="cam"><option value="1.4" selected>Goyang 3D (disarankan)</option><option value="1">Goyang normal</option><option value="1.8">Goyang kuat</option><option value="0">Diam</option></select>
+  <select id="cam"><option value="1">Sinematik 3D (miring, zoom, blur)</option><option value="0">Datar / diam</option><option value="1.5">Sinematik kuat</option></select>
   <label for="zm">Zoom ikut beat</label>
   <select id="zm"><option value="0">Mati</option><option value="1" selected>Normal</option><option value="1.8">Kuat</option></select>
   <label for="bpm">BPM (kalau tanpa audio)</label>
   <input id="bpm" type="number" value="90" min="40" max="220">
   <label for="wm">Watermark</label>
-  <input id="wm" type="text" value="lonely.december">
-  <label for="res">Resolusi (untuk full + bisa diputar di galeri)</label>
-  <select id="res">
-    <option value="720" selected>720×1280 — stabil, sering dapat MP4</option>
-    <option value="540">540×960 — paling aman di HP lemah</option>
-    <option value="1080">1080×1920 — berat, rawan kepotong</option>
-  </select>
-  <label for="fps">FPS</label>
-  <select id="fps"><option value="30" selected>30 fps (stabil)</option><option value="60">60 fps (boleh di 540/720 kalau 30 sudah full)</option></select>
-  <p style="font-size:12px;opacity:.75;margin:6px 0 0">Pakai <b>Chrome</b>. Setelah unduh: kalau .mp4 biasanya langsung play di galeri. Kalau .webm buka dulu di Chrome/VLC.</p>
+  <input id="wm" type="text" value="JexkCode">
+  <label for="fps">Kualitas render</label>
+  <select id="fps"><option value="30" selected>1080x1920 30 fps (aman)</option><option value="60">1080x1920 60 fps (berat, bisa kepotong di HP)</option></select>
   <button id="tap" class="alt">Tap sinkron: tahan tiap baris (cocokin tempo + lirik)</button>
   <div id="terr"></div><div id="tst"></div>
-    <label for="qual">Kualitas video hasil render</label>
-  <select id="qual">
-    <option value="hd60">1080p 60 fps (paling halus, lebih lama)</option>
-    <option value="hd30" selected>1080p 30 fps</option>
-    <option value="sd30">720p 30 fps (cepat)</option>
-  </select>
-  <p style="font-size:12px;opacity:.75;margin:6px 0 0">Render = encode frame-by-frame ke <b>MP4</b> (bukan rekam layar). Jangan pindah tab sampai selesai.</p>
-<button id="go">Mulai</button>
+  <button id="go">Mulai</button>
 </div>
 <div id="tapui"><div id="tapn"></div><div id="tapx"></div><div id="tapnext"></div><div class="hint">TAHAN layar pas baris di atas mulai dinyanyiin, LEPAS pas baris itu selesai. Lagu diputar 0.75x biar gampang.</div><div class="row"><button id="tapundo">Ulang baris</button><button id="tapcancel">Batal</button></div></div>
 <div id="app">
   <canvas id="c" width="1080" height="1920"></canvas>
-  <div id="ctl"><button id="bk">Kembali</button><button id="lp">Lirik lebih awal</button><button id="lm">Lirik lebih telat</button><button id="rs">Ulang</button><button id="dl">Render dan unduh</button><button id="dl2" style="display:none">Unduh lagi</button></div>
+  <div id="ctl"><button id="bk">Kembali</button><button id="lp">Lirik lebih awal</button><button id="lm">Lirik lebih telat</button><button id="rs">Ulang</button><button id="rec">Rekam dan unduh</button></div>
   <div id="msg"></div>
 </div>
 <script src="app.js"></script>
