@@ -1,59 +1,36 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Code Lyric Video</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
-</head>
-<body>
-<div id="setup">
-  <h1>code_lyric_video()</h1>
-  <label for="ly">Lirik (1 baris = 1 baris kode, baris kosong = pisah bagian, (kurung) = komentar)</label>
-  <textarea id="ly" spellcheck="false" placeholder="Tempel lirik di sini, satu baris = satu baris kode"></textarea>
-  <label for="mode">Mode lirik</label>
-  <select id="mode"><option value="k">Lirik jadi kode (kata lirik = kodenya)</option><option value="f">Kode lengkap (variabel, if, throw, log)</option><option value="p">Pure (lirik polos)</option></select>
-  <label for="lg">Bahasa pemrograman</label>
-  <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select>
-  <label for="fn">Nama file (tampil di tab / terminal)</label>
-  <input id="fn" type="text" value="jack.js">
-  <label for="bgs">Tampilan</label>
-  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ubun">Terminal Ubuntu ungu</option><option value="nano">VPS nano editor (nomor baris)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option><option value="gh">GitHub dark</option><option value="black">Hitam pekat (polos)</option></select>
-  <label for="th">Warna kode</label>
-  <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select>
-  <label for="sty">Gaya ngetik</label>
-  <select id="sty"><option value="n">Normal (sesekali typo lalu dikoreksi)</option><option value="s">Halus (tanpa typo)</option><option value="c">Clean (huruf muncul pelan, tanpa noise)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select>
-  <label class="chk"><input id="str" type="checkbox" checked> Struktur kode otomatis (fungsi, kurung tutup)</label>
-  <label class="chk"><input id="fxg" type="checkbox" checked> Efek glitch merah-biru di kata sedih</label>
-  <label class="chk"><input id="emo" type="checkbox" checked> Emoji otomatis di kata emosi</label>
-  <label class="chk"><input id="lnum" type="checkbox"> Nomor baris di kiri</label>
-  <label for="emoc">Emoji kustom (kata=emoji, pisah koma)</label>
-  <input id="emoc" type="text" placeholder="contoh: jek=💀, kopi=☕">
-  <label for="au">Audio (opsional, durasi + zoom ikut dentuman bass)</label>
-  <input id="au" type="file" accept="audio/*">
-  <label for="cam">Kamera</label>
-  <select id="cam"><option value="1">Sinematik 3D (miring, zoom, blur)</option><option value="0">Datar / diam</option><option value="1.5">Sinematik kuat</option></select>
-  <label for="cd">Jarak kamera</label>
-  <select id="cd"><option value="1">Dekat (zoom besar)</option><option value=".78" selected>Sedang</option><option value=".6">Jauh</option></select>
-  <label for="zm">Zoom ikut beat</label>
-  <select id="zm"><option value="0" selected>Mati</option><option value="1">Normal</option><option value="1.8">Kuat</option></select>
-  <label for="bpm">BPM (kalau tanpa audio)</label>
-  <input id="bpm" type="number" value="90" min="40" max="220">
-  <label for="wm">Watermark</label>
-  <input id="wm" type="text" value="JexkCode">
-  <label for="fps">Kualitas render</label>
-  <select id="fps"><option value="hd30" selected>1080p 30 fps (HD, aman)</option><option value="hd60">1080p 60 fps (HD paling halus, render lama)</option><option value="sd30">720p 30 fps (cepat)</option></select>
-  <button id="tap" class="alt">Tap sinkron: tahan tiap baris (cocokin tempo + lirik)</button>
-  <div id="terr"></div><div id="tst"></div>
-  <button id="go">Mulai</button>
-</div>
-<div id="tapui"><div id="tapn"></div><div id="tapx"></div><div id="tapnext"></div><div class="hint">TAHAN layar pas baris di atas mulai dinyanyiin, LEPAS pas baris itu selesai. Lagu diputar 0.75x biar gampang.</div><div class="row"><button id="tapundo">Ulang baris</button><button id="tapcancel">Batal</button></div></div>
-<div id="app">
-  <canvas id="c" width="1080" height="1920"></canvas>
-  <div id="ctl"><button id="bk">Kembali</button><button id="lp">Lirik lebih awal</button><button id="lm">Lirik lebih telat</button><button id="rs">Ulang</button><button id="rec">Render dan unduh</button><button id="rec2">Rekam live</button></div>
-  <div id="msg"></div>
-</div>
-<script src="app.js"></script>
-</body>
-</html>
+:root{color-scheme:light dark;--bg:#eef0f3;--fg:#14171c;--panel:#fff;--bd:#cfd4db;--ac:#0b7fb8;--acfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08090c;--fg:#e8ecf1;--panel:#12151a;--bd:#272c35;--ac:#35d6ff;--acfg:#021218}}
+:root[data-theme="dark"]{--bg:#08090c;--fg:#e8ecf1;--panel:#12151a;--bd:#272c35;--ac:#35d6ff;--acfg:#021218}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.play{background:#000;overflow:hidden}
+#setup{max-width:480px;margin:0 auto;padding:18px 16px 28px}
+h1{font:700 22px/1.2 ui-monospace,Menlo,Consolas,monospace;margin:4px 0 14px}
+label{display:block;font-size:14px;margin:12px 0 4px}
+textarea,select,input[type=text],input[type=number]{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:10px;font:15px ui-monospace,Menlo,Consolas,monospace}
+textarea{min-height:200px;resize:vertical}
+input[type=file]{width:100%;font-size:14px}
+button{font:600 15px system-ui,sans-serif;border:0;border-radius:8px;padding:12px 16px;background:var(--ac);color:var(--acfg);cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#go{width:100%;margin-top:16px;padding:14px}
+#app{display:none;height:100%;align-items:center;justify-content:center;background:#000;position:relative}
+body.play #setup{display:none}
+body.play #app{display:flex}
+canvas{height:100%;max-width:100%;aspect-ratio:9/16;background:#000;display:block}
+#ctl{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;display:flex;gap:6px;flex-wrap:wrap}
+#ctl button{padding:8px 11px;background:rgba(20,24,30,.8);color:#e8ecf1;font-size:13px}
+#msg{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;background:rgba(20,24,30,.92);color:#e8ecf1;font-size:13px;padding:10px 12px;border-radius:8px;text-align:center}
+button.alt{width:100%;margin-top:12px;background:var(--panel);color:var(--fg);border:1px solid var(--bd)}
+#terr{font-size:13px;color:#e5484d;margin-top:6px}
+#tst{font-size:13px;color:var(--ac);margin-top:6px}
+#tapui{display:none;position:fixed;inset:0;z-index:9;background:#05070a;color:#e8ecf1;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#tapn{font:600 14px ui-monospace,Menlo,monospace;color:#35d6ff}
+#tapx{font:700 26px/1.3 ui-monospace,Menlo,monospace;max-width:100%}
+#tapnext{font:14px ui-monospace,Menlo,monospace;color:#7d8794}
+#tapui .hint{font-size:13px;color:#7d8794;margin-top:10px;max-width:340px}
+#tapui .row{display:flex;gap:8px;margin-top:18px}
+#tapui button{background:#1b2028;color:#e8ecf1}
+label.chk{display:flex;gap:8px;align-items:center}
+label.chk input{width:auto}
