@@ -93,9 +93,7 @@ function emoOf(ws){
   for(k in m)r.push(m[k]);
   if(!r.length)return '';
   r.sort(function(a,b){return b[1]-a[1]||a[2]-b[2]});
-  var pk=[r[0]];if(r[1]&&r[1][1]>=2)pk.push(r[1]);
-  pk.sort(function(a,b){return a[2]-b[2]});
-  return pk.map(function(z){return z[0]}).join('')}
+  return r[0][0]}
 function build(txt,start,total){
   var X=LX[LGK],out=[],first=true,sec=0,li=0,V=[],open=false,r=rng(7);
   function push(T,ind,w,l,raw){var f=flat(T),o={ind:ind,w:w,li:l,red:'',emo:''},tt=0,c=0;
