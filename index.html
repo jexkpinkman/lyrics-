@@ -3,56 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Code Lyric Video</title>
+<title>Code Lyric Video | Pembuat Video Lirik Bergaya Kode</title>
+<meta name="description" content="Ubah lirik lagu menjadi video animasi mengetik kode dengan efek kamera sinematik, emoji otomatis, dan ekspor MP4.">
+<meta name="theme-color" content="#0b0e13">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
 </head>
 <body>
 <div id="setup">
-  <h1>code_lyric_video()</h1>
-  <label for="ly">Lirik (1 baris = 1 baris kode, baris kosong = pisah bagian, (kurung) = komentar)</label>
-  <textarea id="ly" spellcheck="false" placeholder="Tempel lirik di sini, satu baris = satu baris kode"></textarea>
-  <label for="mode">Mode lirik</label>
-  <select id="mode"><option value="k">Lirik jadi kode (kata lirik = kodenya)</option><option value="f">Kode lengkap (variabel, if, throw, log)</option><option value="p">Pure (lirik polos)</option></select>
-  <label for="lg">Bahasa pemrograman</label>
-  <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select>
-  <label for="fn">Nama file (tampil di tab / terminal)</label>
-  <input id="fn" type="text" value="jack.js">
-  <label for="bgs">Tampilan</label>
-  <select id="bgs"><option value="vsc">VS Code Dark+ (tab + status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ubun">Terminal Ubuntu ungu</option><option value="nano">VPS nano editor (nomor baris)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option><option value="gh">GitHub dark</option><option value="black">Hitam pekat (polos)</option></select>
-  <label for="th">Warna kode</label>
-  <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select>
-  <label for="sty">Gaya ngetik</label>
-  <select id="sty"><option value="n">Normal (sesekali typo lalu dikoreksi)</option><option value="s">Halus (tanpa typo)</option><option value="c">Clean (huruf muncul pelan, tanpa noise)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select>
-  <label class="chk"><input id="str" type="checkbox" checked> Struktur kode otomatis (fungsi, kurung tutup)</label>
-  <label class="chk"><input id="fxg" type="checkbox" checked> Efek glitch merah-biru di kata sedih</label>
-  <label class="chk"><input id="emo" type="checkbox" checked> Emoji otomatis di kata emosi</label>
-  <label class="chk"><input id="lnum" type="checkbox"> Nomor baris di kiri</label>
-  <label for="emoc">Emoji kustom (kata=emoji, pisah koma)</label>
-  <input id="emoc" type="text" placeholder="contoh: jek=💀, kopi=☕">
-  <label for="au">Audio (opsional, durasi + zoom ikut dentuman bass)</label>
-  <input id="au" type="file" accept="audio/*">
-  <label for="cam">Kamera</label>
-  <select id="cam"><option value="1">Sinematik 3D (miring, zoom, blur)</option><option value="0">Datar / diam</option><option value="1.5">Sinematik kuat</option></select>
-  <label for="cd">Jarak kamera</label>
-  <select id="cd"><option value="1">Dekat (zoom besar)</option><option value=".78" selected>Sedang</option><option value=".6">Jauh</option></select>
-  <label for="zm">Zoom ikut beat</label>
-  <select id="zm"><option value="0" selected>Mati</option><option value="1">Normal</option><option value="1.8">Kuat</option></select>
-  <label for="bpm">BPM (kalau tanpa audio)</label>
-  <input id="bpm" type="number" value="90" min="40" max="220">
-  <label for="wm">Watermark</label>
-  <input id="wm" type="text" value="JexkCode">
-  <label for="fps">Kualitas render</label>
-  <select id="fps"><option value="hd30" selected>1080p 30 fps (HD, aman)</option><option value="hd60">1080p 60 fps (HD paling halus, render lama)</option><option value="sd30">720p 30 fps (cepat)</option></select>
-  <button id="tap" class="alt">Tap sinkron: tahan tiap baris (cocokin tempo + lirik)</button>
-  <div id="terr"></div><div id="tst"></div>
-  <button id="go">Mulai</button>
+  <header class="top">
+    <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 18h7"/></svg></div>
+    <div><h1>Code Lyric Video</h1><p class="sub">Ubah lirik lagu menjadi video animasi mengetik kode dengan efek kamera sinematik.</p></div>
+  </header>
+
+  <section class="grp g1">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 11-3-3 3 3 0 013 3zm10-2a3 3 0 11-3-3 3 3 0 013 3z"/></svg></span><span>Lirik<small>Sumber teks yang akan diketik di layar</small></span></h2>
+    <label for="ly">Teks lirik</label>
+    <textarea id="ly" spellcheck="false" placeholder="Tempel lirik di sini. Satu baris lirik menjadi satu baris kode."></textarea>
+    <p class="hint">Baris kosong memisahkan bagian. Teks di dalam (kurung) ditampilkan sebagai komentar kode.</p>
+    <div class="row2">
+      <div><label for="mode">Mode lirik</label>
+      <select id="mode"><option value="k">Lirik sebagai kode (kata lirik menjadi sintaks)</option><option value="f">Kode lengkap (variabel, kondisi, throw, log)</option><option value="p">Polos (teks lirik apa adanya)</option></select></div>
+      <div><label for="lg">Bahasa pemrograman</label>
+      <select id="lg"><option value="js">JavaScript</option><option value="py">Python</option><option value="java">Java</option><option value="php">PHP</option><option value="rs">Rust</option><option value="lua">Lua</option><option value="ts">TypeScript</option><option value="cpp">C++</option><option value="c">C</option><option value="cs">C#</option><option value="go">Go</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="rb">Ruby</option><option value="dart">Dart</option><option value="sh">Shell</option></select></div>
+    </div>
+    <label for="fn">Nama berkas (tampil di tab atau terminal)</label>
+    <input id="fn" type="text" value="jack.js" autocomplete="off" autocapitalize="off">
+  </section>
+
+  <section class="grp g2">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/></svg></span><span>Tampilan<small>Tema editor, warna kode, dan efek visual</small></span></h2>
+    <label for="bgs">Tema editor</label>
+    <select id="bgs">
+      <optgroup label="Editor kode"><option value="vsc">VS Code Dark+ (tab dan status bar)</option><option value="mono">VS Code Monokai</option><option value="drac">VS Code Dracula</option><option value="nord">VS Code Nord</option><option value="tok">VS Code Tokyo Night</option><option value="cat">VS Code Catppuccin</option><option value="one">VS Code One Dark</option><option value="gruv">VS Code Gruvbox</option><option value="ij">JetBrains Darcula</option><option value="gh">GitHub Dark</option></optgroup>
+      <optgroup label="Terminal"><option value="vps">VPS / SSH (root@vps)</option><option value="term">Terminal hitam ($)</option><option value="ubun">Terminal Ubuntu (ungu)</option><option value="nano">VPS nano editor (nomor baris)</option><option value="ps">Windows PowerShell</option><option value="termux">Termux (Android)</option><option value="retro">Terminal retro hijau</option></optgroup>
+      <optgroup label="Minimalis"><option value="black">Hitam pekat (tanpa elemen editor)</option></optgroup>
+    </select>
+    <div class="row2">
+      <div><label for="th">Warna kode</label>
+      <select id="th"><option value="neon">Neon biru</option><option value="hijau">Hijau matrix</option><option value="merah">Merah api</option><option value="ungu">Ungu</option></select></div>
+      <div><label for="sty">Gaya mengetik</label>
+      <select id="sty"><option value="n">Normal (sesekali typo, lalu dikoreksi)</option><option value="s">Halus (tanpa typo)</option><option value="c">Bersih (huruf muncul perlahan)</option><option value="g">Glitch (banyak typo dan karakter acak)</option></select></div>
+    </div>
+    <div class="tg">
+      <label class="chk"><input id="str" type="checkbox" checked><span class="sw" aria-hidden="true"></span><span class="tx"><b>Struktur kode otomatis</b><small>Menambahkan fungsi dan kurung penutup secara otomatis.</small></span></label>
+      <label class="chk"><input id="fxg" type="checkbox" checked><span class="sw" aria-hidden="true"></span><span class="tx"><b>Efek glitch merah-biru</b><small>Aktif pada kata bernuansa sedih.</small></span></label>
+      <label class="chk"><input id="emo" type="checkbox" checked><span class="sw" aria-hidden="true"></span><span class="tx"><b>Emoji otomatis</b><small>Menyesuaikan arti tiap baris lirik, mendukung banyak bahasa.</small></span></label>
+      <label class="chk"><input id="lnum" type="checkbox"><span class="sw" aria-hidden="true"></span><span class="tx"><b>Nomor baris</b><small>Menampilkan nomor baris di sisi kiri.</small></span></label>
+    </div>
+    <label for="emoc">Emoji kustom (opsional)</label>
+    <input id="emoc" type="text" placeholder="Format kata=emoji, pisahkan dengan koma. Contoh: jek=💀, kopi=☕" autocomplete="off">
+    <p class="hint">Emoji kustom selalu diprioritaskan di atas emoji otomatis.</p>
+  </section>
+
+  <details class="grp g3" open>
+    <summary><h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>Audio dan kamera<small>Sinkronisasi musik dan gerakan kamera</small></span></h2><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <label for="au">Berkas audio (opsional)</label>
+    <input id="au" type="file" accept="audio/*">
+    <p class="hint">Dengan audio, durasi video dan zoom mengikuti dentuman bass.</p>
+    <div class="row2">
+      <div><label for="cam">Gerakan kamera</label>
+      <select id="cam"><option value="1">Sinematik 3D (miring, zoom, blur)</option><option value="0">Datar (statis)</option><option value="1.5">Sinematik kuat</option></select></div>
+      <div><label for="cd">Jarak kamera</label>
+      <select id="cd"><option value="1">Dekat (zoom besar)</option><option value=".78" selected>Sedang</option><option value=".6">Jauh</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label for="zm">Zoom mengikuti beat</label>
+      <select id="zm"><option value="0" selected>Nonaktif</option><option value="1">Normal</option><option value="1.8">Kuat</option></select></div>
+      <div><label for="bpm">BPM (tanpa audio)</label>
+      <input id="bpm" type="number" value="90" min="40" max="220" inputmode="numeric"></div>
+    </div>
+    <button id="tap" class="alt" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6m0-1.5a2 2 0 014 0V13a6 6 0 01-6 6h-.5a5 5 0 01-4.2-2.3L4 13.5a1.8 1.8 0 013-2L9 14"/></svg><span>Sinkronisasi manual (Tap)</span></button>
+    <p class="hint">Tahan layar selama tiap baris dinyanyikan agar waktu tampil lirik tepat dengan lagu. Memerlukan berkas audio.</p>
+  </details>
+
+  <details class="grp g4">
+    <summary><h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M10 9l5 3-5 3z" fill="currentColor"/></svg></span><span>Keluaran<small>Watermark dan kualitas render</small></span></h2><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <label for="wm">Watermark</label>
+    <input id="wm" type="text" value="JexkCode" autocomplete="off">
+    <label for="fps">Kualitas render</label>
+    <select id="fps"><option value="hd30" selected>1080p 30 fps (HD, direkomendasikan)</option><option value="hd60">1080p 60 fps (paling halus, render lebih lama)</option><option value="sd30">720p 30 fps (cepat)</option></select>
+  </details>
+
+  <div class="dock">
+    <div id="terr" role="alert"></div><div id="tst" role="status"></div>
+    <button id="go" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Mulai pratinjau</span></button>
+  </div>
 </div>
-<div id="tapui"><div id="tapn"></div><div id="tapx"></div><div id="tapnext"></div><div class="hint">TAHAN layar pas baris di atas mulai dinyanyiin, LEPAS pas baris itu selesai. Lagu diputar 0.75x biar gampang.</div><div class="row"><button id="tapundo">Ulang baris</button><button id="tapcancel">Batal</button></div></div>
+
+<div id="tapui">
+  <div class="tapttl">Sinkronisasi manual</div>
+  <div id="tapn"></div><div id="tapx"></div><div id="tapnext"></div>
+  <div class="hint">Tahan layar saat baris di atas mulai dinyanyikan, lalu lepas saat baris tersebut selesai. Lagu diputar 0,75x agar lebih mudah diikuti.</div>
+  <div class="row"><button id="tapundo" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg><span>Ulangi baris</span></button><button id="tapcancel" type="button">Batal</button></div>
+</div>
+
 <div id="app">
   <canvas id="c" width="1080" height="1920"></canvas>
-  <div id="ctl"><button id="bk">Kembali</button><button id="lp">Lirik lebih awal</button><button id="lm">Lirik lebih telat</button><button id="rs">Ulang</button><button id="rec">Render dan unduh</button><button id="rec2">Rekam live</button></div>
-  <div id="msg"></div>
+  <div id="ctl">
+    <button id="bk" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Kembali</span></button>
+    <button id="lp" type="button" title="Majukan waktu tampil lirik 0,1 detik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span>Lirik lebih awal</span></button>
+    <button id="lm" type="button" title="Mundurkan waktu tampil lirik 0,1 detik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg><span>Lirik lebih lambat</span></button>
+    <button id="rs" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg><span>Ulangi</span></button>
+    <button id="rec" type="button" class="pri"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Render dan unduh</span></button>
+    <button id="rec2" type="button" class="rc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg><span>Rekam langsung</span></button>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
 </div>
 <script src="app.js"></script>
 </body>
