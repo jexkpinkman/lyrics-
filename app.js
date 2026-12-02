@@ -283,28 +283,38 @@ function nrm(a){var l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]
 function crs(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
 function hx(c){if(c.length==4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return[parseInt(c.slice(1,3),16)/255,parseInt(c.slice(3,5),16)/255,parseInt(c.slice(5,7),16)/255]}
 function wmk(th){var wm=$('wm').value;if(wm){x.font='600 34px '+FONT;x.fillStyle='rgba(255,255,255,.35)';x.textAlign='right';x.textBaseline='middle';x.fillText(wm,W-40,H-(th.st=='v'?100:50));x.textAlign='left'}}
+var SHC=[{z:.62,y:30,p:12,r:-6,m:'c'},{z:.82,y:36,p:16,r:7,m:'c'},{z:1.0,y:42,p:8,r:-9,m:'c'},
+{z:1.9,y:26,p:12,r:-5,m:'k',ox:.15,oy:-.05},{z:2.3,y:30,p:9,r:4,m:'k',ox:-.2,oy:.1},{z:2.6,y:20,p:14,r:6,m:'k',ox:.25,oy:.15},{z:1.35,y:24,p:18,r:-8,m:'k',ox:-.3,oy:.2},
+{z:1.6,y:36,p:-6,r:-5,m:'f',ax:.28,ay:.1},{z:1.5,y:30,p:10,r:5,m:'f',ax:.4,ay:.9},{z:1.8,y:38,p:6,r:-6,m:'f',ax:.2,ay:.5},{z:1.45,y:28,p:-10,r:7,m:'f',ax:.55,ay:.25}];
+function rnd(n){var q=Math.sin(n*127.1+311.7)*43758.5453;return q-Math.floor(q)}
 function compose3d(t,dt,th){
   var cm=+$('cam').value,zb=+$('zm').value,idx=-1,i;for(i=0;i<L.length;i++)if(t>=L[i].s)idx=i;
   var sh=SH[(Math.floor(Math.max(0,idx)/3)*5)%SH.length],k=1-Math.exp(-dt*1.1),k2=1-Math.exp(-dt*2.6),am=Math.min(cm,1.5);
   var an2=$('ang').value;if(an2=='zo'&&t<3.5)sh={z:.5,y:0,p:0,r:0};else if(an2=='orb')sh={z:1.3,y:34*Math.sin(t*.35),p:10+6*Math.sin(t*.23),r:2*Math.sin(t*.17)};
   var ide=th.st=='i'&&cm&&an2!='orb',shot=0;
+  var si=null;
   if(ide){
-    /* Kamera IDE: intro wide, lalu bergantian close (ikut kursor), wide, mid tiap 2 baris, sudut berganti */
-    var g=Math.floor(Math.max(0,idx)/2),pat='ccwccm'.charAt(g%6),sa=SH[(g*5)%SH.length],f0=L.length?L[0].s:0;
-    if(idx<0||t<f0+.35){sh={z:.64,y:-22,p:11,r:-4};shot=1}
-    else if(pat=='w'){sh={z:.92,y:sa.y,p:sa.p+4,r:sa.r};shot=1}
-    else if(pat=='m'){sh={z:1.35,y:sa.y,p:sa.p,r:sa.r};shot=2}
-    else sh={z:[1.9,2.2,1.75,2.05,2.3,1.85][g%6],y:sa.y,p:sa.p,r:sa.r}}
+    /* Kamera IDE gaya vidio referensi: ganti posisi tiap ~1.6 dtk (bukan per baris), sudut ekstrem, framing beda-beda (jauh, dekat kursor, pojok atas, terminal, gutter), ada dorong/geser pelan di tiap shot */
+    var f0=L.length?L[0].s:0,SD=1.6,g=Math.floor(Math.max(0,t-f0-.35)/SD),ts=Math.max(0,t-f0-.35)/SD-g;
+    if(idx<0||t<f0+.35){sh={z:.6,y:-26,p:12,r:-5};si={m:'c'}}
+    else{
+      var N=SHC.length,ci=Math.floor(rnd(g+1)*N),pc=Math.floor(rnd(g)*N);if(g>0&&ci==pc)ci=(ci+1+Math.floor(rnd(g+9)*(N-1)))%N;
+      var c0=SHC[ci],sg=rnd(g*3+2)>.5?1:-1,dr=rnd(g*7+5)>.5?1:-1;
+      sh={z:c0.z*(1+dr*.14*(ts-.5)),y:sg*c0.y+dr*16*(ts-.5),p:c0.p+6*(ts-.5)*sg,r:sg*c0.r};
+      si=c0;si.sg=sg;si.dr=dr;si.ts=ts}}
   if(!cm)sh={z:1.12,y:0,p:0,r:0};
-  var kz=ide?1-Math.exp(-dt*2.4):k;
+  var kz=ide?1-Math.exp(-dt*3.2):k;
   CS.lz+=(Math.log(sh.z)-CS.lz)*kz;CS.y+=(sh.y*am-CS.y)*kz;CS.p+=(sh.p*am-CS.p)*kz;CS.r+=(sh.r*am-CS.r)*kz;
   if(ide){CS.fx=FX;CS.fy=FY}else{CS.fx+=(FX-CS.fx)*k2;CS.fy+=(FY-CS.fy)*k2}
   var zo=Math.exp(CS.lz)*(1+(cm?.03*Math.sin(t*.23):0)+.012*beat*zb)*CD,hw=Math.min(W/2,W/(2*zo)*1.1),hh=Math.min(H/2,H/(2*zo)*1.1);
   var wx=Math.max(hw,Math.min(W-hw,CS.fx-140)),wy=Math.max(hh,Math.min(H-hh,CS.fy)),k3=k2;if(!cm){wx=W/2;wy=H*.5}
   if(ide){
-    /* ikuti kursor tanpa clamp sempit: kursor sedikit di kiri-tengah, teks yang akan diketik terlihat di depannya */
-    var vw=W/zo,vh=H/zo,fx2=Math.max(360+vw*.3,CS.fx+vw*.12),fy2=CS.fy-vh*.05;
-    wx=shot==1?W/2:shot==2?(fx2+W/2)/2:fx2;wy=shot==1?H*.5:shot==2?(fy2+H*.5)/2:fy2;k3=1-Math.exp(-dt*(shot==1?2.6:5.5))}
+    var vw=W/zo,vh=H/zo,m=si.m,tsd=si.ts||0,sx=(si.sg||1)*(si.dr||1);
+    if(m=='c'){wx=W/2+sx*(tsd-.5)*W*.08;wy=H*.5}
+    else if(m=='f'){wx=W*si.ax+sx*(tsd-.5)*vw*.12;wy=H*si.ay}
+    else{wx=CS.fx+vw*si.ox*(si.sg||1)+sx*(tsd-.5)*vw*.1;wy=CS.fy+vh*si.oy}
+    wx=Math.max(W*.08,Math.min(W*.92,wx));wy=Math.max(H*.06,Math.min(H*.94,wy));
+    k3=1-Math.exp(-dt*3.6)}
   CS.tx+=(wx-CS.tx)*k3;CS.ty+=(wy-CS.ty)*k3;
   var D=3140/zo,d2r=Math.PI/180,yw=(CS.y+(cm?6*cm*Math.sin(t*.21):0))*d2r,pt=(CS.p+(cm?3*cm*Math.sin(t*.17+1):0))*d2r,rl=(CS.r+(cm?1.2*cm*Math.sin(t*.13):0))*d2r;
   var T=[CS.tx,-CS.ty,0],P=[T[0]+D*Math.sin(yw)*Math.cos(pt),T[1]+D*Math.sin(pt),D*Math.cos(yw)*Math.cos(pt)];
