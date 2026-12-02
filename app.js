@@ -169,8 +169,8 @@ function sceneIDE(t,dt,th){
   FS=F;for(i=0;i<L.length;i++)if(t>=L[i].s)idx=i;
   gl=0;if(GL&&idx>=0&&L[idx].red){var dg=t-(L[idx].s+L[idx].d*.72);if(dg>=0&&dg<.6)gl=1-dg/.6}
   cur+=(Math.max(0,idx)-cur)*Math.min(1,dt*9);
-  var hn=IDE.h.length,ET=H-SBH-TPH,cap=Math.floor((ET-CT)/LH2),EX=SB+110;
-  function rowY(r){return CT+(r-hn-cur+(cap-3)+.5)*LH2}
+  var hn=IDE.h.length,ET=H-SBH-TPH,cap=Math.floor((ET-CT)/LH2),top=Math.max(0,Math.round(cur)+hn+3-cap),EX=SB+110;
+  function rowY(r){return CT+(r-top+.5)*LH2}
   function num(r,on){s.font='500 28px '+FONT;s.textAlign='right';s.fillStyle=on?'#c6c6c6':'#6e7681';s.fillText(String(r+1),SB+80,rowY(r));s.textAlign='left'}
   s.textBaseline='middle';s.textAlign='left';
   s.fillStyle=th.bg;s.fillRect(-M,0,SW,H);
@@ -287,12 +287,25 @@ function compose3d(t,dt,th){
   var cm=+$('cam').value,zb=+$('zm').value,idx=-1,i;for(i=0;i<L.length;i++)if(t>=L[i].s)idx=i;
   var sh=SH[(Math.floor(Math.max(0,idx)/3)*5)%SH.length],k=1-Math.exp(-dt*1.1),k2=1-Math.exp(-dt*2.6),am=Math.min(cm,1.5);
   var an2=$('ang').value;if(an2=='zo'&&t<3.5)sh={z:.5,y:0,p:0,r:0};else if(an2=='orb')sh={z:1.3,y:34*Math.sin(t*.35),p:10+6*Math.sin(t*.23),r:2*Math.sin(t*.17)};
+  var ide=th.st=='i'&&cm&&an2!='orb',shot=0;
+  if(ide){
+    /* Kamera IDE: intro wide, lalu bergantian close (ikut kursor), wide, mid tiap 2 baris, sudut berganti */
+    var g=Math.floor(Math.max(0,idx)/2),pat='ccwccm'.charAt(g%6),sa=SH[(g*5)%SH.length],f0=L.length?L[0].s:0;
+    if(idx<0||t<f0+.35){sh={z:.64,y:-22,p:11,r:-4};shot=1}
+    else if(pat=='w'){sh={z:.92,y:sa.y,p:sa.p+4,r:sa.r};shot=1}
+    else if(pat=='m'){sh={z:1.35,y:sa.y,p:sa.p,r:sa.r};shot=2}
+    else sh={z:[1.9,2.2,1.75,2.05,2.3,1.85][g%6],y:sa.y,p:sa.p,r:sa.r}}
   if(!cm)sh={z:1.12,y:0,p:0,r:0};
-  CS.lz+=(Math.log(sh.z)-CS.lz)*k;CS.y+=(sh.y*am-CS.y)*k;CS.p+=(sh.p*am-CS.p)*k;CS.r+=(sh.r*am-CS.r)*k;
-  CS.fx+=(FX-CS.fx)*k2;CS.fy+=(FY-CS.fy)*k2;
+  var kz=ide?1-Math.exp(-dt*2.4):k;
+  CS.lz+=(Math.log(sh.z)-CS.lz)*kz;CS.y+=(sh.y*am-CS.y)*kz;CS.p+=(sh.p*am-CS.p)*kz;CS.r+=(sh.r*am-CS.r)*kz;
+  if(ide){CS.fx=FX;CS.fy=FY}else{CS.fx+=(FX-CS.fx)*k2;CS.fy+=(FY-CS.fy)*k2}
   var zo=Math.exp(CS.lz)*(1+(cm?.03*Math.sin(t*.23):0)+.012*beat*zb)*CD,hw=Math.min(W/2,W/(2*zo)*1.1),hh=Math.min(H/2,H/(2*zo)*1.1);
-  var wx=Math.max(hw,Math.min(W-hw,CS.fx-140)),wy=Math.max(hh,Math.min(H-hh,CS.fy));if(!cm){wx=W/2;wy=H*.5}
-  CS.tx+=(wx-CS.tx)*k2;CS.ty+=(wy-CS.ty)*k2;
+  var wx=Math.max(hw,Math.min(W-hw,CS.fx-140)),wy=Math.max(hh,Math.min(H-hh,CS.fy)),k3=k2;if(!cm){wx=W/2;wy=H*.5}
+  if(ide){
+    /* ikuti kursor tanpa clamp sempit: kursor sedikit di kiri-tengah, teks yang akan diketik terlihat di depannya */
+    var vw=W/zo,vh=H/zo,fx2=Math.max(360+vw*.3,CS.fx+vw*.12),fy2=CS.fy-vh*.05;
+    wx=shot==1?W/2:shot==2?(fx2+W/2)/2:fx2;wy=shot==1?H*.5:shot==2?(fy2+H*.5)/2:fy2;k3=1-Math.exp(-dt*(shot==1?2.6:5.5))}
+  CS.tx+=(wx-CS.tx)*k3;CS.ty+=(wy-CS.ty)*k3;
   var D=3140/zo,d2r=Math.PI/180,yw=(CS.y+(cm?6*cm*Math.sin(t*.21):0))*d2r,pt=(CS.p+(cm?3*cm*Math.sin(t*.17+1):0))*d2r,rl=(CS.r+(cm?1.2*cm*Math.sin(t*.13):0))*d2r;
   var T=[CS.tx,-CS.ty,0],P=[T[0]+D*Math.sin(yw)*Math.cos(pt),T[1]+D*Math.sin(pt),D*Math.cos(yw)*Math.cos(pt)];
   var f=nrm([T[0]-P[0],T[1]-P[1],T[2]-P[2]]),r=nrm(crs(f,[0,1,0])),u=crs(r,f),c=Math.cos(rl),sn=Math.sin(rl);
