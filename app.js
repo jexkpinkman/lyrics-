@@ -169,8 +169,8 @@ function sceneIDE(t,dt,th){
   FS=F;for(i=0;i<L.length;i++)if(t>=L[i].s)idx=i;
   gl=0;if(GL&&idx>=0&&L[idx].red){var dg=t-(L[idx].s+L[idx].d*.72);if(dg>=0&&dg<.6)gl=1-dg/.6}
   cur+=(Math.max(0,idx)-cur)*Math.min(1,dt*9);
-  var hn=IDE.h.length,ET=H-SBH-TPH,cap=Math.floor((ET-CT)/LH2),top=Math.max(0,Math.round(cur)+hn+3-cap),EX=SB+110;
-  function rowY(r){return CT+(r-top+.5)*LH2}
+  var hn=IDE.h.length,ET=H-SBH-TPH,cap=Math.floor((ET-CT)/LH2),EX=SB+110;
+  function rowY(r){return CT+(r-hn-cur+(cap-3)+.5)*LH2}
   function num(r,on){s.font='500 28px '+FONT;s.textAlign='right';s.fillStyle=on?'#c6c6c6':'#6e7681';s.fillText(String(r+1),SB+80,rowY(r));s.textAlign='left'}
   s.textBaseline='middle';s.textAlign='left';
   s.fillStyle=th.bg;s.fillRect(-M,0,SW,H);
