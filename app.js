@@ -184,11 +184,19 @@ function sceneIDE(t,dt,th){
   s.font='500 26px '+FONT;s.fillStyle='#9da5b4';s.fillText(IDE.t2,SB+tw+24,TT+38);
   s.font='500 24px '+FONT;s.fillStyle='#8b949e';s.fillText('src > app > studio > '+FN,SB+24,BC-25);
   s.fillStyle=th.bar;s.fillRect(-M,TT,M+SB,H-TT-SBH);
-  s.font='600 22px '+FONT;s.fillStyle='#9da5b4';s.fillText('EXPLORER',20,TT+34);
-  s.font='500 26px '+FONT;
-  IDE.f.slice(0,Math.floor((H-SBH-TT-110)/40)).forEach(function(f,k){var lv=f.match(/^ */)[0].length/2,nm2=f.trim(),y=TT+84+k*40,fo=/\/$/.test(nm2);
-    if(nm2==FN){s.fillStyle='rgba(255,255,255,.08)';s.fillRect(0,y-20,SB,40)}
-    s.fillStyle=nm2==FN?'#fff':'#cccccc';s.fillText((fo?'v ':'  ')+nm2.replace(/\/$/,''),14+lv*20,y)});
+  /* explorer gaya VS Code: font UI, indent 16px, panah folder, ikon file berwarna, teks dipotong (...) kalau kepanjangan */
+  var UI='-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',RH=34,fx0=TT+74,FC={ts:'#3178c6',tsx:'#3178c6',js:'#e5c07b',jsx:'#e5c07b',json:'#cbcb41',css:'#8a6bd1',html:'#e34c26',md:'#519aba',py:'#4b8bbe',java:'#e76f00',php:'#8892bf',rs:'#dea584',go:'#00add8',sh:'#89e051'};
+  s.save();s.beginPath();s.rect(0,TT,SB,H-TT-SBH);s.clip();
+  s.font='500 20px '+UI;s.fillStyle='#bbbbbb';s.fillText('EXPLORER',20,TT+32);
+  s.fillStyle='#bbbbbb';s.fillText('\u2026',SB-30,TT+32);
+  IDE.f.slice(0,Math.floor((H-SBH-fx0-20)/RH)).forEach(function(f,k){
+    var lv=Math.floor(f.match(/^ */)[0].length/2),nm2=f.trim(),fo=/\/$/.test(nm2),nmx=nm2.replace(/\/$/,''),y=fx0+k*RH,bx=12+lv*16,tx2=bx+18,ext=(nmx.split('.').pop()||'').toLowerCase(),act=nmx==FN,mxc=Math.floor((SB-8-tx2)/10.2);
+    if(act){s.fillStyle='rgba(255,255,255,.1)';s.fillRect(0,y-RH/2,SB,RH)}
+    if(fo){s.fillStyle='#c5c5c5';s.beginPath();s.moveTo(bx+2,y-3);s.lineTo(bx+12,y-3);s.lineTo(bx+7,y+4);s.closePath();s.fill()}
+    else{s.fillStyle=FC[ext]||'#8b949e';s.beginPath();s.arc(bx+7,y,5,0,7);s.fill()}
+    s.font='400 20px '+UI;s.fillStyle=act?'#ffffff':'#cccccc';
+    s.fillText(nmx.length>mxc?nmx.slice(0,Math.max(1,mxc-1))+'\u2026':nmx,tx2,y)});
+  s.restore();
   if(idx>=0){s.fillStyle=th.hl;s.fillRect(SB,rowY(hn+idx)-LH2/2,SW,LH2)}
   s.save();s.beginPath();s.rect(SB,BC,SW,ET-BC);s.clip();
   s.font='500 '+F+'px '+FONT;
