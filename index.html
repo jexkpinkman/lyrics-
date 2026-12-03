@@ -16,6 +16,20 @@
     <div><h1>Code Lyric Video</h1><p class="sub">Ubah lirik lagu menjadi video animasi mengetik kode dengan efek kamera sinematik.</p></div>
   </header>
 
+  <details class="grp g2" id="tutIde" open>
+    <summary><h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg></span><span>Tutorial: Mode IDE sinematik<small>Cara pakai dalam 6 langkah (ketuk untuk buka/tutup)</small></span></h2></summary>
+    <style>#tutIde ol{margin:8px 0 6px;padding-left:20px;line-height:1.55;font-size:14px}#tutIde li{margin:0 0 7px}#tutIde b{font-weight:650}#tutIde .tn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--gc) 10%,transparent);font-size:13px;line-height:1.5}#tutIde .tn b{display:block;margin-bottom:2px}</style>
+    <ol>
+      <li><b>Pilih tampilan IDE.</b> Di pengaturan latar/tema editor pilih <b>VS Code IDE Penuh (sidebar, tab, terminal)</b>.</li>
+      <li><b>Aktifkan kamera.</b> Di <b>Sinematik 3D</b> pilih <b>Sinematik 3D</b> (atau <b>Sinematik kuat</b> untuk gerakan lebih berani). Jangan pilih <b>Datar</b>, itu mematikan kamera.</li>
+      <li><b>Sudut kamera:</b> biarkan <b>Bawaan</b>. Pilih <b>Zoom-out lalu masuk</b> kalau mau intro wide yang lebih lama.</li>
+      <li><b>Tempel lirik dan pisahkan bait dengan baris kosong.</b> Tiap baris kosong menjadi titik kamera tarik mundur ke shot wide, lalu dorong masuk lagi ke bait berikutnya. Tanpa baris kosong, sudut ganti tiap 3 baris.</li>
+      <li><b>Atur isi IDE</b> (opsional) di <b>Isi IDE Penuh (kustom)</b>: nama proyek, tab, isi explorer, dan teks terminal.</li>
+      <li><b>Pilih audio lalu putar.</b> Untuk hasil jadi gunakan <b>Render MP4</b> atau <b>Rekam Langsung</b>.</li>
+    </ol>
+    <div class="tn"><b>Yang akan kamu lihat</b>Mulai dari shot wide miring, push-in ke close-up yang pelan bergeser, tarik mundur ke wide di akhir tiap bait, lalu push-in lagi. Bait yang kurang dari ±3 detik digabung otomatis supaya kamera tidak kedip-kedip. Pilihan <b>Jarak</b> (Dekat/Sedang/Jauh) mengatur seberapa besar zoom di semua shot.</div>
+  </details>
+
   <section class="grp g1">
     <h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 11-3-3 3 3 0 013 3zm10-2a3 3 0 11-3-3 3 3 0 013 3z"/></svg></span><span>Lirik<small>Sumber teks yang akan diketik di layar</small></span></h2>
     <label for="ly">Teks lirik</label>
@@ -68,7 +82,7 @@
       <select id="cd"><option value="1">Dekat (zoom besar)</option><option value=".78" selected>Sedang</option><option value=".6">Jauh</option></select></div>
     </div>
     <label for="ang">Pola sudut kamera (mode 3D)</label>
-    <select id="ang"><option value="d">Bawaan (ganti sudut tiap 3 baris)</option><option value="zo">Zoom-out lalu masuk (intro seluruh IDE)</option><option value="orb">Orbit pelan</option></select>
+    <select id="ang"><option value="d">Bawaan (ganti sudut tiap 3 baris; mode IDE: ikut bait lirik)</option><option value="zo">Zoom-out lalu masuk (intro seluruh IDE)</option><option value="orb">Orbit pelan</option></select>
     <div class="row2">
       <div><label for="zm">Zoom mengikuti beat</label>
       <select id="zm"><option value="0" selected>Nonaktif</option><option value="1">Normal</option><option value="1.8">Kuat</option></select></div>
