@@ -38,24 +38,25 @@ $('pz').onclick=togglePause;
         if(!st.length)return;var t=l.slice(end).trim();st.forEach(function(s){E.push({s:s,e:0,t:t})})});
       E.sort(function(a,b){return a.s-b.s})}
     return E}
-  $('lrc').onchange=function(){
-    var f=this.files[0];if(!f)return;
-    f.text().then(function(txt){
-      var E=parse(txt,f.name),out=[],T=[];
+  function apply(txt,name){
+      var E=parse(txt,name),out=[],T=[];
       if(!E.length){$('terr').textContent='Format tidak dikenali. Pakai .lrc ([mm:ss.xx]teks) atau .srt.';return}
       $('terr').textContent='';
       E.forEach(function(o,i){var nx=E[i+1],e=o.e>o.s?o.e:(nx?nx.s-.05:o.s+4);o.e=Math.max(o.s+.25,Math.min(e,o.s+10));
         if(!o.t){if(out.length&&out[out.length-1]!=='')out.push('');return}
         out.push(o.t);T.push({s:o.s,e:o.e})});
-      $('ly').value=out.join('\n').trim();TAPS=T;
-      $('tst').textContent='Lirik bertimestamp dimuat: '+T.length+' baris'})
-    .catch(function(){$('terr').textContent='Gagal membaca berkas.'})}
+      $('ly').value=out.join('\n').trim();TAPS=T;TAPREL=false;
+      $('tst').textContent='Lirik bertimestamp dimuat: '+T.length+' baris';
+      $('ly').dispatchEvent(new Event('change',{bubbles:true}))}
+  $('lrc').onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){apply(t,f.name)}).catch(function(){$('terr').textContent='Gagal membaca berkas.'})};
+  /* tempel teks LRC langsung ke kotak lirik: otomatis terdeteksi */
+  $('ly').addEventListener('paste',function(e){var t=(e.clipboardData||window.clipboardData).getData('text'),n=(t.match(/^\s*\[\d+:\d+(?:[.:]\d+)?\]/gm)||[]).length;if(n>=2){e.preventDefault();apply(t,'paste.lrc')}});
 })();
 
 /* ===== Header IDE mengikuti bahasa, simpan/muat pengaturan ===== */
 (function(){
   var ihDirty=false,KEY='clv.v1',tm=0,TS=$('ih').value,
-  IDS=['ly','mode','lg','fn','bgs','th','sty','str','fxg','emo','lnum','emoc','redw','cam','cd','ang','zm','bpm','wm','fps','ip','ii','it2','ih','ie','itm'],
+  IDS=['ly','mode','lg','fn','bgs','th','sty','str','fxg','emo','lnum','emoc','redw','cs','cam','cd','ang','zm','bpm','wm','fps','ip','ii','it2','ih','ie','itm'],
   IMP={py:'from timing import sync_chorus',java:'import static lib.Timing.syncChorus;',cs:'using Lib.Timing;',go:'import "unity/timing"',rs:'use crate::timing::sync_chorus;',kt:'import lib.timing.syncChorus',swift:'import Timing',rb:"require_relative 'timing'",lua:'local timing = require("timing")',php:'use Lib\\Timing;',cpp:'#include "timing.h"',c:'#include "timing.h"',dart:"import 'package:app/timing.dart';",sh:'source ./timing.sh'};
   function head(k){
     if(k==='ts'||k==='js')return TS;
