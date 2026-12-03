@@ -12,24 +12,28 @@
 <body>
 <div id="setup">
   <header class="top">
-    <div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 18h7"/></svg></div>
-    <div><h1>Code Lyric Video</h1><p class="sub">Ubah lirik lagu menjadi video animasi mengetik kode dengan efek kamera sinematik.</p></div>
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 18h7"/></svg></div><div><div class="bn">Code Lyric <em>Video</em></div><div class="bs">LYRIC TO CODE RENDERER</div></div></div>
+    <button type="button" class="sq" id="tutBtn" aria-haspopup="dialog" aria-label="Buka tutorial"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 115 .9c0 1.7-2.5 2-2.5 3.6M12 17.2v.01"/></svg></button>
   </header>
 
-  <details class="grp g2" id="tutIde" open>
-    <summary><h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg></span><span>Tutorial: Mode IDE sinematik<small>Cara pakai dalam 6 langkah (ketuk untuk buka/tutup)</small></span></h2></summary>
-    <style>#tutIde ol{margin:8px 0 6px;padding-left:20px;line-height:1.55;font-size:14px}#tutIde li{margin:0 0 7px}#tutIde b{font-weight:650}#tutIde .tn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--gc) 10%,transparent);font-size:13px;line-height:1.5}#tutIde .tn b{display:block;margin-bottom:2px}</style>
-    <ol>
-      <li><b>Pilih tampilan IDE.</b> Di pengaturan latar/tema editor pilih <b>VS Code IDE Penuh (sidebar, tab, terminal)</b>.</li>
-      <li><b>Aktifkan kamera.</b> Di <b>Sinematik 3D</b> pilih <b>Sinematik 3D</b> (atau <b>Sinematik kuat</b> untuk gerakan lebih berani). Jangan pilih <b>Datar</b>, itu mematikan kamera.</li>
-      <li><b>Sudut kamera:</b> biarkan <b>Bawaan</b>. Pilih <b>Zoom-out lalu masuk</b> kalau mau intro wide yang lebih lama.</li>
-      <li><b>Tempel lirik dan pisahkan bait dengan baris kosong.</b> Tiap baris kosong menjadi titik kamera tarik mundur ke shot wide, lalu dorong masuk lagi ke bait berikutnya. Tanpa baris kosong, sudut ganti tiap 3 baris.</li>
-      <li><b>Atur isi IDE</b> (opsional) di <b>Isi IDE Penuh (kustom)</b>: nama proyek, tab, isi explorer, dan teks terminal.</li>
-      <li><b>Pilih audio lalu putar.</b> Untuk hasil jadi gunakan <b>Render MP4</b> atau <b>Rekam Langsung</b>.</li>
-    </ol>
-    <div class="tn"><b>Yang akan kamu lihat</b>Mulai dari shot wide miring, push-in ke close-up yang pelan bergeser, tarik mundur ke wide di akhir tiap bait, lalu push-in lagi. Bait yang kurang dari ±3 detik digabung otomatis supaya kamera tidak kedip-kedip. Pilihan <b>Jarak</b> (Dekat/Sedang/Jauh) mengatur seberapa besar zoom di semua shot.</div>
-  </details>
+  <section class="hero">
+    <div class="badge"><span class="dot"></span>Lyric video berbasis web</div>
+    <h1>Ubah lirik jadi <span class="hl">video ngetik kode</span></h1>
+    <p class="lead">Tempel lirik, pilih tema IDE, lalu rekam. Kameranya sinematik dan ikut alur bait lagumu.</p>
+    <div class="cta"><a class="btn pk" href="#form"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg> Mulai</a><button type="button" class="btn" id="tutBtn2">Tutorial</button></div>
+    <ul class="chk3"><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg> Lirik jadi kode</li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg> Kamera sinematik</li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg> Render MP4</li></ul>
+  </section>
 
+  <div class="win" id="form">
+    <div class="wbar"><i></i><i></i><i></i><span class="wt">Proyek baru</span></div>
+    <div class="wbody">
+    <div class="tabs" role="tablist" aria-label="Langkah pengaturan">
+      <button type="button" class="tab" role="tab" id="tab0" aria-controls="pane0" aria-selected="true"><b>1</b>Lirik</button>
+      <button type="button" class="tab" role="tab" id="tab1" aria-controls="pane1" aria-selected="false"><b>2</b>Tema</button>
+      <button type="button" class="tab" role="tab" id="tab2" aria-controls="pane2" aria-selected="false"><b>3</b>Kamera</button>
+      <button type="button" class="tab" role="tab" id="tab3" aria-controls="pane3" aria-selected="false"><b>4</b>Hasil</button>
+    </div>
+    <div class="pane" role="tabpanel" id="pane0" aria-labelledby="tab0">
   <section class="grp g1">
     <h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 11-3-3 3 3 0 013 3zm10-2a3 3 0 11-3-3 3 3 0 013 3z"/></svg></span><span>Lirik<small>Sumber teks yang akan diketik di layar</small></span></h2>
     <label for="ly">Teks lirik</label>
@@ -45,6 +49,8 @@
     <input id="fn" type="text" value="" placeholder="Kosong = otomatis (main + ekstensi bahasa)" autocomplete="off" autocapitalize="off">
   </section>
 
+    </div>
+    <div class="pane" role="tabpanel" id="pane1" aria-labelledby="tab1" hidden>
   <section class="grp g2">
     <h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="11" cy="7" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/></svg></span><span>Tampilan<small>Tema editor, warna kode, dan efek visual</small></span></h2>
     <label for="bgs">Tema editor</label>
@@ -69,29 +75,6 @@
     <input id="emoc" type="text" placeholder="Format kata=emoji, pisahkan dengan koma. Contoh: jek=💀, kopi=☕" autocomplete="off">
     <p class="hint">Emoji kustom selalu diprioritaskan di atas emoji otomatis.</p>
   </section>
-
-  <details class="grp g3" open>
-    <summary><h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>Audio dan kamera<small>Sinkronisasi musik dan gerakan kamera</small></span></h2><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
-    <label for="au">Berkas audio (opsional)</label>
-    <input id="au" type="file" accept="audio/*">
-    <p class="hint">Dengan audio, durasi video dan zoom mengikuti dentuman bass.</p>
-    <div class="row2">
-      <div><label for="cam">Gerakan kamera</label>
-      <select id="cam"><option value="1">Sinematik 3D (miring, zoom, blur)</option><option value="0">Datar (statis)</option><option value="1.5">Sinematik kuat</option></select></div>
-      <div><label for="cd">Jarak kamera</label>
-      <select id="cd"><option value="1">Dekat (zoom besar)</option><option value=".78" selected>Sedang</option><option value=".6">Jauh</option></select></div>
-    </div>
-    <label for="ang">Pola sudut kamera (mode 3D)</label>
-    <select id="ang"><option value="d">Bawaan (ganti sudut tiap 3 baris; mode IDE: ikut bait lirik)</option><option value="zo">Zoom-out lalu masuk (intro seluruh IDE)</option><option value="orb">Orbit pelan</option></select>
-    <div class="row2">
-      <div><label for="zm">Zoom mengikuti beat</label>
-      <select id="zm"><option value="0" selected>Nonaktif</option><option value="1">Normal</option><option value="1.8">Kuat</option></select></div>
-      <div><label for="bpm">BPM (tanpa audio)</label>
-      <input id="bpm" type="number" value="90" min="40" max="220" inputmode="numeric"></div>
-    </div>
-    <button id="tap" class="alt" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6m0-1.5a2 2 0 014 0V13a6 6 0 01-6 6h-.5a5 5 0 01-4.2-2.3L4 13.5a1.8 1.8 0 013-2L9 14"/></svg><span>Sinkronisasi manual (Tap)</span></button>
-    <p class="hint">Tahan layar selama tiap baris dinyanyikan agar waktu tampil lirik tepat dengan lagu. Memerlukan berkas audio.</p>
-  </details>
 
   <details class="grp g4">
     <summary><h2><span>Isi IDE Penuh (kustom)<small>Dipakai jika Tema editor = IDE Penuh</small></span></h2></summary>
@@ -124,17 +107,66 @@ package.json</textarea>
 ✓ Compiled /studio/unity in 148ms</textarea>
   </details>
 
-  <details class="grp g4">
-    <summary><h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M10 9l5 3-5 3z" fill="currentColor"/></svg></span><span>Keluaran<small>Watermark dan kualitas render</small></span></h2><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    </div>
+    <div class="pane" role="tabpanel" id="pane2" aria-labelledby="tab2" hidden>
+  <section class="grp g3">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>Audio dan kamera<small>Sinkronisasi musik dan gerakan kamera</small></span></h2><span class="chev"></span>
+    <label for="au">Berkas audio (opsional)</label>
+    <input id="au" type="file" accept="audio/*">
+    <p class="hint">Dengan audio, durasi video dan zoom mengikuti dentuman bass.</p>
+    <div class="row2">
+      <div><label for="cam">Gerakan kamera</label>
+      <select id="cam"><option value="1">Sinematik 3D (miring, zoom, blur)</option><option value="0">Datar (statis)</option><option value="1.5">Sinematik kuat</option></select></div>
+      <div><label for="cd">Jarak kamera</label>
+      <select id="cd"><option value="1">Dekat (zoom besar)</option><option value=".78" selected>Sedang</option><option value=".6">Jauh</option></select></div>
+    </div>
+    <label for="ang">Pola sudut kamera (mode 3D)</label>
+    <select id="ang"><option value="d">Bawaan (ganti sudut tiap 3 baris; mode IDE: ikut bait lirik)</option><option value="zo">Zoom-out lalu masuk (intro seluruh IDE)</option><option value="orb">Orbit pelan</option></select>
+    <div class="row2">
+      <div><label for="zm">Zoom mengikuti beat</label>
+      <select id="zm"><option value="0" selected>Nonaktif</option><option value="1">Normal</option><option value="1.8">Kuat</option></select></div>
+      <div><label for="bpm">BPM (tanpa audio)</label>
+      <input id="bpm" type="number" value="90" min="40" max="220" inputmode="numeric"></div>
+    </div>
+    <button id="tap" class="alt" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6m0-1.5a2 2 0 014 0V13a6 6 0 01-6 6h-.5a5 5 0 01-4.2-2.3L4 13.5a1.8 1.8 0 013-2L9 14"/></svg><span>Sinkronisasi manual (Tap)</span></button>
+    <p class="hint">Tahan layar selama tiap baris dinyanyikan agar waktu tampil lirik tepat dengan lagu. Memerlukan berkas audio.</p>
+  </section>
+
+    </div>
+    <div class="pane" role="tabpanel" id="pane3" aria-labelledby="tab3" hidden>
+  <section class="grp g4">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M10 9l5 3-5 3z" fill="currentColor"/></svg></span><span>Keluaran<small>Watermark dan kualitas render</small></span></h2><span class="chev"></span>
     <label for="wm">Watermark</label>
     <input id="wm" type="text" value="" placeholder="Kosong = tanpa watermark" autocomplete="off">
     <label for="fps">Kualitas render</label>
     <select id="fps"><option value="hd30" selected>1080p 30 fps (HD, direkomendasikan)</option><option value="hd60">1080p 60 fps (paling halus, render lebih lama)</option><option value="sd30">720p 30 fps (cepat)</option></select>
-  </details>
+  </section>
+
+    </div>
+    </div>
+  </div>
 
   <div class="dock">
     <div id="terr" role="alert"></div><div id="tst" role="status"></div>
     <button id="go" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span>Mulai pratinjau</span></button>
+  </div>
+</div>
+
+<div class="mdl" id="tutM" hidden>
+  <div class="mc" role="dialog" aria-modal="true" aria-labelledby="tutT">
+    <div class="wbar"><i></i><i></i><i></i><span class="wt" id="tutT">Tutorial mode IDE</span><button type="button" class="x" id="tutX" aria-label="Tutup">&#10005;</button></div>
+    <div class="mb">
+      <ol class="st">
+        <li><b>Tab 1 Lirik.</b> Tempel lirik dan <b>pisahkan bait dengan baris kosong</b>. Tiap baris kosong jadi titik kamera tarik mundur ke shot wide, lalu dorong masuk lagi. Tanpa baris kosong, sudut ganti tiap 3 baris.</li>
+        <li><b>Tab 2 Tema.</b> Di <b>Tema editor</b> pilih <b>VS Code IDE Penuh (sidebar, tab, terminal)</b>. Nama proyek, tab, dan isi explorer bisa diubah di <b>Isi IDE Penuh (kustom)</b> di bawahnya.</li>
+        <li><b>Tab 3 Kamera.</b> Di <b>Gerakan kamera</b> pilih <b>Sinematik 3D</b> (atau <b>Sinematik kuat</b>). Jangan pilih <b>Datar</b>, itu mematikan kamera.</li>
+        <li><b>Pola sudut kamera:</b> biarkan <b>Bawaan</b>. Pilih <b>Zoom-out lalu masuk</b> kalau mau intro wide yang lebih lama.</li>
+        <li><b>Audio.</b> Pilih berkas lagu di tab Kamera supaya durasi dan zoom ikut dentuman bass.</li>
+        <li><b>Mulai pratinjau</b>, lalu pakai <b>Render MP4</b> atau <b>Rekam Langsung</b> untuk hasil jadi.</li>
+      </ol>
+      <div class="tn"><b>Yang akan kamu lihat</b>Mulai dari shot wide miring, push-in ke close-up yang pelan bergeser, tarik mundur ke wide di akhir tiap bait, lalu push-in lagi. Bait yang kurang dari &plusmn;3 detik digabung otomatis supaya kamera tidak kedip-kedip. Pilihan <b>Jarak kamera</b> mengatur seberapa besar zoom di semua shot.</div>
+      <button type="button" class="btn pk wide" id="tutOk">Paham, tutup</button>
+    </div>
   </div>
 </div>
 
@@ -158,5 +190,20 @@ package.json</textarea>
   <div id="msg" role="status" aria-live="polite"></div>
 </div>
 <script src="app.js"></script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),panes=[].slice.call(document.querySelectorAll('.pane'));
+  function show(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k==i?'true':'false')});panes.forEach(function(p,k){p.hidden=k!=i})}
+  tabs.forEach(function(t,i){t.onclick=function(){show(i);var w=document.getElementById('form');if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({block:'start'})}});
+  var m=document.getElementById('tutM'),last=null;
+  function open(){last=document.activeElement;m.hidden=false;document.getElementById('tutOk').focus()}
+  function close(){m.hidden=true;if(last&&last.focus)last.focus()}
+  ['tutBtn','tutBtn2'].forEach(function(id){document.getElementById(id).onclick=open});
+  ['tutX','tutOk'].forEach(function(id){document.getElementById(id).onclick=close});
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+})();
+</script>
+
 </body>
 </html>
