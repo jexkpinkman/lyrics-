@@ -1,5 +1,15 @@
 /* player.js - Pemutar: loop, audio, konfigurasi, Tap sync */
-var paused=false,pauseAt=0,seeking=false;
+var paused=false,pauseAt=0,seeking=false,TAPREL=false;
+/* Klip dari tengah lagu: timestamp LRC dihitung dari lagu asli, audio klip mulai dari 0. Geser semua timing sebesar 'Klip dimulai di'. */
+function clipStart(){var v=($('cs').value||'').trim(),m=v.match(/^(\d+):(\d+(?:\.\d+)?)$/);return m?(+m[1])*60+(+m[2]):(parseFloat(v)||0)}
+function clipLyrics(){
+  var cs=clipStart(),txt=$('ly').value;if(!cs||!TAPS||TAPREL)return {txt:txt,taps:TAPS};
+  var out=[],T=[],i=0;
+  txt.split('\n').forEach(function(l){
+    if(!l.trim()){if(out.length&&out[out.length-1]!=='')out.push('');return}
+    var q=TAPS[i++];if(!q||q.e-cs<=.05)return;
+    out.push(l);T.push({s:Math.max(0,q.s-cs),e:q.e-cs})});
+  return {txt:out.join('\n').trim(),taps:T}}
 function loop(now){
   if(!run)return;requestAnimationFrame(loop);
   var dt=Math.min(.12,(now-last)/1000);last=now;
@@ -15,7 +25,7 @@ function msg(t){var e=$('msg');e.textContent=t;e.style.display=t?'block':'none'}
 function loadAudio(cb){
   var f=$('au').files[0];
   if(audio){audio.pause();audio=null}
-  if(!f){an=null;dest=null;dur=Math.max(12,$('ly').value.split('\n').filter(Boolean).length*2.4);if(TAPS&&TAPS.length)dur=Math.max(dur,TAPS[TAPS.length-1].e+1);cb();return}
+  if(!f){an=null;dest=null;dur=Math.max(12,$('ly').value.split('\n').filter(Boolean).length*2.4);if(TAPS&&TAPS.length)dur=Math.max(dur,TAPS[TAPS.length-1].e-(TAPREL?0:clipStart())+1);cb();return}
   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);audio=new Audio(url);
   audio.onloadedmetadata=function(){dur=audio.duration;
     actx=actx||new (window.AudioContext||window.webkitAudioContext)();
@@ -29,7 +39,7 @@ function cfg(){
 function start(){
   if(!$('ly').value.trim()){$('terr').textContent='Lirik masih kosong. Tempel lirik terlebih dahulu.';return}$('terr').textContent='';
   cfg();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
-  loadAudio(function(){L=build($('ly').value,.6,dur);if(BG.st=='i')L.forEach(function(o){o.ind=1});document.body.classList.add('play');paused=false;pauseAt=0;run=true;cur=0;camX=60;OFS=0;t0=performance.now();last=t0;if(audio)audio.play();requestAnimationFrame(loop)})}
+  loadAudio(function(){var cl=clipLyrics(),TS0=TAPS;if(cl.taps&&!cl.taps.length){$('terr').textContent='Tidak ada lirik pada bagian klip ini. Cek kolom "Klip dimulai di".';return}TAPS=cl.taps;L=build(cl.txt,.6,dur);TAPS=TS0;if(BG.st=='i')L.forEach(function(o){o.ind=1});document.body.classList.add('play');paused=false;pauseAt=0;run=true;cur=0;camX=60;OFS=0;t0=performance.now();last=t0;if(audio)audio.play();requestAnimationFrame(loop)})}
 var tp=null;
 function startTap(){
   if(!$('au').files[0]){$('terr').textContent='Pilih berkas audio terlebih dahulu untuk menggunakan Sinkronisasi Tap.';return}
@@ -47,7 +57,7 @@ $('tapui').addEventListener('pointerdown',function(e){
 function tapUp(e){
   if(!tp||!tp.down)return;tp.down=false;var n=audio.currentTime;
   tp.taps[tp.i]={s:tp.ts,e:Math.max(tp.ts+.25,n)};tp.i++;
-  if(tp.i>=tp.ls.length){TAPS=tp.taps;$('tst').textContent='Sinkronisasi tersimpan ('+TAPS.length+' baris)';tapEnd();start();return}
+  if(tp.i>=tp.ls.length){TAPS=tp.taps;TAPREL=true;$('tst').textContent='Sinkronisasi tersimpan ('+TAPS.length+' baris)';tapEnd();start();return}
   tapShow()}
 $('tapui').addEventListener('pointerup',tapUp);
 $('tapui').addEventListener('pointercancel',tapUp);
