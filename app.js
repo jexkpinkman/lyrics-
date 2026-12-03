@@ -283,48 +283,63 @@ function nrm(a){var l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]
 function crs(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
 function hx(c){if(c.length==4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return[parseInt(c.slice(1,3),16)/255,parseInt(c.slice(3,5),16)/255,parseInt(c.slice(5,7),16)/255]}
 function wmk(th){var wm=$('wm').value;if(wm){x.font='600 34px '+FONT;x.fillStyle='rgba(255,255,255,.35)';x.textAlign='right';x.textBaseline='middle';x.fillText(wm,W-40,H-(th.st=='v'?100:50));x.textAlign='left'}}
-var SHC=[{z:.62,y:30,p:12,r:-6,m:'c'},{z:.82,y:36,p:16,r:7,m:'c'},{z:1.0,y:42,p:8,r:-9,m:'c'},
-{z:1.9,y:26,p:12,r:-5,m:'k',ox:.15,oy:-.05},{z:2.3,y:30,p:9,r:4,m:'k',ox:-.2,oy:.1},{z:2.6,y:20,p:14,r:6,m:'k',ox:.25,oy:.15},{z:1.35,y:24,p:18,r:-8,m:'k',ox:-.3,oy:.2},
-{z:1.6,y:36,p:-6,r:-5,m:'f',ax:.28,ay:.1},{z:1.5,y:30,p:10,r:5,m:'f',ax:.4,ay:.9},{z:1.8,y:38,p:6,r:-6,m:'f',ax:.2,ay:.5},{z:1.45,y:28,p:-10,r:7,m:'f',ax:.55,ay:.25}];
-function rnd(n){var q=Math.sin(n*127.1+311.7)*43758.5453;return q-Math.floor(q)}
+var SHI=[
+{z:1.5,y:24,p:8,r:-3,u:.58,v:.40,d:1.8,dz:.10,dy:-8},
+{z:1.8,y:30,p:12,r:4,u:.62,v:.46,d:1.6,dz:.08,dy:8},
+{z:2.3,y:34,p:-6,r:-5,u:.64,v:.40,d:1.4,dz:-.12,dy:-6},
+{z:1.15,y:24,p:-15,r:-4,u:.55,v:.28,d:1.8,dz:.08,dy:6},
+{z:.66,y:30,p:14,r:5,a:'w',d:2.4,dz:.18,dy:-10},
+{z:1.6,y:38,p:18,r:6,u:.60,v:.66,d:1.6,dz:.06,dy:-8},
+{z:1.0,y:20,p:6,r:-2,u:.55,v:.50,d:1.8,dz:.12,dy:8}];
+var IDEORD=[0,1,2,4,3,5,1,6,2,4],IDEFOV=Math.tan(27*Math.PI/180),IDEX=360;
+function ideShot(t){
+  var f0=L.length?L[0].s:0,tc=t-f0-.35,tot=0,i,n,r,k,c,ts,sg,g;
+  if(tc<0)return {z:.5,y:-26,p:10,r:-5,u:.5,v:.5,w:1,sg:1};
+  for(i=0;i<IDEORD.length;i++)tot+=SHI[IDEORD[i]].d;
+  n=Math.floor(tc/tot);r=tc-n*tot;
+  for(k=0;k<IDEORD.length-1&&r>=SHI[IDEORD[k]].d;k++)r-=SHI[IDEORD[k]].d;
+  c=SHI[IDEORD[k]];ts=Math.min(1,r/c.d);g=n*IDEORD.length+k;sg=g%2?1:-1;
+  return {z:c.z*(1+c.dz*(ts-.5)),y:sg*(c.y+c.dy*(ts-.5)),p:c.p+3*sg*(ts-.5),r:sg*c.r,u:c.u,v:c.v,w:c.a=='w',sg:sg}}
+function sdamp(key,tg,w,dt){var V=CS.v||(CS.v={}),v=V[key]||0,e=CS[key]-tg,t1=(v+w*e)*dt,ex=1/(1+w*dt+.48*w*w*dt*dt+.235*w*w*w*dt*dt*dt);V[key]=(v-w*t1)*ex;CS[key]=tg+(e+t1)*ex}
 function compose3d(t,dt,th){
   var cm=+$('cam').value,zb=+$('zm').value,idx=-1,i;for(i=0;i<L.length;i++)if(t>=L[i].s)idx=i;
   var sh=SH[(Math.floor(Math.max(0,idx)/3)*5)%SH.length],k=1-Math.exp(-dt*1.1),k2=1-Math.exp(-dt*2.6),am=Math.min(cm,1.5);
   var an2=$('ang').value;if(an2=='zo'&&t<3.5)sh={z:.5,y:0,p:0,r:0};else if(an2=='orb')sh={z:1.3,y:34*Math.sin(t*.35),p:10+6*Math.sin(t*.23),r:2*Math.sin(t*.17)};
-  var ide=th.st=='i'&&cm&&an2!='orb',shot=0;
-  var si=null;
-  if(ide){
-    /* Kamera IDE gaya vidio referensi: ganti posisi tiap ~1.6 dtk (bukan per baris), sudut ekstrem, framing beda-beda (jauh, dekat kursor, pojok atas, terminal, gutter), ada dorong/geser pelan di tiap shot */
-    var f0=L.length?L[0].s:0,SD=1.6,g=Math.floor(Math.max(0,t-f0-.35)/SD),ts=Math.max(0,t-f0-.35)/SD-g;
-    if(idx<0||t<f0+.35){sh={z:.6,y:-26,p:12,r:-5};si={m:'c'}}
-    else{
-      var N=SHC.length,ci=Math.floor(rnd(g+1)*N),pc=Math.floor(rnd(g)*N);if(g>0&&ci==pc)ci=(ci+1+Math.floor(rnd(g+9)*(N-1)))%N;
-      var c0=SHC[ci],sg=rnd(g*3+2)>.5?1:-1,dr=rnd(g*7+5)>.5?1:-1;
-      sh={z:c0.z*(1+dr*.14*(ts-.5)),y:sg*c0.y+dr*16*(ts-.5),p:c0.p+6*(ts-.5)*sg,r:sg*c0.r};
-      si=c0;si.sg=sg;si.dr=dr;si.ts=ts}}
+  var ide=th.st=='i'&&cm&&an2!='orb',sj=null;
+  if(ide){sj=ideShot(t);sh=sj;am=Math.max(.85,Math.min(cm,1.3))}
   if(!cm)sh={z:1.12,y:0,p:0,r:0};
-  var kz=ide?1-Math.exp(-dt*3.2):k;
-  CS.lz+=(Math.log(sh.z)-CS.lz)*kz;CS.y+=(sh.y*am-CS.y)*kz;CS.p+=(sh.p*am-CS.p)*kz;CS.r+=(sh.r*am-CS.r)*kz;
+  var kz=ide?1-Math.exp(-dt*4):k;
+  if(ide){sdamp('lz',Math.log(sh.z),5.5,dt);sdamp('y',sh.y*am,5.5,dt);sdamp('p',sh.p*am,5.5,dt);sdamp('r',sh.r*am,5.5,dt)}
+  else{CS.lz+=(Math.log(sh.z)-CS.lz)*kz;CS.y+=(sh.y*am-CS.y)*kz;CS.p+=(sh.p*am-CS.p)*kz;CS.r+=(sh.r*am-CS.r)*kz}
   if(ide){CS.fx=FX;CS.fy=FY}else{CS.fx+=(FX-CS.fx)*k2;CS.fy+=(FY-CS.fy)*k2}
-  var zo=Math.exp(CS.lz)*(1+(cm?.03*Math.sin(t*.23):0)+.012*beat*zb)*CD,hw=Math.min(W/2,W/(2*zo)*1.1),hh=Math.min(H/2,H/(2*zo)*1.1);
+  var zo=Math.exp(CS.lz)*(1+(cm?.03*Math.sin(t*.23):0)+.012*beat*zb)*(ide?CD/.78:CD),hw=Math.min(W/2,W/(2*zo)*1.1),hh=Math.min(H/2,H/(2*zo)*1.1);
   var wx=Math.max(hw,Math.min(W-hw,CS.fx-140)),wy=Math.max(hh,Math.min(H-hh,CS.fy)),k3=k2;if(!cm){wx=W/2;wy=H*.5}
   if(ide){
-    var vw=W/zo,vh=H/zo,m=si.m,tsd=si.ts||0,sx=(si.sg||1)*(si.dr||1);
-    if(m=='c'){wx=W/2+sx*(tsd-.5)*W*.08;wy=H*.5}
-    else if(m=='f'){wx=W*si.ax+sx*(tsd-.5)*vw*.12;wy=H*si.ay}
-    else{wx=CS.fx+vw*si.ox*(si.sg||1)+sx*(tsd-.5)*vw*.1;wy=CS.fy+vh*si.oy}
-    wx=Math.max(W*.08,Math.min(W*.92,wx));wy=Math.max(H*.06,Math.min(H*.94,wy));
-    k3=1-Math.exp(-dt*3.6)}
-  CS.tx+=(wx-CS.tx)*k3;CS.ty+=(wy-CS.ty)*k3;
-  var D=3140/zo,d2r=Math.PI/180,yw=(CS.y+(cm?6*cm*Math.sin(t*.21):0))*d2r,pt=(CS.p+(cm?3*cm*Math.sin(t*.17+1):0))*d2r,rl=(CS.r+(cm?1.2*cm*Math.sin(t*.13):0))*d2r;
-  var T=[CS.tx,-CS.ty,0],P=[T[0]+D*Math.sin(yw)*Math.cos(pt),T[1]+D*Math.sin(pt),D*Math.cos(yw)*Math.cos(pt)];
-  var f=nrm([T[0]-P[0],T[1]-P[1],T[2]-P[2]]),r=nrm(crs(f,[0,1,0])),u=crs(r,f),c=Math.cos(rl),sn=Math.sin(rl);
-  var r2=[r[0]*c+u[0]*sn,r[1]*c+u[1]*sn,r[2]*c+u[2]*sn],u2=[-r[0]*sn+u[0]*c,-r[1]*sn+u[1]*c,-r[2]*sn+u[2]*c];
-  var ty=Math.tan(17*d2r);
+    var vw=W/zo,vh=H/zo,ob=0;
+    if(sj.w){wx=W*(.5-sj.sg*.08);wy=H*.5}
+    else{ /* antisipasi: pas baris selesai diketik, kamera pelan-pelan geser ke awal baris berikutnya (bukan menyentak) */
+      ob=0;if(idx>=0&&idx<L.length-1){var o3=L[idx],hs=o3.s+o3.d*.72;ob=Math.max(0,Math.min(1,(t-hs)/(o3.d*.28)));ob=ob*ob*(3-2*ob)}
+      var cxT=CS.fx+(IDEX+60-CS.fx)*ob,cyT=CS.fy+66*ob,lo=cxT+vw*(.5-sj.u-.12),hi=cxT+vw*(.5-sj.u+.12),pb=CS.wb==null?CS.tx:CS.wb;
+      wx=Math.max(IDEX+vw*.42,Math.max(lo,Math.min(hi,pb)));wy=cyT+vh*(.5-sj.v)}
+    CS.wb=wx
+    k3=1-Math.exp(-dt*4.5)}
+  if(ide){sdamp('tx',wx,Math.abs(wx-CS.tx)>vw*.5?3.6:6,dt);sdamp('ty',wy,4.5,dt)}else{CS.tx+=(wx-CS.tx)*k3;CS.ty+=(wy-CS.ty)*k3}
+  var ty=ide?IDEFOV:Math.tan(17*Math.PI/180),tnx=ty*W/H,D=ide?H/(2*ty*zo):3140/zo,d2r=Math.PI/180,sw=ide?.4:1;
+  var yw=(CS.y+(cm?6*cm*sw*Math.sin(t*.21):0))*d2r,pt=(CS.p+(cm?3*cm*sw*Math.sin(t*.17+1):0))*d2r,rl=(CS.r+(cm?1.2*cm*sw*Math.sin(t*.13):0))*d2r;
+  function cam(){
+    var T=[CS.tx,-CS.ty,0],P=[T[0]+D*Math.sin(yw)*Math.cos(pt),T[1]+D*Math.sin(pt),D*Math.cos(yw)*Math.cos(pt)];
+    var f=nrm([T[0]-P[0],T[1]-P[1],T[2]-P[2]]),r=nrm(crs(f,[0,1,0])),u=crs(r,f),c=Math.cos(rl),sn=Math.sin(rl);
+    return {P:P,f:f,r:[r[0]*c+u[0]*sn,r[1]*c+u[1]*sn,r[2]*c+u[2]*sn],u:[-r[0]*sn+u[0]*c,-r[1]*sn+u[1]*c,-r[2]*sn+u[2]*c]}}
+  function proj(C,px,py){var v=[px-C.P[0],-py-C.P[1],-C.P[2]],z=v[0]*C.f[0]+v[1]*C.f[1]+v[2]*C.f[2];
+    return [(v[0]*C.r[0]+v[1]*C.r[1]+v[2]*C.r[2])/(z*tnx),(v[0]*C.u[0]+v[1]*C.u[1]+v[2]*C.u[2])/(z*ty),z]}
+  var C=cam();
+  if(ide&&!sj.w&&ob<.05){ /* pengaman: kursor tidak boleh keluar frame walau kamera lagi miring */
+    var q=proj(C,FX,FY),ex=q[0]>.72?q[0]-.72:q[0]<-.72?q[0]+.72:0,ey=q[1]>.78?q[1]-.78:q[1]<-.78?q[1]+.78:0;
+    if(ex||ey){var g2=Math.min(1,dt*14),mx=vw*.05,my=vh*.05,dx=Math.max(-mx,Math.min(mx,ex*q[2]*tnx*g2)),dy=Math.max(-my,Math.min(my,ey*q[2]*ty*g2));CS.tx+=dx;CS.ty-=dy;C=cam()}}
   g3.bindTexture(g3.TEXTURE_2D,g3.getParameter(g3.TEXTURE_BINDING_2D));
   g3.texImage2D(g3.TEXTURE_2D,0,g3.RGBA,g3.RGBA,g3.UNSIGNED_BYTE,sc);g3.generateMipmap(g3.TEXTURE_2D);
-  g3.uniform3fv(gu.P,P);g3.uniform3fv(gu.F,f);g3.uniform3fv(gu.R,r2);g3.uniform3fv(gu.U,u2);g3.uniform3fv(gu.ac,hx(PAL.id));g3.uniform3fv(gu.bgc,hx(th.bg));
-  g3.uniform2f(gu.tn,ty*W/H,ty);g3.uniform2f(gu.wh,SW,H);g3.uniform2f(gu.fc,(FX+M)/SW,FY/H);g3.uniform1f(gu.ox,M);g3.uniform2f(gu.rs,W,H);
+  g3.uniform3fv(gu.P,C.P);g3.uniform3fv(gu.F,C.f);g3.uniform3fv(gu.R,C.r);g3.uniform3fv(gu.U,C.u);g3.uniform3fv(gu.ac,hx(PAL.id));g3.uniform3fv(gu.bgc,hx(ide?'#040506':th.bg));
+  g3.uniform2f(gu.tn,tnx,ty);g3.uniform2f(gu.wh,SW,H);g3.uniform2f(gu.fc,(FX+M)/SW,FY/H);g3.uniform1f(gu.ox,M);g3.uniform2f(gu.rs,W,H);
   g3.uniform1f(gu.D,D);g3.uniform1f(gu.tm,t%100);g3.uniform1f(gu.bt,Math.min(1,beat*zb));g3.uniform1f(gu.gk,gl);g3.uniform1f(gu.ca,.003*gl);
   g3.drawArrays(g3.TRIANGLES,0,3);
   x.drawImage(c3,0,0);wmk(th)}
@@ -468,7 +483,7 @@ async function renderCore(){
   rendering=true;run=false;if(audio)audio.pause();
   if(GLOK)setSS(VW>1000?1.5:1);
   var oc=null,ox=null;if(VW!=W){oc=document.createElement('canvas');oc.width=VW;oc.height=VH;ox=oc.getContext('2d');ox.imageSmoothingQuality='high'}
-  cur=0;camX=60;CS.lz=0;CS.y=0;CS.p=0;CS.r=0;CS.w=0;CS.tx=W*.4;CS.ty=H*.42;gl=0;
+  cur=0;camX=60;CS.lz=0;CS.y=0;CS.p=0;CS.r=0;CS.w=0;CS.v={};CS.wb=null;CS.tx=W*.4;CS.ty=H*.42;gl=0;
   var bp=+$('bpm').value||90,okr=true;
   try{
     if(pcm){var tot=Math.min(pcm.length,Math.floor((dur+.5)*sr));for(var s0=0;s0<tot;s0+=sr){var n=Math.min(sr,tot-s0),buf=new Float32Array(n*ch);for(var c=0;c<ch;c++)buf.set(pcm.getChannelData(c).subarray(s0,s0+n),c*n);var ad=new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:n,numberOfChannels:ch,timestamp:Math.round(s0/sr*1e6),data:buf});ae.encode(ad);ad.close()}}
