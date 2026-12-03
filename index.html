@@ -6,10 +6,12 @@
 <title>Code Lyric Video | Pembuat Video Lirik Style Coding</title>
 <meta name="description" content="Ubah lirik lagu menjadi video animasi mengetik kode dengan efek kamera sinematik, emoji otomatis, dan ekspor MP4.">
 <meta name="theme-color" content="#0b0e13">
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%275%27 fill=%27%230b0e13%27/%3E%3Cpath d=%27M7 8l4 4-4 4M13 17h5%27 fill=%27none%27 stroke=%27%2319e6f0%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js" crossorigin="anonymous"></script>
 </head>
 <body>
+<noscript><p style="padding:24px;font:16px sans-serif">Aplikasi ini membutuhkan JavaScript.</p></noscript>
 <div id="setup">
   <header class="top">
     <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 18h7"/></svg></div><div><div class="bn">Code Lyric <em>Video</em></div><div class="bs">LYRIC TO CODE RENDERER</div></div></div>
@@ -39,6 +41,9 @@
     <label for="ly">Teks lirik</label>
     <textarea id="ly" spellcheck="false" placeholder="Tempel lirik di sini. Satu baris lirik menjadi satu baris kode."></textarea>
     <p class="hint">Baris kosong memisahkan bagian. Teks di dalam (kurung) ditampilkan sebagai komentar kode.</p>
+    <label for="lrc">Impor lirik bertimestamp (opsional)</label>
+    <input id="lrc" type="file" accept=".lrc,.srt,.txt">
+    <p class="hint">Berkas .lrc atau .srt mengisi lirik sekaligus waktu tampil tiap baris, jadi Sinkronisasi Tap tidak diperlukan.</p>
     <div class="row2">
       <div><label for="mode">Mode lirik</label>
       <select id="mode"><option value="k">Lirik sebagai kode (kata lirik menjadi sintaks)</option><option value="f">Kode lengkap (variabel, kondisi, throw, log)</option><option value="p">Polos (teks lirik apa adanya)</option></select></div>
@@ -74,6 +79,9 @@
     <label for="emoc">Emoji kustom (opsional)</label>
     <input id="emoc" type="text" placeholder="Format kata=emoji, pisahkan dengan koma. Contoh: jek=💀, kopi=☕" autocomplete="off">
     <p class="hint">Emoji kustom selalu diprioritaskan di atas emoji otomatis.</p>
+    <label for="redw">Kata bertanda merah (opsional)</label>
+    <input id="redw" type="text" placeholder="Pisahkan dengan koma. Contoh: dosa, hantu" autocomplete="off">
+    <p class="hint">Ditambahkan ke daftar kata sedih bawaan (coretan merah dan efek glitch).</p>
   </section>
 
   <details class="grp g4">
@@ -154,17 +162,19 @@ package.json</textarea>
 
 <div class="mdl" id="tutM" hidden>
   <div class="mc" role="dialog" aria-modal="true" aria-labelledby="tutT">
-    <div class="wbar"><i></i><i></i><i></i><span class="wt" id="tutT">Tutorial mode IDE</span><button type="button" class="x" id="tutX" aria-label="Tutup">&#10005;</button></div>
+    <div class="wbar"><i></i><i></i><i></i><span class="wt" id="tutT">Tutorial lengkap</span><button type="button" class="x" id="tutX" aria-label="Tutup">&#10005;</button></div>
     <div class="mb">
-      <ol class="st">
-        <li><b>Tab 1 Lirik.</b> Tempel lirik dan <b>pisahkan bait dengan baris kosong</b>. Tiap baris kosong jadi titik kamera tarik mundur ke shot wide, lalu dorong masuk lagi. Tanpa baris kosong, sudut ganti tiap 3 baris.</li>
-        <li><b>Tab 2 Tema.</b> Di <b>Tema editor</b> pilih <b>VS Code IDE Penuh (sidebar, tab, terminal)</b>. Nama proyek, tab, dan isi explorer bisa diubah di <b>Isi IDE Penuh (kustom)</b> di bawahnya.</li>
-        <li><b>Tab 3 Kamera.</b> Di <b>Gerakan kamera</b> pilih <b>Sinematik 3D</b> (atau <b>Sinematik kuat</b>). Jangan pilih <b>Datar</b>, itu mematikan kamera.</li>
-        <li><b>Pola sudut kamera:</b> biarkan <b>Bawaan</b>. Pilih <b>Zoom-out lalu masuk</b> kalau mau intro wide yang lebih lama.</li>
-        <li><b>Audio.</b> Pilih berkas lagu di tab Kamera supaya durasi dan zoom ikut dentuman bass.</li>
-        <li><b>Mulai pratinjau</b>, lalu pakai <b>Render MP4</b> atau <b>Rekam Langsung</b> untuk hasil jadi.</li>
-      </ol>
-      <div class="tn"><b>Yang akan kamu lihat</b>Mulai dari shot wide miring, push-in ke close-up yang pelan bergeser, tarik mundur ke wide di akhir tiap bait, lalu push-in lagi. Bait yang kurang dari &plusmn;3 detik digabung otomatis supaya kamera tidak kedip-kedip. Pilihan <b>Jarak kamera</b> mengatur seberapa besar zoom di semua shot.</div>
+      <div class="tut">
+        <details open><summary>Mulai cepat (1 menit)</summary><div><ol class="st"><li>Tab <b>Lirik</b>: tempel lirik (atau impor <b>.lrc / .srt</b>).</li><li>Tab <b>Tema</b>: pilih tema editor. Untuk tampilan paling lengkap pilih <b>VS Code IDE Penuh</b>.</li><li>Tab <b>Kamera</b>: pilih audio, biarkan <b>Sinematik 3D</b>.</li><li>Tekan <b>Mulai pratinjau</b>, lalu <b>Render dan unduh</b> untuk MP4 HD.</li></ol></div></details>
+        <details><summary>Tab 1 Lirik</summary><div><ul><li><b>Satu baris lirik = satu baris kode.</b> Baris kosong memisahkan bait, dan di mode IDE jadi titik kamera menarik mundur ke shot wide.</li><li>Teks di dalam <b>(kurung)</b> tampil sebagai komentar kode.</li><li><b>Mode lirik:</b> <i>Lirik sebagai kode</i> (kata lirik jadi sintaks), <i>Kode lengkap</i> (variabel, kondisi, throw, log), atau <i>Polos</i> (teks apa adanya).</li><li><b>Bahasa pemrograman</b> mengubah sintaks, warna ikon file, dan header kode di mode IDE. <b>Nama berkas</b> kosong = otomatis (main + ekstensi).</li><li><b>Impor .lrc / .srt:</b> mengisi lirik sekaligus waktu tampil tiap baris. Mengedit teks lirik sesudahnya menghapus timing itu.</li></ul></div></details>
+        <details><summary>Tab 2 Tema</summary><div><ul><li><b>Tema editor:</b> VS Code (Dark+, Monokai, Dracula, Nord, Tokyo Night, Catppuccin, One Dark, Gruvbox), JetBrains Darcula, GitHub Dark, terminal (VPS, Ubuntu, nano, PowerShell, Termux, retro), atau Hitam pekat.</li><li><b>IDE Penuh:</b> nama proyek, nama IDE, tab kedua, kode pembuka, isi explorer (spasi 2 = masuk folder, akhiran / = folder), dan teks terminal bisa diubah di panel <i>Isi IDE Penuh (kustom)</i>. Header kode otomatis ikut bahasa kecuali sudah kamu ubah sendiri.</li><li><b>Warna kode:</b> Neon, Ikut editor (Otomatis), atau warna bebas (Synthwave, Sakura, Pelangi, dll).</li><li><b>Gaya mengetik:</b> Normal (sesekali typo), Halus, Bersih, atau Glitch.</li><li><b>Toggle:</b> struktur kode otomatis, efek glitch merah-biru, emoji otomatis, nomor baris.</li><li><b>Emoji kustom:</b> format <code>kata=emoji</code> dipisah koma, selalu diprioritaskan. <b>Kata bertanda merah:</b> tambah kata sedih sendiri (dicoret merah dan memicu glitch).</li></ul></div></details>
+        <details><summary>Tab 3 Kamera dan audio</summary><div><ul><li><b>Audio:</b> durasi video dan denyut zoom mengikuti lagu. Tanpa audio, durasi dihitung dari jumlah baris dan denyut dari BPM.</li><li><b>Gerakan kamera:</b> Sinematik 3D, Sinematik kuat, atau Datar (mematikan kamera).</li><li><b>Jarak kamera:</b> Dekat (zoom besar), Sedang, Jauh. <b>Pola sudut:</b> Bawaan (ganti sudut tiap 3 baris, mode IDE ikut bait), Zoom-out lalu masuk (intro wide), atau Orbit pelan.</li><li><b>Zoom mengikuti beat</b> dan <b>BPM</b> mengatur denyut kamera.</li><li><b>Sinkronisasi manual (Tap):</b> butuh audio. Lagu diputar 0,75x. Tahan layar saat baris dinyanyikan, lepas saat selesai. <i>Ulangi baris</i> untuk mengulang satu baris. Lebih cepat lagi: pakai impor .lrc.</li></ul></div></details>
+        <details><summary>Tab 4 Hasil</summary><div><ul><li><b>Watermark:</b> teks kecil di pojok kanan bawah (kosong = tanpa watermark).</li><li><b>Kualitas:</b> 1080p 30 fps (disarankan), 1080p 60 fps (paling halus, render lebih lama), 720p 30 fps (cepat).</li><li><b>Render dan unduh</b> membuat MP4 frame demi frame (HD dan halus, bisa lebih lambat dari waktu nyata). <b>Rekam langsung</b> merekam layar secara realtime, jadi layar harus tetap aktif.</li></ul></div></details>
+        <details><summary>Kontrol saat pratinjau</summary><div><ul><li><b>Kembali</b> ke pengaturan, <b>Ulangi</b> dari awal, <b>Jeda/Lanjut</b> (atau tombol Spasi), dan <b>slider</b> untuk loncat posisi.</li><li><b>Lirik lebih awal / lambat</b> menggeser waktu tampil 0,1 detik per tekan, berguna kalau lirik sedikit meleset.</li><li>Saat render berjalan, tombol lain terkunci dan tombol render berubah jadi <b>Batalkan render</b>.</li></ul></div></details>
+        <details><summary>Resep hasil sinematik HD</summary><div><ul><li>Pakai Chrome atau Edge di desktop, tema <b>VS Code IDE Penuh</b>, gerakan <b>Sinematik 3D</b>, pola sudut <b>Bawaan</b>.</li><li>Pakai audio dan lirik bertimestamp (.lrc) supaya kamera dan ketikan pas dengan lagu.</li><li>Pilih <b>1080p 60 fps</b> lalu <b>Render dan unduh</b>. Pratinjau sengaja ringan; ketajaman penuh (supersampling) hanya ada di hasil render MP4.</li></ul></div></details>
+        <details><summary>Masalah umum</summary><div><ul><li><b>Render gagal / belum didukung:</b> pakai Chrome terbaru, cek koneksi (pustaka mp4-muxer dimuat dari internet), atau pakai Rekam langsung.</li><li><b>Audio tidak bunyi saat rekam:</b> ketuk layar sekali lalu tekan Rekam langsung lagi.</li><li><b>HP panas atau patah-patah:</b> turunkan ke 720p 30 fps atau pakai Render, bukan Rekam langsung.</li><li><b>Lirik meleset:</b> impor .lrc, pakai Tap, atau geser dengan tombol Lirik lebih awal/lambat.</li></ul></div></details>
+      </div>
+      <div class="tn"><b>Tips</b>Pengaturan dan lirik tersimpan otomatis di browser ini, jadi aman kalau halaman ditutup.</div>
       <button type="button" class="btn pk wide" id="tutOk">Paham, tutup</button>
     </div>
   </div>
@@ -184,26 +194,20 @@ package.json</textarea>
     <button id="lp" type="button" title="Majukan waktu tampil lirik 0,1 detik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg><span>Lirik lebih awal</span></button>
     <button id="lm" type="button" title="Mundurkan waktu tampil lirik 0,1 detik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg><span>Lirik lebih lambat</span></button>
     <button id="rs" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg><span>Ulangi</span></button>
+    <button id="pz" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Jeda</span></button>
     <button id="rec" type="button" class="pri"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Render dan unduh</span></button>
     <button id="rec2" type="button" class="rc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg><span>Rekam langsung</span></button>
+    <input id="sk" class="sk" type="range" min="0" max="1000" value="0" aria-label="Posisi pemutaran">
   </div>
   <div id="msg" role="status" aria-live="polite"></div>
 </div>
-<script src="app.js"></script>
-<script>
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('.tab')),panes=[].slice.call(document.querySelectorAll('.pane'));
-  function show(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k==i?'true':'false')});panes.forEach(function(p,k){p.hidden=k!=i})}
-  tabs.forEach(function(t,i){t.onclick=function(){show(i);var w=document.getElementById('form');if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({block:'start'})}});
-  var m=document.getElementById('tutM'),last=null;
-  function open(){last=document.activeElement;m.hidden=false;document.getElementById('tutOk').focus()}
-  function close(){m.hidden=true;if(last&&last.focus)last.focus()}
-  ['tutBtn','tutBtn2'].forEach(function(id){document.getElementById(id).onclick=open});
-  ['tutX','tutOk'].forEach(function(id){document.getElementById(id).onclick=close});
-  m.addEventListener('click',function(e){if(e.target===m)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
-})();
-</script>
+<script src="js/1-config.js"></script>
+<script src="js/2-lyrics.js"></script>
+<script src="js/3-renderer2d.js"></script>
+<script src="js/4-camera3d.js"></script>
+<script src="js/5-player.js"></script>
+<script src="js/6-recorder.js"></script>
+<script src="js/7-ui.js"></script>
 
 </body>
 </html>
