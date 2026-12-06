@@ -113,8 +113,8 @@ function compose3d(t,dt,th){
   g3.uniform3fv(gu.P,C.P);g3.uniform3fv(gu.F,C.f);g3.uniform3fv(gu.R,C.r);g3.uniform3fv(gu.U,C.u);g3.uniform3fv(gu.ac,hx(PAL.id));g3.uniform3fv(gu.bgc,hx(th.bg));
   g3.uniform2f(gu.tn,tnx,ty);g3.uniform2f(gu.wh,SW,H);g3.uniform2f(gu.fc,(FX+M)/SW,FY/H);g3.uniform1f(gu.ox,M);g3.uniform2f(gu.rs,W,H);
   g3.uniform1f(gu.D,D);g3.uniform1f(gu.tm,t%100);g3.uniform1f(gu.bt,Math.min(1,beat*zb));g3.uniform1f(gu.gk,gl);g3.uniform1f(gu.ca,.003*gl);g3.uniform1f(gu.dk,ide?.3:1);g3.uniform1f(gu.bl,ide?.4:1);
-  var mvx=(CS.tx-(CS.px==null?CS.tx:CS.px))/SW,mvy=(CS.ty-(CS.py==null?CS.ty:CS.py))/H,ml=Math.hypot(mvx,mvy),mf=Math.max(0,Math.min(1,(ml-.0008)/.004));CS.px=CS.tx;CS.py=CS.ty;CS.mf=(CS.mf||0)+(mf-(CS.mf||0))*.35;
-  var mk=ml>1e-9?Math.min(ml*1.5,.03)*CS.mf/ml:0;g3.uniform2f(gu.mv,mvx*mk,mvy*mk);
+  var mvx=(CS.tx-(CS.px==null?CS.tx:CS.px))/SW,mvy=(CS.ty-(CS.py==null?CS.ty:CS.py))/H,ml=Math.hypot(mvx,mvy),vl=ml/Math.max(dt,.001),mf=Math.max(0,Math.min(1,(vl-.35)/.85));CS.px=CS.tx;CS.py=CS.ty;CS.mf=(CS.mf||0)+(mf-(CS.mf||0))*.2;
+  var mk=ml>1e-9?Math.min(vl/120,.006)*CS.mf/ml:0;g3.uniform2f(gu.mv,mvx*mk,mvy*mk); /* smear = kecepatan kamera (uv/dtk) x shutter 1/120 dtk, maks ~15px: hanya terasa saat whip cepat */
   g3.drawArrays(g3.TRIANGLES,0,3);
   x.drawImage(c3,0,0);wmk(th)}
 function compose(t,dt,th){if(GLOK)return compose3d(t,dt,th);
