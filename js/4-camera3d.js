@@ -1,7 +1,7 @@
 /* camera3d.js - Kamera sinematik: shader WebGL2, direktur kamera IDE, komposisi frame */
 var GLOK=false,c3,g3,gp3,gu={},FX=W*.4,FY=H*.42,CS={lz:0,y:0,p:0,r:0,w:0,tx:W*.4,ty:H*.42,fx:W*.4,fy:H*.42};
 var GVS='#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}';
-var GFS=['#version 300 es','precision highp float;','uniform sampler2D T;uniform vec3 P,F,R,U,ac,bgc;uniform vec2 tn,wh,fc,rs;uniform float D,tm,bt,gk,ca,ox,dk,bl;out vec4 o;',
+var GFS=['#version 300 es','precision highp float;','uniform sampler2D T;uniform vec3 P,F,R,U,ac,bgc;uniform vec2 tn,wh,fc,rs,mv;uniform float D,tm,bt,gk,ca,ox,dk,bl;out vec4 o;',
 'float h(float n){return fract(sin(n*91.345)*47453.5453);}',
 'float ins(vec2 p){return step(0.,p.x)*step(p.x,1.)*step(0.,p.y)*step(p.y,1.);}',
 'vec3 tx(vec2 p,float l){return mix(bgc,texture(T,p,l).rgb,ins(p));}',
@@ -11,10 +11,10 @@ var GFS=['#version 300 es','precision highp float;','uniform sampler2D T;uniform
 'if(t>0.){vec3 hp=P+d*t;vec2 uv=vec2((hp.x+ox)/wh.x,-hp.y/wh.y);float dep=t*dot(d,F),ps=t*2.*tn.y/rs.y;vec3 nn=normalize(vec3(-2.*KC*(hp.x-cx0),0.,1.));',
 'float sl=floor(gl_FragCoord.y/32.)+floor(tm*30.);if(gk>0.&&h(sl)>.8)uv.x+=(h(sl+7.)-.5)*.06*gk*1080./wh.x;',
 'float coc=clamp((abs(dep-D)/D*18.+abs(uv.y-fc.y)*7.)*bl,0.,8.);vec2 su=ps/wh;float lb=log2(1.+coc*.6);vec3 s=vec3(0.);',
-'for(int i=0;i<12;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/12.)*coc;vec2 p=uv+vec2(cos(a),sin(a))*r*su;vec3 c=tx(p,lb);',
+'for(int i=0;i<12;i++){float a=float(i)*2.39996,r=sqrt((float(i)+.5)/12.)*coc;vec2 p=uv+vec2(cos(a),sin(a))*r*su+mv*(float(i)/11.-.5);vec3 c=tx(p,lb);',
 'if(ca>.0005){vec2 k=(uv-.5)*ca;c.r=tx(p+k,lb).r;c.b=tx(p-k,lb).b;}s+=c;}s/=12.;',
 'vec3 b=tl(uv,6.);for(int i=0;i<6;i++){float a=float(i)*1.0472;b+=tl(uv+vec2(cos(a),sin(a))*su*36.,4.5);}b/=7.;',
-'s+=max(b-.19,0.)*(1.+.3*bt)*1.2;vec3 rf=reflect(d,nn);s+=(ac*.5+.5)*(.05*pow(max(dot(rf,normalize(vec3(-.4,.55,.75))),0.),7.)+.02*pow(max(dot(rf,normalize(vec3(.6,-.2,.7))),0.),12.))*dk;s=mix(s,bgc,smoothstep(0.,.02,max(max(-uv.x,uv.x-1.),max(-uv.y,uv.y-1.))));s=mix(s,bgc,1.-smoothstep(0.,.06,min(uv.x,1.-uv.x)));float eo=max(max(-uv.x,uv.x-1.),max(-uv.y,uv.y-1.));s+=ac*(.1*exp(-max(eo,0.)*9.)*smoothstep(-.004,.004,eo)+.22*exp(-abs(eo)*170.))*(.55+.45*bt)*dk;',
+'s+=max(b-.19,0.)*(1.+.3*bt)*1.2;vec3 rf=reflect(d,nn);s+=(ac*.5+.5)*(.05*pow(max(dot(rf,normalize(vec3(-.4,.55,.75))),0.),7.)+.02*pow(max(dot(rf,normalize(vec3(.6,-.2,.7))),0.),12.))*dk;s=mix(s,bgc,smoothstep(0.,.02,max(max(-uv.x,uv.x-1.),max(-uv.y,uv.y-1.))));s=mix(s,bgc,1.-smoothstep(0.,.06,min(uv.x,1.-uv.x)));float eo=max(max(-uv.x,uv.x-1.),max(-uv.y,uv.y-1.));s+=ac*(.1*exp(-max(eo,0.)*9.)*smoothstep(-.004,.004,eo)+.22*exp(-abs(eo)*170.))*(.55+.45*bt)*dk;float ry=max(uv.y-1.,0.);s+=(tl(vec2(uv.x,1.-ry),3.+ry*10.)-bgc)*.3*exp(-ry*10.)*step(.0001,ry)*ins(vec2(uv.x,.5));s+=ac*.07*exp(-ry*6.)*(1.-exp(-ry*60.))*smoothstep(-.1,.2,min(uv.x,1.-uv.x))*step(.0001,ry);',
 's*=mix(1.,(.62+.6*exp(-pow(length(vec2((uv.x-fc.x)*wh.x/1080.*1.2,(uv.y-fc.y)*.7))*1.8,2.)))*(1.-clamp((dep-D)/D*.6,0.,.55)),dk);',
 'col=s;}',
 'col*=1.-.5*dk*dot(q*.75,q*.75);col+=(h(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+tm)-.5)*.012;o=vec4(col,1.);}'].join('\n');
@@ -23,7 +23,7 @@ function initGL(){try{
   var mk=function(ty,src){var q=g3.createShader(ty);g3.shaderSource(q,src);g3.compileShader(q);if(!g3.getShaderParameter(q,g3.COMPILE_STATUS))throw new Error(g3.getShaderInfoLog(q));return q};
   gp3=g3.createProgram();g3.attachShader(gp3,mk(g3.VERTEX_SHADER,GVS));g3.attachShader(gp3,mk(g3.FRAGMENT_SHADER,GFS));g3.linkProgram(gp3);
   if(!g3.getProgramParameter(gp3,g3.LINK_STATUS))throw new Error(g3.getProgramInfoLog(gp3));
-  g3.useProgram(gp3);'T P F R U ac bgc tn wh fc rs D tm bt gk ca ox dk bl'.split(' ').forEach(function(n){gu[n]=g3.getUniformLocation(gp3,n)});
+  g3.useProgram(gp3);'T P F R U ac bgc tn wh fc rs D tm bt gk ca ox dk bl mv'.split(' ').forEach(function(n){gu[n]=g3.getUniformLocation(gp3,n)});
   g3.bindTexture(g3.TEXTURE_2D,g3.createTexture());
   g3.texParameteri(g3.TEXTURE_2D,g3.TEXTURE_MIN_FILTER,g3.LINEAR_MIPMAP_LINEAR);g3.texParameteri(g3.TEXTURE_2D,g3.TEXTURE_MAG_FILTER,g3.LINEAR);
   g3.texParameteri(g3.TEXTURE_2D,g3.TEXTURE_WRAP_S,g3.CLAMP_TO_EDGE);g3.texParameteri(g3.TEXTURE_2D,g3.TEXTURE_WRAP_T,g3.CLAMP_TO_EDGE);
@@ -96,6 +96,7 @@ function compose3d(t,dt,th){
   if(ide&&CS.snap){CS.tx=wx;CS.ty=wy;CS.snap=0}
   if(ide){sdamp('tx',wx,Math.abs(wx-CS.tx)>vw*.5?3.4:4.6,dt);sdamp('ty',wy,4,dt)}else{sdamp('tx',wx,4.2,dt);sdamp('ty',wy,4.2,dt)}
   var ty=ide?IDEFOV:Math.tan(17*Math.PI/180),tnx=ty*W/H,D=ide?H/(2*ty*zo):3140/zo,d2r=Math.PI/180,sw=ide?.4:1;
+  if(ide){var zq=1+.3*4*sj.w*(1-sj.w);ty*=zq;tnx*=zq;D/=zq}
   var yw=(CS.y+(cm?6*cm*sw*Math.sin(t*.21):0))*d2r,pt=(CS.p+(cm?3*cm*sw*Math.sin(t*.17+1):0))*d2r,rl=(CS.r+(cm?1.2*cm*sw*Math.sin(t*.13):0))*d2r;
   function cam(){
     var T=[CS.tx,-CS.ty,0],P=[T[0]+D*Math.sin(yw)*Math.cos(pt),T[1]+D*Math.sin(pt),D*Math.cos(yw)*Math.cos(pt)];
@@ -112,6 +113,8 @@ function compose3d(t,dt,th){
   g3.uniform3fv(gu.P,C.P);g3.uniform3fv(gu.F,C.f);g3.uniform3fv(gu.R,C.r);g3.uniform3fv(gu.U,C.u);g3.uniform3fv(gu.ac,hx(PAL.id));g3.uniform3fv(gu.bgc,hx(th.bg));
   g3.uniform2f(gu.tn,tnx,ty);g3.uniform2f(gu.wh,SW,H);g3.uniform2f(gu.fc,(FX+M)/SW,FY/H);g3.uniform1f(gu.ox,M);g3.uniform2f(gu.rs,W,H);
   g3.uniform1f(gu.D,D);g3.uniform1f(gu.tm,t%100);g3.uniform1f(gu.bt,Math.min(1,beat*zb));g3.uniform1f(gu.gk,gl);g3.uniform1f(gu.ca,.003*gl);g3.uniform1f(gu.dk,ide?.3:1);g3.uniform1f(gu.bl,ide?.4:1);
+  var mvx=(CS.tx-(CS.px==null?CS.tx:CS.px))/SW,mvy=(CS.ty-(CS.py==null?CS.ty:CS.py))/H,ml=Math.hypot(mvx,mvy),mf=Math.max(0,Math.min(1,(ml-.0008)/.004));CS.px=CS.tx;CS.py=CS.ty;CS.mf=(CS.mf||0)+(mf-(CS.mf||0))*.35;
+  var mk=ml>1e-9?Math.min(ml*1.5,.03)*CS.mf/ml:0;g3.uniform2f(gu.mv,mvx*mk,mvy*mk);
   g3.drawArrays(g3.TRIANGLES,0,3);
   x.drawImage(c3,0,0);wmk(th)}
 function compose(t,dt,th){if(GLOK)return compose3d(t,dt,th);
